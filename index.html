@@ -1,0 +1,1176 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khataman Al-Qur'an • Masjid Al-Marhamah</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Amiri (for subtle Islamic elegance) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Amiri', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F8F4EC',
+              200: '#EFE7D8',
+            },
+            gold: {
+              400: '#E5B85C',
+              500: '#D4A03E',
+              600: '#B58329',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle Islamic geometric pattern overlay for header */
+    .islamic-pattern {
+      background-color: #064e3b;
+      background-image: radial-gradient(rgba(212, 160, 62, 0.16) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(212, 160, 62, 0.1) 1.5px, #064e3b 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Smooth pop animation for kurma icon */
+    @keyframes kurmaPop {
+      0% { transform: scale(0.75); }
+      60% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    .animate-kurma-pop {
+      animation: kurmaPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-slate-800 font-sans antialiased min-h-screen pb-24 selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="islamic-pattern text-white shadow-lg rounded-b-3xl relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-emerald-950/30 via-transparent to-emerald-950/70 pointer-events-none"></div>
+
+    <div class="max-w-2xl mx-auto px-4 pt-6 pb-7 relative z-10">
+      <!-- Top Bar: Sync Status & Settings Button -->
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div id="sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-700/60 text-xs font-medium text-emerald-100 backdrop-blur-sm">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="sync-text">Menghubungkan...</span>
+        </div>
+
+        <button id="btn-open-settings" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition text-xs sm:text-sm font-semibold text-white border border-white/15 backdrop-blur-sm">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <span>Kelola Anggota</span>
+        </button>
+      </div>
+
+      <!-- Title & Subtitle -->
+      <div class="text-center">
+        <p class="font-serif text-gold-400 text-lg sm:text-xl tracking-wide mb-0.5">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Khataman Al-Qur'an</h1>
+        <p class="text-emerald-100/95 text-sm sm:text-base font-medium mt-1">
+          Serambi Masjid Al-Marhamah • Doa Bersama &amp; Kajian
+        </p>
+
+        <!-- Routine Schedule Pill -->
+        <div class="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-amber-100 text-xs sm:text-sm font-medium">
+          <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Setiap Malam Senin ba'da Maghrib (2 Minggu Sekali)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-2xl mx-auto px-4 -mt-4 relative z-20 space-y-4">
+
+    <!-- PERIOD NAVIGATION CARD -->
+    <section class="bg-white rounded-2xl shadow-md border border-emerald-900/10 p-4">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span id="round-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+          Putaran ke-1
+        </span>
+        <button id="btn-nearest" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 active:scale-95 transition text-amber-800 border border-amber-200 text-xs font-semibold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Jadwal Terdekat</span>
+        </button>
+      </div>
+
+      <!-- Active Date Display -->
+      <div class="text-center py-2 px-3 rounded-xl bg-cream-100/80 border border-cream-200">
+        <p class="text-[11px] uppercase tracking-wider font-semibold text-emerald-700">Jadwal Khataman Aktif</p>
+        <h2 id="active-date-display" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
+          Malam Senin, 6 Desember 2026
+        </h2>
+        <p id="rotation-hint" class="text-xs text-slate-500 mt-0.5">
+          Pergeseran otomatis: +2 juz per periode
+        </p>
+      </div>
+
+      <!-- Prev / Next Buttons -->
+      <div class="grid grid-cols-2 gap-2.5 mt-3">
+        <button id="btn-prev-period" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] transition text-slate-700 font-semibold text-sm border border-slate-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Sebelumnya</span>
+        </button>
+        <button id="btn-next-period" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.98] transition text-white font-semibold text-sm shadow-sm">
+          <span>Berikutnya</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- KHATAM CELEBRATION BANNER (Hidden until 30/30 Juz) -->
+    <section id="khatam-banner" class="hidden bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white rounded-2xl p-4 shadow-md border border-gold-400/50">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gold-500/25 border border-gold-400/50 flex items-center justify-center shrink-0 text-2xl">
+          ✨
+        </div>
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg text-amber-200">Alhamdulillah, Khatam 30 Juz!</h3>
+          <p class="text-xs sm:text-sm text-emerald-50/95">
+            Semoga Allah menerima bacaan kita &amp; memberkahi doa bersama di Serambi Masjid Al-Marhamah.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS SUMMARY CARD -->
+    <section class="bg-white rounded-2xl shadow-sm border border-emerald-900/10 p-4">
+      <div class="flex items-end justify-between gap-2 mb-2">
+        <div>
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Progres Khataman</p>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="stat-juz" class="text-2xl font-extrabold text-emerald-800">0 / 30 Juz</span>
+            <span id="stat-percent" class="text-sm font-bold text-gold-600">(0%)</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="text-xs text-slate-500">Selesai 2 Juz</p>
+          <p id="stat-members" class="text-sm sm:text-base font-bold text-slate-800">0 / 15 Orang</p>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <!-- Legend -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-950">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1 font-semibold">
+            <span class="text-base leading-none">🌴</span>
+            <span>= 1 Juz</span>
+          </span>
+          <span class="text-amber-300">|</span>
+          <span class="inline-flex items-center gap-1 font-semibold">
+            <span class="text-base leading-none">🌴🌴</span>
+            <span>= 2 Juz (Khatam)</span>
+          </span>
+        </div>
+        <span class="text-[11px] text-amber-800/90 font-medium">Ketuk baris untuk tanda</span>
+      </div>
+    </section>
+
+    <!-- MEMBER & JUZ LIST -->
+    <section id="member-list" class="space-y-2.5">
+      <!-- Rendered dynamically by JS -->
+    </section>
+
+    <!-- EMPTY SEARCH STATE -->
+    <div id="empty-search" class="hidden text-center py-10 px-4 bg-white rounded-2xl border border-dashed border-slate-300">
+      <p class="text-slate-500 font-medium text-sm">Inisial anggota tidak ditemukan.</p>
+    </div>
+
+    <!-- WHATSAPP REPORT PREVIEW (COLLAPSIBLE) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-emerald-900/10 overflow-hidden">
+      <button id="btn-toggle-preview" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-cream-50 transition">
+        <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-900">
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span>Lihat Preview Laporan WA</span>
+        </span>
+        <svg id="preview-chevron" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div id="wa-preview-panel" class="hidden px-4 pb-4 pt-1 border-t border-slate-100">
+        <pre id="wa-preview-text" class="p-3.5 rounded-xl bg-cream-100 border border-cream-200 text-xs font-mono text-slate-800 whitespace-pre-wrap overflow-x-auto leading-relaxed"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== STICKY BOTTOM ACTION BAR ==================== -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-white/90 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center gap-2.5">
+      <button id="btn-copy-wa" type="button" class="flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.98] transition text-white font-bold text-xs sm:text-sm shadow-md">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+        </svg>
+        <span>Salin Laporan WA</span>
+      </button>
+      <a id="btn-send-wa" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-green-600 hover:bg-green-700 active:scale-[0.98] transition text-white font-bold text-xs sm:text-sm shadow-md shrink-0">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        </svg>
+        <span>Kirim ke WA</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS / MANAGE MEMBERS MODAL ==================== -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-emerald-900 text-white">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg">Kelola Anggota &amp; Pengaturan</h3>
+          <p class="text-xs text-emerald-200">Urutan dasar untuk Putaran ke-1 (15 Anggota)</p>
+        </div>
+        <button id="btn-close-settings" type="button" class="p-2 rounded-xl hover:bg-white/15 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Base Date Setting -->
+        <div class="p-3.5 rounded-2xl bg-cream-100 border border-cream-200 space-y-2">
+          <label for="input-start-date" class="block text-xs font-bold uppercase tracking-wide text-emerald-900">
+            Tanggal Acuan Putaran 1 (Malam Senin)
+          </label>
+          <input id="input-start-date" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none" />
+          <p class="text-[11px] text-slate-500">Default: 6 Desember 2026. Periode berikutnya otomatis +14 hari.</p>
+        </div>
+
+        <!-- Tabs: Edit Satu-per-Satu vs Tempel Daftar WA -->
+        <div>
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 mb-3">
+            <button id="tab-edit-list" type="button" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition">
+              Edit Satu-per-Satu
+            </button>
+            <button id="tab-bulk-paste" type="button" class="py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-800 transition">
+              Tempel Daftar Nama
+            </button>
+          </div>
+
+          <!-- Panel 1: Individual Inputs -->
+          <div id="panel-edit-list" class="space-y-2">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Panel 2: Bulk Paste -->
+          <div id="panel-bulk-paste" class="hidden space-y-2">
+            <p class="text-xs text-slate-600">
+              Tempel 15 nama anggota (1 baris = 1 nama). Nomor di depan nama (misal "1. ") akan dibersihkan otomatis.
+            </p>
+            <textarea id="bulk-names-textarea" rows="10" placeholder="H. Ahmad Fauzi&#10;Bpk. Budi Santoso&#10;Bpk. Cahyo Nugroho&#10;..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"></textarea>
+        <!-- Danger Zone: Reset Default & Reset Period Progress -->
+        <div class="pt-3 border-t border-slate-200 space-y-2">
+          <button id="btn-reset-default-members" type="button" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Reset ke Default (15 Inisial)</span>
+          </button>
+          <button id="btn-open-reset-confirm" type="button" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Reset Progres Periode Ini</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2.5">
+        <button id="btn-cancel-settings" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 transition">
+          Batal
+        </button>
+        <button id="btn-save-settings" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition">
+          Simpan Perubahan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL (No confirm()) ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 text-base">Reset Tanda Kurma?</h4>
+          <p id="confirm-modal-desc" class="text-xs sm:text-sm text-slate-600 mt-1">
+            Semua tanda kurma pada periode ini akan dikembalikan ke 0 Juz.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btn-confirm-cancel" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+          Batal
+        </button>
+        <button id="btn-confirm-ok" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition">
+          Ya, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-full bg-slate-900/95 text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 border border-white/10">
+      <span class="text-emerald-400">✓</span>
+      <span id="toast-message">Berhasil!</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== CONSTANTS & DEFAULT DATA ====================
+    const DEFAULT_START_DATE = "2026-12-06"; // Malam Senin, 6 Desember 2026
+    const PERIOD_DAYS = 14; // 2 minggu sekali (jeda 1 Malam Senin)
+    const TOTAL_SLOTS = 15; // 15 slot x 2 juz = 30 juz
+
+    const DEFAULT_MEMBERS = [
+      "FR",
+      "WA",
+      "MR",
+      "HS",
+      "AF",
+      "AS",
+      "SW",
+      "UU",
+      "SK",
+      "B.YG",
+      "PA",
+      "B.AW",
+      "NI",
+      "AH",
+      "AZ"
+    ];
+
+    const BULAN_ID = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    // ==================== STATE ====================
+    let state = {
+      startDate: DEFAULT_START_DATE,
+      members: [...DEFAULT_MEMBERS],
+      roundOffset: 0, // 0 = Putaran 1, 1 = Putaran 2, dst.
+      progressMap: {}, // { "0": 0|1|2, ..., "14": 0|1|2 } for active period
+      searchQuery: "",
+      localPeriodsCache: {} // fallback cache when offline/no firebase
+    };
+
+    // Firebase references
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let appId = typeof __app_id !== "undefined" ? __app_id : "masjid-al-marhamah-khataman";
+    let isCloudEnabled = false;
+    let unsubSettings = null;
+    let unsubPeriod = null;
+
+    // ==================== SVG KURMA ICON GENERATOR ====================
+    /**
+     * Menghasilkan SVG kustom buah kurma (aktif = cokelat hangat mengkilap, redup = siluet abu lembut)
+     */
+    function getKurmaSVG(active, sizeClass = "w-7 h-7") {
+      if (active) {
+        return `
+          <svg class="${sizeClass} drop-shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="kurmaGrad" x1="8" y1="6" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9A5B25"/>
+                <stop offset="50%" stop-color="#6E3814"/>
+                <stop offset="100%" stop-color="#472009"/>
+              </linearGradient>
+            </defs>
+            <!-- Calyx / Tangkai kecil -->
+            <path d="M23.5 8.5C24.8 7.2 26.8 6.8 28 7.3C27.2 8.7 26.3 10.2 25 11.2L23.5 8.5Z" fill="#C49A45"/>
+            <!-- Badan buah kurma lonjong -->
+            <ellipse cx="17.5" cy="18.8" rx="8.2" ry="12.2" transform="rotate(34 17.5 18.8)" fill="url(#kurmaGrad)" stroke="#3D1A06" stroke-width="1"/>
+            <!-- Garis lipatan lembut khas kurma -->
+            <path d="M13.5 24.5C15.5 21.8 18.5 18.2 21.5 14.2" stroke="#3D1A06" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+            <!-- Kilau cahaya -->
+            <path d="M12.3 17.2C13.6 14.3 15.8 11.8 18.2 10.6" stroke="#E8B87D" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg class="${sizeClass} opacity-35" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M23.5 8.5C24.8 7.2 26.8 6.8 28 7.3C27.2 8.7 26.3 10.2 25 11.2L23.5 8.5Z" fill="#94A3B8"/>
+          <ellipse cx="17.5" cy="18.8" rx="8.2" ry="12.2" transform="rotate(34 17.5 18.8)" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2 2"/>
+        </svg>
+      `;
+    }
+
+    // ==================== DATE & ROTATION HELPERS ====================
+    function parseISODate(isoStr) {
+      const [y, m, d] = isoStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function toISODate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getActivePeriodDate() {
+      const base = parseISODate(state.startDate || DEFAULT_START_DATE);
+      base.setDate(base.getDate() + state.roundOffset * PERIOD_DAYS);
+      return base;
+    }
+
+    function getActivePeriodKey() {
+      return toISODate(getActivePeriodDate());
+    }
+
+    function formatMalamSenin(dateObj) {
+      const d = dateObj.getDate();
+      const m = BULAN_ID[dateObj.getMonth()];
+      const y = dateObj.getFullYear();
+      return `Malam Senin, ${d} ${m} ${y}`;
+    }
+
+    /**
+     * Menghitung indeks anggota untuk slot juz tertentu pada putaran aktif.
+     * Rumus rotasi modulo 15:
+     * Putaran 1 (offset 0): Slot 0 (Juz 1-2) = Anggota 0
+     * Putaran 2 (offset 1): Slot 1 (Juz 3-4) = Anggota 0, Slot 0 (Juz 1-2) = Anggota 14
+     */
+    function getMemberIndexForSlot(slotIndex, roundOffset) {
+      return (((slotIndex - roundOffset) % TOTAL_SLOTS) + TOTAL_SLOTS) % TOTAL_SLOTS;
+    }
+
+    function getJuzLabel(slotIndex) {
+      const startJuz = String(slotIndex * 2 + 1).padStart(2, "0");
+      const endJuz = String(slotIndex * 2 + 2).padStart(2, "0");
+      return `Juz ${startJuz}-${endJuz}`;
+    }
+
+    function jumpToNearestSchedule() {
+      const base = parseISODate(state.startDate || DEFAULT_START_DATE);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.round((today - base) / (1000 * 60 * 60 * 24));
+      // Ambil jadwal terdekat yang sedang berlangsung atau akan datang
+      const nearestOffset = Math.max(0, Math.ceil(diffDays / PERIOD_DAYS));
+      setRoundOffset(nearestOffset);
+    }
+
+    // ==================== UI FEEDBACK (TOAST & SYNC) ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = msg;
+      toast.classList.remove("opacity-0", "-translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-3");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function updateSyncBadge(status, text) {
+      const dot = document.getElementById("sync-dot");
+      const label = document.getElementById("sync-text");
+      label.textContent = text;
+      dot.className = "w-2 h-2 rounded-full";
+      if (status === "online") {
+        dot.classList.add("bg-emerald-400", "animate-pulse");
+      } else if (status === "loading") {
+        dot.classList.add("bg-amber-400", "animate-pulse");
+      } else {
+        dot.classList.add("bg-slate-400");
+      }
+    }
+
+    // ==================== FIREBASE INITIALIZATION & SYNC ====================
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          updateSyncBadge("offline", "Mode Lokal (Siap Pakai)");
+          renderAll();
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        // RULE 3: Auth BEFORE Firestore queries
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        isCloudEnabled = true;
+        updateSyncBadge("online", "Live Sync");
+        subscribeSettings();
+        subscribeActivePeriod();
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        isCloudEnabled = false;
+        updateSyncBadge("offline", "Mode Lokal");
+        renderAll();
+      }
+    }
+      document.getElementById("stat-juz").textContent = `${totalJuz} / 30 Juz Selesai`;
+      document.getElementById("stat-percent").textContent = `(${percent}%)`;
+      document.getElementById("stat-members").textContent = `${completedMembers}/${TOTAL_SLOTS} Khatam`;
+      document.getElementById("progress-bar").style.width = `${percent}%`;
+
+      // Khatam Banner
+      const khatamBanner = document.getElementById("khatam-banner");
+      if (totalJuz >= 30) {
+        khatamBanner.classList.remove("hidden");
+      } else {
+        khatamBanner.classList.add("hidden");
+      }
+
+      // 3. Render Member List
+      const listEl = document.getElementById("member-list");
+      const emptyEl = document.getElementById("empty-search");
+      const query = state.searchQuery.trim().toLowerCase();
+
+      let html = "";
+      let visibleCount = 0;
+
+      for (let slot = 0; slot < TOTAL_SLOTS; slot++) {
+        const memberIdx = getMemberIndexForSlot(slot, state.roundOffset);
+        const memberName = state.members[memberIdx] || `Anggota ${memberIdx + 1}`;
+        const juzLabel = getJuzLabel(slot);
+
+        if (query && !memberName.toLowerCase().includes(query) && !juzLabel.toLowerCase().includes(query)) {
+          continue;
+        }
+        visibleCount++;
+
+        const count = Number(state.progressMap[String(slot)] || 0);
+        const isDone = count === 2;
+        const isHalf = count === 1;
+        const popClass = animatedSlotIndex === slot ? "animate-kurma-pop" : "";
+
+        // Row styling based on status
+        const rowBg = isDone
+          ? "bg-emerald-50/90 border-emerald-300 shadow-xs"
+          : isHalf
+          ? "bg-amber-50/60 border-amber-200 shadow-xs"
+          : "bg-white border-slate-200/80 hover:border-emerald-200";
+
+        const badgeStyle = isDone
+          ? "bg-emerald-700 text-white"
+          : "bg-emerald-100 text-emerald-900";
+
+        const statusBadge = isDone
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">Selesai</span>`
+          : isHalf
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">1 Juz</span>`
+          : `<span class="text-[11px] font-medium text-slate-400">Ketuk untuk tanda</span>`;
+
+        const kurmaDisplay = isDone
+          ? `<span class="text-2xl sm:text-3xl leading-none tracking-tight ${popClass}">🌴🌴</span>`
+          : isHalf
+          ? `<span class="text-2xl sm:text-3xl leading-none tracking-tight ${popClass}">🌴</span>`
+          : `<span class="text-xl sm:text-2xl leading-none opacity-25 grayscale">🌴</span>`;
+
+        html += `
+          <button
+            type="button"
+            data-slot="${slot}"
+            aria-label="Lapor progres ${escapeHtml(memberName)} (${juzLabel}), saat ini ${count} juz"
+            class="btn-kurma w-full text-left rounded-2xl border ${rowBg} p-3 sm:p-3.5 transition-all duration-200 flex items-center justify-between gap-3 active:scale-[0.99] cursor-pointer"
+          >
+            <!-- Left: Inisial & Juz -->
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="shrink-0 w-20 py-1.5 px-2 rounded-xl ${badgeStyle} text-center">
+                <span class="block text-xs font-extrabold tracking-tight">${juzLabel}</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-extrabold text-slate-900 text-base sm:text-lg tracking-wide truncate">${escapeHtml(memberName)}</p>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  ${statusBadge}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Interactive Kurma Emoji -->
+            <div class="shrink-0 min-w-[76px] h-11 flex items-center justify-center px-3 rounded-xl bg-white/90 border border-slate-200/80 shadow-xs">
+              ${kurmaDisplay}
+            </div>
+          </button>
+        `;
+      }
+
+      listEl.innerHTML = html;
+      if (visibleCount === 0) {
+        emptyEl.classList.remove("hidden");
+      } else {
+        emptyEl.classList.add("hidden");
+      }
+
+      // Attach click handlers to kurma rows
+      listEl.querySelectorAll(".btn-kurma").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const slot = Number(btn.getAttribute("data-slot"));
+          const current = Number(state.progressMap[String(slot)] || 0);
+          const next = (current + 1) % 3; // 0 -> 1 -> 2 -> 0
+          saveSlotProgress(slot, next);
+        });
+      });
+
+      // Update WA Preview & Send WA Link
+      const waReport = buildWhatsAppReport();
+      const previewEl = document.getElementById("wa-preview-text");
+      if (previewEl) previewEl.textContent = waReport;
+      const sendWaBtn = document.getElementById("btn-send-wa");
+      if (sendWaBtn) sendWaBtn.href = `https://wa.me/?text=${encodeURIComponent(waReport)}`;
+    }
+            if (typeof data.startDate === "string" && data.startDate.length === 10) {
+              state.startDate = data.startDate;
+            }
+          }
+          renderAll();
+        },
+        (error) => {
+          console.error("Error listening settings:", error);
+          updateSyncBadge("offline", "Sinkronisasi Terkendala");
+        }
+      );
+    }
+
+    function subscribeActivePeriod() {
+      const periodKey = getActivePeriodKey();
+
+      if (!isCloudEnabled || !currentUser) {
+        state.progressMap = state.localPeriodsCache[periodKey] || {};
+        renderAll();
+        return;
+      }
+
+      if (unsubPeriod) unsubPeriod();
+
+      // RULE 1: Strict Public Path
+      const periodRef = doc(db, "artifacts", appId, "public", "data", "khataman_periods", periodKey);
+      unsubPeriod = onSnapshot(
+        periodRef,
+        (snap) => {
+          if (snap.exists() && snap.data().progress) {
+            state.progressMap = snap.data().progress;
+          } else {
+            state.progressMap = {};
+          }
+          renderAll();
+        },
+        (error) => {
+          console.error("Error listening period:", error);
+        }
+      );
+    }
+
+    async function saveSlotProgress(slotIndex, newCount) {
+      const periodKey = getActivePeriodKey();
+      state.progressMap[String(slotIndex)] = newCount;
+      state.localPeriodsCache[periodKey] = { ...state.progressMap };
+      renderAll(slotIndex);
+
+      if (!isCloudEnabled || !currentUser) return;
+      try {
+        const periodRef = doc(db, "artifacts", appId, "public", "data", "khataman_periods", periodKey);
+        await setDoc(
+          periodRef,
+          {
+            periodKey,
+            updatedAt: new Date().toISOString(),
+            progress: state.progressMap
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.error("Failed to save progress:", err);
+        showToast("Gagal menyimpan ke server");
+      }
+    }
+
+    async function saveSettingsToCloud(newMembers, newStartDate) {
+      state.members = newMembers;
+      state.startDate = newStartDate;
+      renderAll();
+
+      if (isCloudEnabled && currentUser) {
+        try {
+          const settingsRef = doc(db, "artifacts", appId, "public", "data", "khataman_settings", "main");
+          await setDoc(
+            settingsRef,
+            {
+              members: newMembers,
+              startDate: newStartDate,
+              updatedAt: new Date().toISOString()
+            },
+            { merge: true }
+          );
+        } catch (err) {
+          console.error("Failed to save settings:", err);
+          showToast("Gagal menyimpan pengaturan ke server");
+          return;
+        }
+      }
+      // Re-subscribe in case startDate changed the active period key
+      subscribeActivePeriod();
+      showToast("Pengaturan berhasil disimpan!");
+    }
+
+    async function resetCurrentPeriodProgress() {
+      const periodKey = getActivePeriodKey();
+      state.progressMap = {};
+      state.localPeriodsCache[periodKey] = {};
+      renderAll();
+
+      if (isCloudEnabled && currentUser) {
+        try {
+          const periodRef = doc(db, "artifacts", appId, "public", "data", "khataman_periods", periodKey);
+          await setDoc(periodRef, {
+            periodKey,
+            updatedAt: new Date().toISOString(),
+            progress: {}
+          });
+        } catch (err) {
+          console.error("Failed to reset period:", err);
+          showToast("Gagal mereset data di server");
+          return;
+        }
+      }
+      showToast("Tanda kurma periode ini direset");
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAll(animatedSlotIndex = null) {
+      // 1. Period Header
+      const activeDate = getActivePeriodDate();
+      document.getElementById("active-date-display").textContent = formatMalamSenin(activeDate);
+      const roundNum = state.roundOffset + 1;
+      document.getElementById("round-badge").textContent =
+        roundNum >= 1 ? `Putaran ke-${roundNum}` : `Putaran (${roundNum})`;
+
+      // 2. Calculate Progress Stats
+      let totalJuz = 0;
+      let completedMembers = 0;
+      for (let i = 0; i < TOTAL_SLOTS; i++) {
+        const val = Number(state.progressMap[String(i)] || 0);
+        totalJuz += val;
+        if (val >= 2) completedMembers++;
+      }
+      const percent = Math.round((totalJuz / 30) * 100);
+
+      document.getElementById("stat-juz").textContent = `${totalJuz} / 30 Juz`;
+      document.getElementById("stat-percent").textContent = `(${percent}%)`;
+      document.getElementById("stat-members").textContent = `${completedMembers} / ${TOTAL_SLOTS} Orang`;
+      document.getElementById("progress-bar").style.width = `${percent}%`;
+
+      // Khatam Banner
+      const khatamBanner = document.getElementById("khatam-banner");
+      if (totalJuz >= 30) {
+        khatamBanner.classList.remove("hidden");
+      } else {
+        khatamBanner.classList.add("hidden");
+      }
+
+      // 3. Render Member List
+      const listEl = document.getElementById("member-list");
+      const emptyEl = document.getElementById("empty-search");
+      const query = state.searchQuery.trim().toLowerCase();
+
+      let html = "";
+      let visibleCount = 0;
+
+      for (let slot = 0; slot < TOTAL_SLOTS; slot++) {
+        const memberIdx = getMemberIndexForSlot(slot, state.roundOffset);
+        const memberName = state.members[memberIdx] || `Anggota ${memberIdx + 1}`;
+        const juzLabel = getJuzLabel(slot);
+
+        if (query && !memberName.toLowerCase().includes(query) && !juzLabel.toLowerCase().includes(query)) {
+          continue;
+        }
+        visibleCount++;
+
+        const count = Number(state.progressMap[String(slot)] || 0);
+        const isDone = count === 2;
+        const isHalf = count === 1;
+        const popClass = animatedSlotIndex === slot ? "animate-kurma-pop" : "";
+
+        // Row styling based on status
+        const rowBg = isDone
+          ? "bg-emerald-50/90 border-emerald-300 shadow-xs"
+          : isHalf
+          ? "bg-amber-50/50 border-amber-200 shadow-xs"
+          : "bg-white border-slate-200/80 hover:border-emerald-200";
+
+        const badgeStyle = isDone
+          ? "bg-emerald-700 text-white"
+          : "bg-emerald-100 text-emerald-900";
+
+        const statusText = isDone
+          ? `<span class="text-[11px] font-bold text-emerald-700">2 Juz • Khatam</span>`
+          : isHalf
+          ? `<span class="text-[11px] font-bold text-amber-700">1 Juz</span>`
+          : `<span class="text-[11px] font-medium text-slate-400">Ketuk lapor</span>`;
+
+        html += `
+          <div class="rounded-2xl border ${rowBg} p-3 sm:p-3.5 transition-all duration-200 flex items-center justify-between gap-3">
+            <!-- Left: Juz Badge & Name -->
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="shrink-0 w-16 sm:w-20 py-1.5 px-2 rounded-xl ${badgeStyle} text-center">
+                <span class="block text-xs font-extrabold tracking-tight">${juzLabel}</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-bold text-slate-800 text-sm sm:text-base truncate">${escapeHtml(memberName)}</p>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  ${statusText}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Interactive Kurma Button -->
+            <button
+              type="button"
+              data-slot="${slot}"
+              aria-label="Lapor progres ${escapeHtml(memberName)} (${juzLabel}), saat ini ${count} juz"
+              class="btn-kurma shrink-0 flex flex-col items-center justify-center px-3 py-2 rounded-xl bg-white/90 hover:bg-cream-100 active:scale-95 border border-slate-200/80 shadow-xs transition cursor-pointer"
+            >
+              <div class="flex items-center -space-x-1 ${popClass}">
+                ${getKurmaSVG(count >= 1, "w-7 h-7 sm:w-8 sm:h-8")}
+                ${getKurmaSVG(count >= 2, "w-7 h-7 sm:w-8 sm:h-8")}
+              </div>
+            </button>
+          </div>
+        `;
+      }
+
+      listEl.innerHTML = html;
+      if (visibleCount === 0) {
+        emptyEl.classList.remove("hidden");
+      } else {
+        emptyEl.classList.add("hidden");
+      }
+
+      // Attach click handlers to kurma buttons
+      listEl.querySelectorAll(".btn-kurma").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const slot = Number(btn.getAttribute("data-slot"));
+          const current = Number(state.progressMap[String(slot)] || 0);
+          const next = (current + 1) % 3; // 0 -> 1 -> 2 -> 0
+          saveSlotProgress(slot, next);
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== PERIOD NAVIGATION ====================
+    function setRoundOffset(newOffset) {
+      state.roundOffset = newOffset;
+      subscribeActivePeriod();
+    }
+
+    // ==================== COPY WHATSAPP REPORT ====================
+    function buildWhatsAppReport() {
+      const dateStr = formatMalamSenin(getActivePeriodDate());
+      let totalJuz = 0;
+      let lines = [];
+
+      lines.push(`*KHATAMAN AL-QUR'AN MASJID AL-MARHAMAH*`);
+      lines.push(`📅 ${dateStr}`);
+      lines.push(`🕌 Serambi Masjid Al-Marhamah (Ba'da Maghrib)`);
+      lines.push(`Doa Bersama & Kajian`);
+      lines.push(``);
+
+      // Hitung panjang inisial terpanjang agar titik dua sejajar rapi
+      const maxNameLen = Math.max(5, ...state.members.map((m) => String(m || "").trim().length));
+
+      for (let slot = 0; slot < TOTAL_SLOTS; slot++) {
+        const memberIdx = getMemberIndexForSlot(slot, state.roundOffset);
+        const name = String(state.members[memberIdx] || `Anggota ${memberIdx + 1}`).trim();
+        const paddedName = name.padEnd(maxNameLen, " ");
+        const count = Number(state.progressMap[String(slot)] || 0);
+        totalJuz += count;
+
+        const juzLabel = getJuzLabel(slot);
+        const kurmaMark = count === 2 ? " 🌴🌴" : count === 1 ? " 🌴" : "";
+        lines.push(`${paddedName} : ${juzLabel} =${kurmaMark}`);
+      }
+
+      lines.push(``);
+      lines.push(`Keterangan: 🌴 = 1 Juz | 🌴🌴 = 2 Juz (Khatam)`);
+      lines.push(`Progres: ${totalJuz}/30 Juz`);
+
+      return lines.join("\n");
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Laporan berhasil disalin!");
+      } catch (err) {
+        console.error("Copy failed:", err);
+        showToast("Gagal menyalin laporan");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==================== SETTINGS MODAL LOGIC ====================
+    let tempMembers = [];
+
+    function renderSettingsMemberInputs() {
+      const container = document.getElementById("panel-edit-list");
+      container.innerHTML = tempMembers
+        .map(
+          (name, idx) => `
+          <div class="flex items-center gap-2">
+            <span class="w-16 shrink-0 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg py-1.5 text-center">
+              ${getJuzLabel(idx)}
+            </span>
+            <input
+              type="text"
+              data-idx="${idx}"
+              value="${escapeHtml(name)}"
+              class="member-name-input flex-1 px-3 py-1.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"
+            />
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-move="up" data-idx="${idx}" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 disabled:opacity-30" ${idx === 0 ? "disabled" : ""} title="Geser naik">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+              </button>
+              <button type="button" data-move="down" data-idx="${idx}" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 disabled:opacity-30" ${idx === TOTAL_SLOTS - 1 ? "disabled" : ""} title="Geser turun">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      container.querySelectorAll(".member-name-input").forEach((input) => {
+        input.addEventListener("input", (e) => {
+          const idx = Number(e.target.getAttribute("data-idx"));
+          tempMembers[idx] = e.target.value;
+        });
+      });
+
+      container.querySelectorAll("button[data-move]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-idx"));
+          const dir = btn.getAttribute("data-move");
+          const swapIdx = dir === "up" ? idx - 1 : idx + 1;
+          if (swapIdx >= 0 && swapIdx < TOTAL_SLOTS) {
+            [tempMembers[idx], tempMembers[swapIdx]] = [tempMembers[swapIdx], tempMembers[idx]];
+            renderSettingsMemberInputs();
+          }
+        });
+      });
+    }
+
+    function openSettingsModal() {
+      tempMembers = [...state.members];
+      document.getElementById("input-start-date").value = state.startDate || DEFAULT_START_DATE;
+      document.getElementById("bulk-names-textarea").value = tempMembers.join("\n");
+      renderSettingsMemberInputs();
+      switchSettingsTab("edit");
+      document.getElementById("settings-modal").classList.remove("hidden");
+    }
+
+    function closeSettingsModal() {
+      document.getElementById("settings-modal").classList.add("hidden");
+    }
+
+    function switchSettingsTab(tab) {
+      const btnEdit = document.getElementById("tab-edit-list");
+      const btnBulk = document.getElementById("tab-bulk-paste");
+      const panelEdit = document.getElementById("panel-edit-list");
+      const panelBulk = document.getElementById("panel-bulk-paste");
+
+      if (tab === "edit") {
+        btnEdit.className = "py-2 px-3 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition";
+        btnBulk.className = "py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-800 transition";
+        panelEdit.classList.remove("hidden");
+        panelBulk.classList.add("hidden");
+      } else {
+        btnBulk.className = "py-2 px-3 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition";
+        btnEdit.className = "py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-800 transition";
+        panelBulk.classList.remove("hidden");
+        panelEdit.classList.add("hidden");
+        document.getElementById("bulk-names-textarea").value = tempMembers.join("\n");
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    function bindEvents() {
+      // Period Navigation
+      document.getElementById("btn-prev-period").addEventListener("click", () => setRoundOffset(state.roundOffset - 1));
+      document.getElementById("btn-next-period").addEventListener("click", () => setRoundOffset(state.roundOffset + 1));
+      document.getElementById("btn-nearest").addEventListener("click", () => {
+        jumpToNearestSchedule();
+        showToast("Menampilkan jadwal terdekat");
+      });
+
+      // Toggle WA Preview
+      document.getElementById("btn-toggle-preview").addEventListener("click", () => {
+        const panel = document.getElementById("wa-preview-panel");
+        const chevron = document.getElementById("preview-chevron");
+        panel.classList.toggle("hidden");
+        chevron.classList.toggle("rotate-180");
+      });
+
+      // Search
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("btn-clear-search");
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
+        renderAll();
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderAll();
+      });
+
+      // Copy WA
+      document.getElementById("btn-copy-wa").addEventListener("click", () => {
+        const report = buildWhatsAppReport();
+        copyTextToClipboard(report);
+      });
+
+      // Settings Modal
+      document.getElementById("btn-open-settings").addEventListener("click", openSettingsModal);
+      document.getElementById("btn-close-settings").addEventListener("click", closeSettingsModal);
+      document.getElementById("btn-cancel-settings").addEventListener("click", closeSettingsModal);
+      document.getElementById("tab-edit-list").addEventListener("click", () => switchSettingsTab("edit"));
+      document.getElementById("tab-bulk-paste").addEventListener("click", () => switchSettingsTab("bulk"));
+
+      document.getElementById("btn-apply-bulk").addEventListener("click", () => {
+        const raw = document.getElementById("bulk-names-textarea").value;
+        const lines = raw
+          .split("\n")
+          .map((l) => l.replace(/^\s*\d+[\.\)\-\s]+/, "").trim())
+          .filter(Boolean);
+
+        for (let i = 0; i < TOTAL_SLOTS; i++) {
+          if (lines[i]) tempMembers[i] = lines[i];
+        }
+        renderSettingsMemberInputs();
+        switchSettingsTab("edit");
+        showToast("Daftar nama diterapkan, klik Simpan");
+      });
+
+      document.getElementById("btn-save-settings").addEventListener("click", () => {
+        const cleanedMembers = tempMembers.map((m, i) => (m && m.trim() ? m.trim() : `Anggota ${i + 1}`));
+        const newDate = document.getElementById("input-start-date").value || DEFAULT_START_DATE;
+        closeSettingsModal();
+        saveSettingsToCloud(cleanedMembers, newDate);
+      });
+
+      // Reset to 15 Default Initials
+      document.getElementById("btn-reset-default-members").addEventListener("click", () => {
+        tempMembers = [...DEFAULT_MEMBERS];
+        renderSettingsMemberInputs();
+        document.getElementById("bulk-names-textarea").value = tempMembers.join("\n");
+        showToast("15 inisial default dimuat, klik Simpan");
+      });
+
+      // Custom Reset Confirm Modal
+      const confirmModal = document.getElementById("confirm-modal");
+      document.getElementById("btn-open-reset-confirm").addEventListener("click", () => {
+        document.getElementById("confirm-modal-desc").textContent =
+          `Semua tanda kurma pada ${formatMalamSenin(getActivePeriodDate())} akan dikembalikan ke 0 Juz.`;
+        confirmModal.classList.remove("hidden");
+      });
+      document.getElementById("btn-confirm-cancel").addEventListener("click", () => {
+        confirmModal.classList.add("hidden");
+      });
+      document.getElementById("btn-confirm-ok").addEventListener("click", () => {
+        confirmModal.classList.add("hidden");
+        closeSettingsModal();
+        resetCurrentPeriodProgress();
+      });
+    }
+
+    // ==================== BOOTSTRAP ====================
+    bindEvents();
+    renderAll();
+    initFirebase();
+  </script>
+</body>
+</html>
+```

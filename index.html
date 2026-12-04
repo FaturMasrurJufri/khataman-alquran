@@ -49,7 +49,7 @@
       background-position: 0 0, 13px 13px;
     }
 
-    /* Animasi pop ringan saat ikon kurma diklik */
+    /* Animasi pop ringan saat tanda kurma diketuk */
     @keyframes kurmaPop {
       0% { transform: scale(0.75); }
       60% { transform: scale(1.18); }
@@ -59,7 +59,6 @@
       animation: kurmaPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* Mencegah highlight tap bawaan mobile yang mengganggu */
     button, a {
       -webkit-tap-highlight-color: transparent;
     }
@@ -69,31 +68,36 @@
 
   <!-- ==================== HEADER ISLAMI ==================== -->
   <header class="islamic-pattern text-white shadow-lg rounded-b-3xl relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-b from-emerald-950/30 via-transparent to-emerald-950/75 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-emerald-950/35 via-transparent to-emerald-950/75 pointer-events-none"></div>
 
     <div class="max-w-xl mx-auto px-4 pt-5 pb-7 relative z-10">
-      <!-- Baris Atas: Status Sync & Tombol Kelola Anggota -->
+      <!-- Baris Atas: Indikator Status Live Sync & Tombol Kelola Anggota -->
       <div class="flex items-center justify-between gap-2 mb-4">
-        <div id="sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-950/65 border border-emerald-700/60 text-xs font-semibold text-emerald-100 backdrop-blur-sm">
-          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="sync-text">Mode Lokal</span>
+        <div class="flex items-center gap-1.5 min-w-0">
+          <div id="sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/70 border border-amber-400/50 text-[11px] sm:text-xs font-bold text-amber-100 backdrop-blur-sm truncate">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+            <span id="sync-text" class="truncate">Menghubungkan Cloud...</span>
+          </div>
+          <button id="btn-retry-sync" type="button" class="hidden px-2.5 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-[11px] font-bold text-white shadow-sm transition cursor-pointer shrink-0">
+            Coba Sambung Ulang
+          </button>
         </div>
 
-        <button id="btn-open-members" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs sm:text-sm font-bold text-white border border-white/20 backdrop-blur-sm cursor-pointer">
+        <button id="btn-open-members" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs sm:text-sm font-bold text-white border border-white/20 backdrop-blur-sm cursor-pointer shrink-0">
           <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
-          <span>Kelola Anggota</span>
+          <span>Anggota</span>
         </button>
       </div>
 
       <!-- Judul & Subjudul -->
       <div class="text-center">
         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-          Khataman Al-Qur'an Masjid Al-Marhamah
+          Khataman Al-Qur'an
         </h1>
-        <p class="text-emerald-100/95 text-xs sm:text-sm font-medium mt-1.5">
-          Doa Bersama &amp; Kajian • Serambi Masjid Al-Marhamah • Ba'da Maghrib
+        <p class="text-emerald-100/95 text-xs sm:text-sm font-medium mt-1">
+          Serambi Masjid Al-Marhamah • Doa Bersama &amp; Kajian (Ba'da Maghrib)
         </p>
       </div>
     </div>
@@ -102,7 +106,21 @@
   <!-- ==================== KONTEN UTAMA ==================== -->
   <main class="max-w-xl mx-auto px-4 -mt-4 relative z-20 space-y-4">
 
-    <!-- KARTU NAVIGASI JADWAL (2 MINGGU SEKALI) -->
+    <!-- BANNER ERROR KONEKSI (Hanya muncul saat offline/gagal sinkron) -->
+    <section id="offline-banner" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-3.5 text-rose-800 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-xs">
+      <div class="flex items-start gap-2.5">
+        <span class="text-base leading-none mt-0.5">⚠️</span>
+        <div>
+          <p class="font-bold">Koneksi Cloud Terputus</p>
+          <p id="offline-reason" class="text-rose-700/90 text-xs mt-0.5">Perubahan belum tersinkron ke HP lain. Pastikan internet aktif lalu coba sambung ulang.</p>
+        </div>
+      </div>
+      <button id="btn-retry-banner" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition cursor-pointer">
+        Sambung Ulang
+      </button>
+    </section>
+
+    <!-- KARTU NAVIGASI JADWAL 2 MINGGUAN -->
     <section class="bg-white rounded-2xl shadow-md border border-emerald-900/10 p-4">
       <div class="flex items-center justify-between gap-2 mb-3">
         <span id="round-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
@@ -112,11 +130,10 @@
           <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-          <span>Jadwal Terdekat</span>
+          <span>Periode Terdekat</span>
         </button>
       </div>
 
-      <!-- Tanggal Aktif -->
       <div class="text-center py-2.5 px-3 rounded-xl bg-cream-100/90 border border-cream-200">
         <p class="text-[11px] uppercase tracking-wider font-bold text-emerald-700">Jadwal Khataman Aktif</p>
         <h2 id="active-date-display" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
@@ -127,7 +144,6 @@
         </p>
       </div>
 
-      <!-- Tombol Sebelumnya / Berikutnya -->
       <div class="grid grid-cols-2 gap-2.5 mt-3">
         <button id="btn-prev-period" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] transition text-slate-700 font-bold text-sm border border-slate-200 cursor-pointer">
           <span>◀</span>
@@ -140,7 +156,7 @@
       </div>
     </section>
 
-    <!-- BANNER KHATAM 30 JUZ (Muncul otomatis saat 30/30) -->
+    <!-- BANNER KHATAM 30 JUZ -->
     <section id="khatam-banner" class="hidden bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white rounded-2xl p-4 shadow-md border border-gold-400/60">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-gold-500/25 border border-gold-400/50 flex items-center justify-center shrink-0 text-2xl">
@@ -155,7 +171,7 @@
       </div>
     </section>
 
-    <!-- RINGKASAN PROGRES & RESET -->
+    <!-- KARTU PROGRESS BAR -->
     <section class="bg-white rounded-2xl shadow-sm border border-emerald-900/10 p-4 space-y-3">
       <div class="flex items-end justify-between gap-2">
         <div>
@@ -166,17 +182,15 @@
           </div>
         </div>
         <div class="text-right">
-          <p class="text-[11px] font-semibold text-slate-500">Khatam 2 Juz (🌴🌴)</p>
-          <p id="stat-members" class="text-sm sm:text-base font-extrabold text-slate-800">0 / 15 Orang</p>
+          <p class="text-[11px] font-semibold text-slate-500">Anggota Khatam (🌴🌴)</p>
+          <p id="stat-members" class="text-sm sm:text-base font-extrabold text-slate-800">0 / 15 Anggota</p>
         </div>
       </div>
 
-      <!-- Progress Bar -->
       <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
         <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-gold-500 rounded-full transition-all duration-300" style="width: 0%"></div>
       </div>
 
-      <!-- Keterangan Kurma & Tombol Reset Periode -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
         <div class="inline-flex items-center gap-2 text-xs font-semibold text-amber-900 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200/80">
           <span>🌴 = 1 Juz</span>
@@ -188,7 +202,7 @@
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          <span>Reset Periode Ini</span>
+          <span>Reset Periode</span>
         </button>
       </div>
     </section>
@@ -199,14 +213,14 @@
         Semua (15)
       </button>
       <button type="button" data-filter="pending" class="filter-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
-        Belum Selesai
+        Belum (15)
       </button>
       <button type="button" data-filter="done" class="filter-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
-        Selesai (🌴🌴)
+        Selesai (0)
       </button>
     </section>
 
-    <!-- DAFTAR 15 ANGGOTA & TANDA KURMA -->
+    <!-- DAFTAR ANGGOTA & TANDA KURMA -->
     <section id="member-list" class="space-y-2.5">
       <!-- Dirender secara instan oleh JavaScript -->
     </section>
@@ -240,7 +254,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
           <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
         </svg>
-        <span class="truncate">Preview</span>
+        <span class="truncate">Preview WA</span>
       </button>
     </div>
   </div>
@@ -251,7 +265,7 @@
       <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between">
         <div>
           <h3 class="font-bold text-base">Preview Laporan WhatsApp</h3>
-          <p class="text-xs text-emerald-200">Bisa dicek, diseleksi manual, atau langsung disalin</p>
+          <p class="text-xs text-emerald-200">Siap dicek &amp; disalin ke grup WA</p>
         </div>
         <button type="button" data-close-modal="modal-preview" class="p-2 rounded-xl hover:bg-white/15 transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -261,7 +275,7 @@
       </div>
 
       <div class="p-4 overflow-y-auto flex-1">
-        <textarea id="preview-wa-textarea" rows="16" class="w-full p-3.5 rounded-2xl bg-cream-100 border border-cream-200 font-mono text-xs sm:text-sm text-slate-800 leading-relaxed focus:outline-none focus:border-emerald-500"></textarea>
+        <textarea id="preview-wa-textarea" rows="17" class="w-full p-3.5 rounded-2xl bg-cream-100 border border-cream-200 font-mono text-xs sm:text-sm text-slate-800 leading-relaxed focus:outline-none focus:border-emerald-500"></textarea>
       </div>
 
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
@@ -269,7 +283,7 @@
           Tutup
         </button>
         <button id="btn-copy-from-preview" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition cursor-pointer">
-          Salin Teks
+          Salin Laporan WA
         </button>
       </div>
     </div>
@@ -280,8 +294,8 @@
     <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-base">Kelola 15 Anggota</h3>
-          <p class="text-xs text-emerald-200">Urutan dasar Putaran 1 (Juz 01-02 s/d 29-30)</p>
+          <h3 class="font-bold text-base">Kelola Anggota Khataman</h3>
+          <p class="text-xs text-emerald-200">Tersinkron otomatis ke semua HP</p>
         </div>
         <button type="button" data-close-modal="modal-members" class="p-2 rounded-xl hover:bg-white/15 transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -290,20 +304,38 @@
         </button>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4 flex-1">
-        <!-- Input Daftar 1 Baris = 1 Inisial -->
-        <div>
-          <label for="members-textarea" class="block text-xs font-bold uppercase tracking-wide text-emerald-900 mb-1.5">
-            Daftar Inisial / Nama (1 Baris = 1 Anggota)
-          </label>
-          <p class="text-xs text-slate-500 mb-2">
-            Bisa langsung copy-paste 15 baris dari WhatsApp. Nomor urut di depan nama akan dibersihkan otomatis.
-          </p>
-          <textarea id="members-textarea" rows="10" class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-sm text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"></textarea>
+      <!-- Tab Mode Edit: Satu per Satu vs Edit Massal -->
+      <div class="px-5 pt-3 pb-2 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-2">
+        <button id="tab-edit-list" type="button" class="py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-xs">
+          Edit Satu per Satu
+        </button>
+        <button id="tab-edit-bulk" type="button" class="py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          Edit Massal / Paste
+        </button>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1 space-y-3">
+        <!-- Panel 1: Edit Satu per Satu -->
+        <div id="panel-edit-list" class="space-y-2.5">
+          <div id="members-edit-rows" class="space-y-2">
+            <!-- Baris input anggota dirender dinamis -->
+          </div>
+          <button id="btn-add-member-row" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-1.5">
+            <span>+</span>
+            <span>Tambah Anggota</span>
+          </button>
         </div>
 
-        <!-- Tombol Kembalikan 15 Inisial Default -->
-        <button id="btn-restore-defaults" type="button" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs sm:text-sm transition cursor-pointer">
+        <!-- Panel 2: Edit Massal / Paste -->
+        <div id="panel-edit-bulk" class="hidden space-y-2">
+          <p class="text-xs text-slate-500">
+            Tulis atau <em>copy-paste</em> daftar nama/inisial (1 baris = 1 anggota). Nomor urut di awal baris dibersihkan otomatis.
+          </p>
+          <textarea id="members-bulk-textarea" rows="12" class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-sm text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"></textarea>
+        </div>
+
+        <!-- Tombol Kembalikan Default -->
+        <button id="btn-restore-defaults" type="button" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs transition cursor-pointer">
           Kembalikan 15 Inisial Default (FR - AZ)
         </button>
       </div>
@@ -313,7 +345,7 @@
           Batal
         </button>
         <button id="btn-save-members" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition cursor-pointer">
-          Simpan Perubahan
+          Simpan ke Cloud
         </button>
       </div>
     </div>
@@ -331,7 +363,7 @@
         <div>
           <h4 class="font-extrabold text-slate-900 text-base">Reset Tanda Kurma?</h4>
           <p id="reset-modal-desc" class="text-xs sm:text-sm text-slate-600 mt-1">
-            Seluruh tanda kurma pada periode ini akan dikembalikan ke 0 Juz.
+            Seluruh tanda kurma pada periode ini akan dikembalikan ke 0 Juz di semua HP.
           </p>
         </div>
       </div>
@@ -355,47 +387,55 @@
     </div>
   </div>
 
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <!-- ==================== APPLICATION SCRIPT (FIREBASE PUBLIC SHARED REAL-TIME) ==================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // ==================== KONSTANTA & DATA DEFAULT ====================
     const BASE_START_DATE = "2026-12-06"; // Periode 0: Malam Senin, 6 Desember 2026
     const PERIOD_DAYS = 14; // 2 minggu sekali (jeda 1 Malam Senin)
-    const TOTAL_SLOTS = 15; // 15 orang x 2 juz = 30 juz
+    const JUZ_SLOTS = 15; // 15 slot x 2 juz = 30 juz
 
-    const DEFAULT_MEMBERS = [
+    const DEFAULT_INITIALS = [
       "FR", "WA", "MR", "HS", "AF",
       "AS", "SW", "UU", "SK", "B.YG",
       "PA", "B.AW", "NI", "AH", "AZ"
     ];
+
+    function createDefaultMembers() {
+      return DEFAULT_INITIALS.map((name, idx) => ({
+        id: `m${idx + 1}`,
+        name
+      }));
+    }
 
     const BULAN_ID = [
       "Januari", "Februari", "Maret", "April", "Mei", "Juni",
       "Juli", "Agustus", "September", "Oktober", "November", "Desember"
     ];
 
-    // ==================== STATE APLIKASI (INSTAN / NON-BLOCKING) ====================
+    // ==================== STATE APLIKASI (FIRESTORE SEBAGAI SUMBER UTAMA) ====================
     const state = {
-      members: [...DEFAULT_MEMBERS],
-      periodOffset: 0, // 0 = 6 Des 2026, 1 = 20 Des 2026, dst.
+      members: createDefaultMembers(), // Tampil sementara hingga onSnapshot pertama tiba
+      periodOffset: 0, // 0 = 2026-12-06, 1 = 2026-12-20, dst.
       filter: "all", // "all" | "pending" | "done"
-      progressMap: {}, // { "0": 0|1|2, ..., "14": 0|1|2 } untuk periode aktif
-      periodsCache: {} // cache in-memory per tanggal agar perpindahan periode instan
+      counts: {}, // { [memberId]: 0 | 1 | 2 } untuk periode aktif
+      memberModalTab: "list", // "list" | "bulk"
+      draftMembers: [] // draft sementara di modal Kelola Anggota
     };
 
     // Referensi Firebase
+    const appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "khataman-almarhamah";
     let db = null;
     let auth = null;
     let currentUser = null;
-    let isCloudEnabled = false;
-    let unsubSettings = null;
+    let unsubMembers = null;
     let unsubPeriod = null;
-    const appId = typeof __app_id !== "undefined" ? __app_id : "masjid-al-marhamah-khataman";
+    let hasReceivedFirstSnapshot = false;
 
-    // ==================== HELPER TANGGAL & ROTASI JUZ ====================
+    // ==================== HELPER TANGGAL & PERGESERAN JUZ ====================
     function parseISODate(isoStr) {
       const [y, m, d] = isoStr.split("-").map(Number);
       return new Date(y, m - 1, d);
@@ -422,19 +462,16 @@
       return `Malam Senin, ${dateObj.getDate()} ${BULAN_ID[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
     }
 
-    function getJuzLabel(slotIndex) {
-      const start = String(slotIndex * 2 + 1).padStart(2, "0");
-      const end = String(slotIndex * 2 + 2).padStart(2, "0");
-      return `Juz ${start}-${end}`;
-    }
-
     /**
-     * Rumus pergeseran otomatis:
-     * Periode 0: slot 0 (Juz 01-02) = member 0 (FR)
-     * Periode 1: slot 1 (Juz 03-04) = member 0 (FR), slot 0 (Juz 01-02) = member 14 (AZ)
+     * Rumus pergeseran juz otomatis per periode:
+     * slot = ((index + p) % 15 + 15) % 15
+     * juzAwal = slot * 2 + 1, juzAkhir = slot * 2 + 2
      */
-    function getMemberIndexForSlot(slotIndex, periodOffset) {
-      return (((slotIndex - periodOffset) % TOTAL_SLOTS) + TOTAL_SLOTS) % TOTAL_SLOTS;
+    function getJuzForMember(memberIndex, periodOffset) {
+      const slot = (((memberIndex + periodOffset) % JUZ_SLOTS) + JUZ_SLOTS) % JUZ_SLOTS;
+      const juzAwal = String(slot * 2 + 1).padStart(2, "0");
+      const juzAkhir = String(slot * 2 + 2).padStart(2, "0");
+      return `Juz ${juzAwal}-${juzAkhir}`;
     }
 
     function escapeHtml(str) {
@@ -445,7 +482,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    // ==================== TOAST & STATUS SINKRONISASI ====================
+    // ==================== TOAST & STATUS SINKRONISASI JUJUR ====================
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById("toast");
@@ -457,18 +494,36 @@
       toastTimer = setTimeout(() => {
         toast.classList.add("opacity-0", "-translate-y-3");
         toast.classList.remove("opacity-100", "translate-y-0");
-      }, 2200);
+      }, 2400);
     }
 
-    function setSyncBadge(mode, text) {
+    function setSyncStatus(status, reason = "") {
+      const badge = document.getElementById("sync-badge");
       const dot = document.getElementById("sync-dot");
-      const label = document.getElementById("sync-text");
-      label.textContent = text;
-      dot.className = "w-2 h-2 rounded-full";
-      if (mode === "online") {
-        dot.classList.add("bg-emerald-400", "animate-pulse");
+      const text = document.getElementById("sync-text");
+      const retryHeaderBtn = document.getElementById("btn-retry-sync");
+      const offlineBanner = document.getElementById("offline-banner");
+      const offlineReason = document.getElementById("offline-reason");
+
+      if (status === "connecting") {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/70 border border-amber-400/50 text-[11px] sm:text-xs font-bold text-amber-100 backdrop-blur-sm truncate";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0";
+        text.textContent = "Menghubungkan Cloud...";
+        retryHeaderBtn.classList.add("hidden");
+        offlineBanner.classList.add("hidden");
+      } else if (status === "live") {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-400/50 text-[11px] sm:text-xs font-bold text-emerald-100 backdrop-blur-sm truncate";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0";
+        text.textContent = "Tersinkron Live • Semua HP";
+        retryHeaderBtn.classList.add("hidden");
+        offlineBanner.classList.add("hidden");
       } else {
-        dot.classList.add("bg-amber-400");
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-950/80 border border-rose-400/60 text-[11px] sm:text-xs font-bold text-rose-100 backdrop-blur-sm truncate";
+        dot.className = "w-2 h-2 rounded-full bg-rose-400 shrink-0";
+        text.textContent = "Offline / Gagal Sinkron";
+        retryHeaderBtn.classList.remove("hidden");
+        offlineBanner.classList.remove("hidden");
+        if (reason) offlineReason.textContent = reason;
       }
     }
 
@@ -476,39 +531,39 @@
     function buildWhatsAppReport() {
       const dateStr = formatMalamSenin(getActivePeriodDate());
       let totalJuz = 0;
+      let doneMembers = 0;
+
       const lines = [
         `*KHATAMAN AL-QUR'AN MASJID AL-MARHAMAH*`,
         `📅 ${dateStr}`,
-        `🕌 Serambi Masjid Al-Marhamah • Ba'da Maghrib`,
-        `Doa Bersama & Kajian`,
+        `🕌 Ba'da Maghrib • Serambi Masjid Al-Marhamah`,
+        `(Doa Bersama & Kajian)`,
         ``
       ];
 
       // Padding spasi agar titik dua sejajar rapi
-      const maxLen = Math.max(4, ...state.members.map((m) => String(m || "").trim().length));
+      const maxLen = Math.max(5, ...state.members.map((m) => String(m.name || "").trim().length));
 
-      for (let slot = 0; slot < TOTAL_SLOTS; slot++) {
-        const memberIdx = getMemberIndexForSlot(slot, state.periodOffset);
-        const name = String(state.members[memberIdx] || `Anggota ${memberIdx + 1}`).trim();
+      state.members.forEach((member, idx) => {
+        const name = String(member.name || `Anggota ${idx + 1}`).trim();
         const paddedName = name.padEnd(maxLen, " ");
-        const count = Number(state.progressMap[String(slot)] || 0);
+        const count = Number(state.counts[member.id] || 0);
         totalJuz += count;
+        if (count >= 2) doneMembers++;
 
-        const juzLabel = getJuzLabel(slot);
+        const juzLabel = getJuzForMember(idx, state.periodOffset);
         const kurmaStr = count === 2 ? " 🌴🌴" : count === 1 ? " 🌴" : "";
         lines.push(`${paddedName} : ${juzLabel} =${kurmaStr}`);
-      }
+      });
 
+      const targetJuz = state.members.length * 2;
       lines.push(``);
-      lines.push(`Total: ${totalJuz}/30 Juz`);
-      lines.push(`🌴 = 1 Juz | 🌴🌴 = 2 Juz (Selesai)`);
+      lines.push(`Progress: ${totalJuz}/${targetJuz} Juz (${doneMembers}/${state.members.length} Anggota Khatam)`);
+      lines.push(`Keterangan: 🌴 = 1 Juz | 🌴🌴 = 2 Juz (Selesai)`);
 
       return lines.join("\n");
     }
 
-    /**
-     * Salin teks dengan fallback berlapis (Clipboard API -> textarea execCommand)
-     */
     async function copyTextSafe(text, successMsg = "Laporan WA berhasil disalin!") {
       try {
         if (navigator.clipboard && window.isSecureContext) {
@@ -517,7 +572,7 @@
           return;
         }
       } catch (err) {
-        // Lanjut ke fallback textarea jika diblokir iframe
+        // Fallback ke textarea jika diblokir iframe
       }
 
       const ta = document.createElement("textarea");
@@ -533,44 +588,47 @@
         document.execCommand("copy");
         showToast(successMsg);
       } catch (err) {
-        showToast("Buka menu Preview untuk menyalin manual");
+        showToast("Buka Preview WA untuk menyalin manual");
       }
       document.body.removeChild(ta);
     }
 
     // ==================== RENDER UI ====================
-    function renderAll(animatedSlot = null) {
-      // 1. Header Periode
+    function renderAll(animatedMemberId = null) {
+      // 1. Header Jadwal
       const activeDate = getActivePeriodDate();
       document.getElementById("active-date-display").textContent = formatMalamSenin(activeDate);
       const roundNum = state.periodOffset + 1;
       document.getElementById("round-badge").textContent =
         roundNum >= 1 ? `Putaran ke-${roundNum}` : `Putaran (${roundNum})`;
 
-      // 2. Hitung Statistik
+      // 2. Statistik
+      const totalMembers = state.members.length;
+      const targetJuz = totalMembers * 2;
       let totalJuz = 0;
       let doneCount = 0;
-      for (let i = 0; i < TOTAL_SLOTS; i++) {
-        const val = Number(state.progressMap[String(i)] || 0);
+
+      state.members.forEach((m) => {
+        const val = Number(state.counts[m.id] || 0);
         totalJuz += val;
         if (val >= 2) doneCount++;
-      }
-      const pendingCount = TOTAL_SLOTS - doneCount;
-      const percent = Math.round((totalJuz / 30) * 100);
+      });
 
-      document.getElementById("stat-juz").textContent = `${totalJuz} / 30 Juz`;
+      const pendingCount = totalMembers - doneCount;
+      const percent = targetJuz > 0 ? Math.round((totalJuz / targetJuz) * 100) : 0;
+
+      document.getElementById("stat-juz").textContent = `${totalJuz} / ${targetJuz} Juz`;
       document.getElementById("stat-percent").textContent = `(${percent}%)`;
-      document.getElementById("stat-members").textContent = `${doneCount} / ${TOTAL_SLOTS} Orang`;
+      document.getElementById("stat-members").textContent = `${doneCount} / ${totalMembers} Anggota`;
       document.getElementById("progress-bar").style.width = `${percent}%`;
 
-      // Banner Khatam 30 Juz
       const khatamBanner = document.getElementById("khatam-banner");
-      khatamBanner.classList.toggle("hidden", totalJuz < 30);
+      khatamBanner.classList.toggle("hidden", targetJuz === 0 || totalJuz < targetJuz);
 
-      // Update label jumlah di tombol filter
+      // Update tombol filter
       document.querySelectorAll(".filter-btn").forEach((btn) => {
         const f = btn.getAttribute("data-filter");
-        if (f === "all") btn.textContent = `Semua (${TOTAL_SLOTS})`;
+        if (f === "all") btn.textContent = `Semua (${totalMembers})`;
         if (f === "pending") btn.textContent = `Belum (${pendingCount})`;
         if (f === "done") btn.textContent = `Selesai (${doneCount})`;
 
@@ -588,19 +646,16 @@
       let html = "";
       let visibleCount = 0;
 
-      for (let slot = 0; slot < TOTAL_SLOTS; slot++) {
-        const count = Number(state.progressMap[String(slot)] || 0);
-        if (state.filter === "done" && count < 2) continue;
-        if (state.filter === "pending" && count >= 2) continue;
+      state.members.forEach((member, idx) => {
+        const count = Number(state.counts[member.id] || 0);
+        if (state.filter === "done" && count < 2) return;
+        if (state.filter === "pending" && count >= 2) return;
 
         visibleCount++;
-        const memberIdx = getMemberIndexForSlot(slot, state.periodOffset);
-        const memberName = state.members[memberIdx] || `Anggota ${memberIdx + 1}`;
-        const juzLabel = getJuzLabel(slot);
-
+        const juzLabel = getJuzForMember(idx, state.periodOffset);
         const isDone = count === 2;
         const isHalf = count === 1;
-        const popClass = animatedSlot === slot ? "animate-kurma-pop" : "";
+        const popClass = animatedMemberId === member.id ? "animate-kurma-pop" : "";
 
         const cardBg = isDone
           ? "bg-emerald-50/90 border-emerald-300"
@@ -613,40 +668,44 @@
           : "bg-emerald-100 text-emerald-900";
 
         const statusHtml = isDone
-          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">Khatam 2 Juz</span>`
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">2 Juz • Khatam</span>`
           : isHalf
           ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">1 Juz</span>`
-          : `<span class="text-[11px] font-medium text-slate-400">Belum</span>`;
+          : `<span class="text-[11px] font-medium text-slate-400">Belum dibaca</span>`;
 
         const kurmaContent = isDone
           ? `<span class="text-2xl leading-none ${popClass}">🌴🌴</span>`
           : isHalf
           ? `<span class="text-2xl leading-none ${popClass}">🌴</span>`
-          : `<span class="text-xl leading-none opacity-25 grayscale">🌴</span>`;
+          : `<div class="flex flex-col items-center leading-tight">
+               <span class="text-lg leading-none opacity-25 grayscale">🌴</span>
+               <span class="text-[10px] font-bold text-slate-400 mt-0.5">Ketuk</span>
+             </div>`;
 
         html += `
-          <div class="rounded-2xl border ${cardBg} p-3 transition-colors duration-200 flex items-center justify-between gap-3 shadow-xs">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="shrink-0 w-20 py-1.5 px-2 rounded-xl ${juzBadgeClass} text-center">
-                <span class="block text-xs font-extrabold tracking-tight">${juzLabel}</span>
-              </div>
+          <div class="rounded-2xl border ${cardBg} p-3 transition-colors duration-200 flex items-center justify-between gap-2.5 shadow-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 text-center text-xs font-bold text-slate-400 shrink-0">${idx + 1}.</span>
               <div class="min-w-0">
-                <p class="font-extrabold text-slate-900 text-base tracking-wide truncate">${escapeHtml(memberName)}</p>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <p class="font-extrabold text-slate-900 text-base tracking-wide truncate">${escapeHtml(member.name)}</p>
+                  <span class="shrink-0 py-0.5 px-2 rounded-lg ${juzBadgeClass} text-[11px] font-extrabold tracking-tight">${juzLabel}</span>
+                </div>
                 <div class="mt-0.5">${statusHtml}</div>
               </div>
             </div>
 
             <button
               type="button"
-              data-slot="${slot}"
-              aria-label="Ubah tanda kurma ${escapeHtml(memberName)}"
-              class="btn-kurma shrink-0 min-w-[82px] h-12 flex items-center justify-center px-3 rounded-xl bg-white hover:bg-cream-100 active:scale-95 border border-slate-200 shadow-xs transition cursor-pointer"
+              data-member-id="${escapeHtml(member.id)}"
+              aria-label="Ubah tanda kurma ${escapeHtml(member.name)}"
+              class="btn-kurma shrink-0 min-w-[84px] h-12 flex items-center justify-center px-3 rounded-xl bg-white hover:bg-cream-100 active:scale-95 border border-slate-200 shadow-xs transition cursor-pointer"
             >
               ${kurmaContent}
             </button>
           </div>
         `;
-      }
+      });
 
       listEl.innerHTML = html;
 
@@ -655,93 +714,222 @@
         emptyTextEl.textContent =
           state.filter === "done"
             ? "Belum ada anggota yang khatam 2 juz (🌴🌴)."
-            : "Alhamdulillah, semua anggota sudah selesai 2 juz!";
+            : "Alhamdulillah, semua anggota sudah khatam 2 juz!";
       } else {
         emptyEl.classList.add("hidden");
       }
 
-      // 4. Update Link Kirim WA & Preview
+      // 4. Update Link Kirim WA
       const waReport = buildWhatsAppReport();
       document.getElementById("btn-send-wa").href = `https://wa.me/?text=${encodeURIComponent(waReport)}`;
     }
 
-    // ==================== OPTIMISTIC UPDATE & FIREBASE SYNC ====================
-    async function toggleSlotProgress(slotIndex) {
-      const key = String(slotIndex);
-      const current = Number(state.progressMap[key] || 0);
+    // ==================== FIRESTORE PUBLIC SHARED PATHS ====================
+    function getMembersDocRef() {
+      return doc(db, "artifacts", appId, "public", "data", "khataman_config", "members_list");
+    }
+
+    function getPeriodDocRef(periodKey) {
+      return doc(db, "artifacts", appId, "public", "data", "khataman_periods", periodKey);
+    }
+
+    // ==================== FIRESTORE WRITE OPERATIONS (ATOMIC & ANTI-TIMPA) ====================
+    async function toggleMemberKurma(memberId) {
+      const current = Number(state.counts[memberId] || 0);
       const next = (current + 1) % 3; // 0 -> 1 -> 2 -> 0
       const periodKey = getActivePeriodKey();
 
-      // 1. Update UI seketika (Optimistic)
-      state.progressMap[key] = next;
-      state.periodsCache[periodKey] = { ...state.progressMap };
-      renderAll(slotIndex);
+      // 1. Optimistic UI instan
+      state.counts[memberId] = next;
+      renderAll(memberId);
 
-      // 2. Simpan ke Firestore secara asynchronous jika online
-      if (!isCloudEnabled || !currentUser) return;
+      // 2. Simpan secara atomic merge per field ke Firestore publik
+      if (!db || !currentUser) {
+        showToast("Belum tersambung ke Cloud. Ketuk Sambung Ulang.");
+        return;
+      }
+
       try {
-        const periodRef = doc(db, "artifacts", appId, "public", "data", "khataman_periods", periodKey);
         await setDoc(
-          periodRef,
+          getPeriodDocRef(periodKey),
           {
-            periodKey,
-            updatedAt: new Date().toISOString(),
-            progress: state.progressMap
+            [memberId]: next,
+            updatedAt: serverTimestamp()
           },
           { merge: true }
         );
       } catch (err) {
-        console.error("Gagal simpan progres ke cloud:", err);
+        console.error("Gagal menulis kurma ke Firestore:", err);
+        setSyncStatus("offline", "Gagal menyimpan perubahan ke Cloud. Periksa koneksi internet.");
+        showToast("Gagal menyimpan ke Cloud!");
       }
     }
 
-    async function saveMembersList(newMembers) {
+    async function saveMembersToCloud(newMembers) {
       state.members = newMembers;
       renderAll();
-      showToast("Daftar anggota berhasil disimpan!");
 
-      if (!isCloudEnabled || !currentUser) return;
+      if (!db || !currentUser) {
+        showToast("Belum tersambung ke Cloud. Ketuk Sambung Ulang.");
+        return;
+      }
+
       try {
-        const settingsRef = doc(db, "artifacts", appId, "public", "data", "khataman_settings", "main");
         await setDoc(
-          settingsRef,
+          getMembersDocRef(),
           {
             members: newMembers,
-            updatedAt: new Date().toISOString()
+            updatedAt: serverTimestamp()
           },
           { merge: true }
         );
+        showToast("Daftar anggota tersimpan & tersinkron ke semua HP!");
       } catch (err) {
-        console.error("Gagal simpan anggota ke cloud:", err);
+        console.error("Gagal menyimpan anggota ke Firestore:", err);
+        setSyncStatus("offline", "Gagal menyimpan daftar anggota ke Cloud.");
+        showToast("Gagal menyimpan anggota ke Cloud!");
       }
     }
 
-    async function resetActivePeriod() {
+    async function resetActivePeriodInCloud() {
       const periodKey = getActivePeriodKey();
-      state.progressMap = {};
-      state.periodsCache[periodKey] = {};
-      renderAll();
-      showToast("Tanda kurma periode ini direset");
+      const resetPayload = { updatedAt: serverTimestamp() };
+      state.members.forEach((m) => {
+        resetPayload[m.id] = 0;
+      });
+      Object.keys(state.counts).forEach((k) => {
+        if (k !== "updatedAt") resetPayload[k] = 0;
+      });
 
-      if (!isCloudEnabled || !currentUser) return;
+      // Optimistic UI
+      state.counts = {};
+      renderAll();
+
+      if (!db || !currentUser) {
+        showToast("Belum tersambung ke Cloud. Ketuk Sambung Ulang.");
+        return;
+      }
+
       try {
-        const periodRef = doc(db, "artifacts", appId, "public", "data", "khataman_periods", periodKey);
-        await setDoc(periodRef, {
-          periodKey,
-          updatedAt: new Date().toISOString(),
-          progress: {}
-        });
+        await setDoc(getPeriodDocRef(periodKey), resetPayload);
+        showToast("Tanda kurma periode ini direset di semua HP!");
       } catch (err) {
-        console.error("Gagal reset periode di cloud:", err);
+        console.error("Gagal reset periode di Firestore:", err);
+        setSyncStatus("offline", "Gagal mereset periode di Cloud.");
+        showToast("Gagal mereset di Cloud!");
       }
     }
 
+    // ==================== FIRESTORE REAL-TIME LISTENERS ====================
+    function attachMembersListener() {
+      if (!db || !currentUser) return;
+      if (unsubMembers) unsubMembers();
+
+      unsubMembers = onSnapshot(
+        getMembersDocRef(),
+        (snap) => {
+          hasReceivedFirstSnapshot = true;
+          setSyncStatus("live");
+
+          // ANTI-TIMPA: Hanya update state jika dokumen sudah ada di Firestore.
+          // JANGAN pernah menulis default ke Firestore secara otomatis saat dokumen kosong!
+          if (snap.exists()) {
+            const data = snap.data();
+            if (Array.isArray(data.members) && data.members.length > 0) {
+              state.members = data.members.map((m, idx) => ({
+                id: m.id || `m${idx + 1}`,
+                name: String(m.name || `Anggota ${idx + 1}`).trim()
+              }));
+              renderAll();
+            }
+          }
+        },
+        (error) => {
+          console.error("Members onSnapshot error:", error);
+          setSyncStatus("offline", "Gagal mendengarkan daftar anggota dari Cloud.");
+        }
+      );
+    }
+
+    function attachPeriodListener() {
+      if (!db || !currentUser) return;
+      if (unsubPeriod) unsubPeriod();
+
+      const periodKey = getActivePeriodKey();
+      unsubPeriod = onSnapshot(
+        getPeriodDocRef(periodKey),
+        (snap) => {
+          hasReceivedFirstSnapshot = true;
+          setSyncStatus("live");
+
+          const nextCounts = {};
+          if (snap.exists()) {
+            const data = snap.data();
+            Object.keys(data).forEach((key) => {
+              if (key !== "updatedAt" && key !== "counts" && typeof data[key] === "number") {
+                nextCounts[key] = data[key];
+              }
+            });
+            // Dukungan jika ada field counts berbentuk map
+            if (data.counts && typeof data.counts === "object") {
+              Object.keys(data.counts).forEach((key) => {
+                if (typeof data.counts[key] === "number") {
+                  nextCounts[key] = data.counts[key];
+                }
+              });
+            }
+          }
+
+          state.counts = nextCounts;
+          renderAll();
+        },
+        (error) => {
+          console.error("Period onSnapshot error:", error);
+          setSyncStatus("offline", "Gagal mendengarkan data periode dari Cloud.");
+        }
+      );
+    }
+
+    async function connectFirebase() {
+      setSyncStatus("connecting");
+      hasReceivedFirstSnapshot = false;
+
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          setSyncStatus("offline", "Konfigurasi Cloud (__firebase_config) tidak ditemukan di lingkungan ini.");
+          return;
+        }
+
+        const firebaseConfig =
+          typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+
+        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        // RULE 3: Auth WAJIB selesai sebelum query/listener Firestore
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        attachMembersListener();
+        attachPeriodListener();
+      } catch (err) {
+        console.error("Firebase connect error:", err);
+        setSyncStatus("offline", "Gagal autentikasi atau terhubung ke Cloud. Coba sambung ulang.");
+      }
+    }
+
+    // ==================== NAVIGASI PERIODE ====================
     function switchPeriod(newOffset) {
       state.periodOffset = newOffset;
-      const periodKey = getActivePeriodKey();
-      state.progressMap = state.periodsCache[periodKey] ? { ...state.periodsCache[periodKey] } : {};
+      state.counts = {};
       renderAll();
-      subscribeActivePeriod();
+      attachPeriodListener();
     }
 
     function jumpToNearestPeriod() {
@@ -751,82 +939,62 @@
       const diffDays = Math.round((today - base) / (1000 * 60 * 60 * 24));
       const nearestOffset = Math.max(0, Math.ceil(diffDays / PERIOD_DAYS));
       switchPeriod(nearestOffset);
-      showToast("Menampilkan jadwal terdekat");
+      showToast("Menampilkan periode terdekat");
     }
 
-    // ==================== FIREBASE INIT (BACKGROUND / NON-BLOCKING) ====================
-    async function initFirebaseBackground() {
-      try {
-        if (typeof __firebase_config === "undefined" || !__firebase_config) {
-          setSyncBadge("local", "Mode Lokal");
-          return;
-        }
+    // ==================== MODAL KELOLA ANGGOTA (LIST & BULK) ====================
+    function renderMemberEditRows() {
+      const container = document.getElementById("members-edit-rows");
+      let html = "";
+      state.draftMembers.forEach((m, idx) => {
+        html += `
+          <div class="flex items-center gap-2" data-row-idx="${idx}">
+            <span class="w-6 text-right text-xs font-bold text-slate-400 shrink-0">${idx + 1}.</span>
+            <input
+              type="text"
+              value="${escapeHtml(m.name)}"
+              data-input-idx="${idx}"
+              placeholder="Inisial / Nama"
+              class="member-name-input flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"
+            />
+            <button
+              type="button"
+              data-delete-idx="${idx}"
+              aria-label="Hapus anggota"
+              class="btn-delete-member p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition cursor-pointer shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
 
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
+    function setMemberModalTab(tab) {
+      state.memberModalTab = tab;
+      const tabList = document.getElementById("tab-edit-list");
+      const tabBulk = document.getElementById("tab-edit-bulk");
+      const panelList = document.getElementById("panel-edit-list");
+      const panelBulk = document.getElementById("panel-edit-bulk");
 
-        // RULE 3: Auth sebelum query Firestore
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-
-        isCloudEnabled = true;
-        setSyncBadge("online", "Live Sync");
-        subscribeSettings();
-        subscribeActivePeriod();
-      } catch (err) {
-        console.error("Firebase init error:", err);
-        isCloudEnabled = false;
-        setSyncBadge("local", "Mode Lokal");
+      if (tab === "list") {
+        tabList.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-xs";
+        tabBulk.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100";
+        panelList.classList.remove("hidden");
+        panelBulk.classList.add("hidden");
+        renderMemberEditRows();
+      } else {
+        tabBulk.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-xs";
+        tabList.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100";
+        panelBulk.classList.remove("hidden");
+        panelList.classList.add("hidden");
+        document.getElementById("members-bulk-textarea").value = state.draftMembers.map((m) => m.name).join("\n");
       }
     }
 
-    function subscribeSettings() {
-      if (!isCloudEnabled || !currentUser) return;
-      if (unsubSettings) unsubSettings();
-
-      const settingsRef = doc(db, "artifacts", appId, "public", "data", "khataman_settings", "main");
-      unsubSettings = onSnapshot(
-        settingsRef,
-        (snap) => {
-          if (snap.exists() && Array.isArray(snap.data().members) && snap.data().members.length === TOTAL_SLOTS) {
-            state.members = snap.data().members;
-            renderAll();
-          }
-        },
-        (error) => {
-          console.error("Settings snapshot error:", error);
-        }
-      );
-    }
-
-    function subscribeActivePeriod() {
-      if (!isCloudEnabled || !currentUser) return;
-      if (unsubPeriod) unsubPeriod();
-
-      const periodKey = getActivePeriodKey();
-      const periodRef = doc(db, "artifacts", appId, "public", "data", "khataman_periods", periodKey);
-      unsubPeriod = onSnapshot(
-        periodRef,
-        (snap) => {
-          const remoteProgress = snap.exists() && snap.data().progress ? snap.data().progress : {};
-          state.progressMap = { ...remoteProgress };
-          state.periodsCache[periodKey] = { ...remoteProgress };
-          renderAll();
-        },
-        (error) => {
-          console.error("Period snapshot error:", error);
-        }
-      );
-    }
-
-    // ==================== HELPER MODAL ====================
     function openModal(id) {
       document.getElementById(id).classList.remove("hidden");
     }
@@ -835,20 +1003,18 @@
       document.getElementById(id).classList.add("hidden");
     }
 
-    // ==================== EVENT LISTENERS (100% ADD_EVENT_LISTENER & DELEGATION) ====================
+    // ==================== EVENT LISTENERS ====================
     function bindAllEvents() {
-      // 1. Navigasi Periode
-      document.getElementById("btn-prev-period").addEventListener("click", () => {
-        switchPeriod(state.periodOffset - 1);
-      });
-      document.getElementById("btn-next-period").addEventListener("click", () => {
-        switchPeriod(state.periodOffset + 1);
-      });
-      document.getElementById("btn-nearest").addEventListener("click", () => {
-        jumpToNearestPeriod();
-      });
+      // 1. Retry Sync
+      document.getElementById("btn-retry-sync").addEventListener("click", connectFirebase);
+      document.getElementById("btn-retry-banner").addEventListener("click", connectFirebase);
 
-      // 2. Filter Cepat (Event Delegation)
+      // 2. Navigasi Periode
+      document.getElementById("btn-prev-period").addEventListener("click", () => switchPeriod(state.periodOffset - 1));
+      document.getElementById("btn-next-period").addEventListener("click", () => switchPeriod(state.periodOffset + 1));
+      document.getElementById("btn-nearest").addEventListener("click", jumpToNearestPeriod);
+
+      // 3. Filter Cepat
       document.getElementById("filter-bar").addEventListener("click", (e) => {
         const btn = e.target.closest(".filter-btn");
         if (!btn) return;
@@ -856,83 +1022,147 @@
         renderAll();
       });
 
-      // 3. Klik Tanda Kurma (Event Delegation pada container daftar)
+      // 4. Ketuk Tanda Kurma (Event Delegation)
       document.getElementById("member-list").addEventListener("click", (e) => {
         const btn = e.target.closest(".btn-kurma");
         if (!btn) return;
-        const slot = Number(btn.getAttribute("data-slot"));
-        toggleSlotProgress(slot);
+        const memberId = btn.getAttribute("data-member-id");
+        toggleMemberKurma(memberId);
       });
 
-      // 4. Salin Laporan WA
+      // 5. Salin Laporan WA & Preview WA
       document.getElementById("btn-copy-wa").addEventListener("click", () => {
         copyTextSafe(buildWhatsAppReport());
       });
-
-      // 5. Preview Laporan WA Modal
       document.getElementById("btn-open-preview").addEventListener("click", () => {
         document.getElementById("preview-wa-textarea").value = buildWhatsAppReport();
         openModal("modal-preview");
       });
       document.getElementById("btn-copy-from-preview").addEventListener("click", () => {
         const text = document.getElementById("preview-wa-textarea").value;
-        copyTextSafe(text, "Teks preview berhasil disalin!");
+        copyTextSafe(text, "Laporan WA berhasil disalin!");
       });
 
-      // 6. Kelola Anggota Modal
+      // 6. Modal Kelola Anggota
       document.getElementById("btn-open-members").addEventListener("click", () => {
-        document.getElementById("members-textarea").value = state.members.join("\n");
+        state.draftMembers = state.members.map((m) => ({ ...m }));
+        setMemberModalTab("list");
         openModal("modal-members");
       });
-      document.getElementById("btn-restore-defaults").addEventListener("click", () => {
-        document.getElementById("members-textarea").value = DEFAULT_MEMBERS.join("\n");
-        showToast("15 inisial default dimuat, klik Simpan");
-      });
-      document.getElementById("btn-save-members").addEventListener("click", () => {
-        const raw = document.getElementById("members-textarea").value;
-        const parsed = raw
-          .split("\n")
-          .map((line) => line.replace(/^\s*\d+[\.\)\-\s]+/, "").trim())
-          .filter(Boolean);
 
-        const nextMembers = [];
-        for (let i = 0; i < TOTAL_SLOTS; i++) {
-          nextMembers.push(parsed[i] || DEFAULT_MEMBERS[i]);
+      document.getElementById("tab-edit-list").addEventListener("click", () => {
+        // Sinkronkan dari textarea bulk jika sebelumnya di tab bulk
+        if (state.memberModalTab === "bulk") {
+          const lines = document.getElementById("members-bulk-textarea").value
+            .split("\n")
+            .map((l) => l.replace(/^\s*\d+[\.\)\-\s]+/, "").trim())
+            .filter(Boolean);
+          if (lines.length > 0) {
+            state.draftMembers = lines.map((name, idx) => ({
+              id: state.draftMembers[idx]?.id || `m${Date.now()}_${idx}`,
+              name
+            }));
+          }
         }
-        closeModal("modal-members");
-        saveMembersList(nextMembers);
+        setMemberModalTab("list");
       });
 
-      // 7. Reset Periode Modal
+      document.getElementById("tab-edit-bulk").addEventListener("click", () => {
+        setMemberModalTab("bulk");
+      });
+
+      // Input & Hapus pada daftar edit satu per satu (Event Delegation)
+      document.getElementById("members-edit-rows").addEventListener("input", (e) => {
+        const input = e.target.closest(".member-name-input");
+        if (!input) return;
+        const idx = Number(input.getAttribute("data-input-idx"));
+        if (state.draftMembers[idx]) {
+          state.draftMembers[idx].name = input.value;
+        }
+      });
+
+      document.getElementById("members-edit-rows").addEventListener("click", (e) => {
+        const delBtn = e.target.closest(".btn-delete-member");
+        if (!delBtn) return;
+        const idx = Number(delBtn.getAttribute("data-delete-idx"));
+        if (state.draftMembers.length <= 1) {
+          showToast("Minimal harus ada 1 anggota");
+          return;
+        }
+        state.draftMembers.splice(idx, 1);
+        renderMemberEditRows();
+      });
+
+      document.getElementById("btn-add-member-row").addEventListener("click", () => {
+        state.draftMembers.push({
+          id: `m${Date.now()}`,
+          name: `Anggota ${state.draftMembers.length + 1}`
+        });
+        renderMemberEditRows();
+      });
+
+      document.getElementById("btn-restore-defaults").addEventListener("click", () => {
+        state.draftMembers = createDefaultMembers();
+        if (state.memberModalTab === "list") {
+          renderMemberEditRows();
+        } else {
+          document.getElementById("members-bulk-textarea").value = state.draftMembers.map((m) => m.name).join("\n");
+        }
+        showToast("15 inisial default dimuat, klik Simpan ke Cloud");
+      });
+
+      document.getElementById("btn-save-members").addEventListener("click", () => {
+        let finalMembers = [];
+        if (state.memberModalTab === "bulk") {
+          const lines = document.getElementById("members-bulk-textarea").value
+            .split("\n")
+            .map((l) => l.replace(/^\s*\d+[\.\)\-\s]+/, "").trim())
+            .filter(Boolean);
+          finalMembers = lines.map((name, idx) => ({
+            id: state.members[idx]?.id || `m${Date.now()}_${idx}`,
+            name
+          }));
+        } else {
+          finalMembers = state.draftMembers
+            .map((m) => ({ id: m.id, name: String(m.name || "").trim() }))
+            .filter((m) => m.name.length > 0);
+        }
+
+        if (finalMembers.length === 0) {
+          showToast("Daftar anggota tidak boleh kosong!");
+          return;
+        }
+
+        closeModal("modal-members");
+        saveMembersToCloud(finalMembers);
+      });
+
+      // 7. Modal Reset Periode
       document.getElementById("btn-open-reset").addEventListener("click", () => {
         document.getElementById("reset-modal-desc").textContent =
-          `Seluruh tanda kurma pada ${formatMalamSenin(getActivePeriodDate())} akan dikembalikan ke 0 Juz.`;
+          `Seluruh tanda kurma pada ${formatMalamSenin(getActivePeriodDate())} akan dikembalikan ke 0 Juz di semua HP.`;
         openModal("modal-reset");
       });
       document.getElementById("btn-confirm-reset").addEventListener("click", () => {
         closeModal("modal-reset");
-        resetActivePeriod();
+        resetActivePeriodInCloud();
       });
 
-      // 8. Tutup Modal lewat tombol X / Batal atau klik area backdrop
+      // 8. Tutup Modal (tombol X, Batal, dan klik overlay gelap)
       document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          closeModal(btn.getAttribute("data-close-modal"));
-        });
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
       });
       document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
         backdrop.addEventListener("click", (e) => {
-          if (e.target === backdrop) {
-            backdrop.classList.add("hidden");
-          }
+          if (e.target === backdrop) backdrop.classList.add("hidden");
         });
       });
     }
 
-    // ==================== BOOTSTRAP INSTAN ====================
+    // ==================== BOOTSTRAP APLIKASI ====================
     bindAllEvents();
     renderAll();
-    initFirebaseBackground();
+    connectFirebase();
   </script>
 </body>
 </html>

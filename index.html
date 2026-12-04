@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Khataman Al-Qur'an • Masjid Al-Marhamah</title>
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -22,16 +22,11 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            cream: {
-              50: '#FDFBF7',
-              100: '#F7F2E7',
-              200: '#ECE3D0',
-            },
-            gold: {
-              400: '#E5B85C',
-              500: '#D4A03E',
-              600: '#B58329',
-            }
+            surface: '#f8faf9',
+            emeraldDeep: '#064e3b',
+            emeraldMid: '#047857',
+            goldWarm: '#d97706',
+            goldBright: '#f59e0b',
           }
         }
       }
@@ -39,24 +34,33 @@
   </script>
 
   <style>
-    /* Pola geometris Islami halus untuk header */
-    .islamic-pattern {
+    /* Pola geometris Islami lembut untuk header */
+    .islamic-header {
       background-color: #064e3b;
       background-image:
-        radial-gradient(rgba(229, 184, 92, 0.16) 1.5px, transparent 1.5px),
-        radial-gradient(rgba(229, 184, 92, 0.10) 1.5px, #064e3b 1.5px);
-      background-size: 26px 26px;
-      background-position: 0 0, 13px 13px;
+        radial-gradient(rgba(245, 158, 11, 0.16) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(245, 158, 11, 0.08) 1.5px, #064e3b 1.5px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
     }
 
-    /* Animasi pop ringan saat tanda kurma diketuk */
+    /* Animasi pop halus saat tanda kurma diketuk */
     @keyframes kurmaPop {
-      0% { transform: scale(0.75); }
-      60% { transform: scale(1.18); }
+      0% { transform: scale(0.78); }
+      60% { transform: scale(1.16); }
       100% { transform: scale(1); }
     }
     .animate-kurma-pop {
-      animation: kurmaPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: kurmaPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Animasi putar tombol refresh */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-once {
+      animation: spinSlow 0.7s linear infinite;
     }
 
     button, a {
@@ -64,43 +68,77 @@
     }
   </style>
 </head>
-<body class="bg-cream-50 text-slate-800 font-sans antialiased min-h-screen pb-28 selection:bg-emerald-200 selection:text-emerald-950">
+<body class="bg-surface text-slate-800 font-sans antialiased min-h-screen pb-28 selection:bg-emerald-200 selection:text-emerald-950">
 
   <!-- ==================== HEADER ISLAMI ==================== -->
-  <header class="islamic-pattern text-white shadow-lg rounded-b-3xl relative overflow-hidden">
+  <header class="islamic-header text-white shadow-lg rounded-b-3xl relative overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-b from-emerald-950/35 via-transparent to-emerald-950/75 pointer-events-none"></div>
 
-    <div class="max-w-xl mx-auto px-4 pt-5 pb-7 relative z-10">
-      <!-- Baris Atas: Badge Status Firebase (bisa diklik untuk Diagnostik) & Tombol Kelola Anggota -->
+    <div class="max-w-xl mx-auto px-4 pt-4 pb-7 relative z-10">
+      <!-- Baris Atas: Badge Status Sheets, Tombol Refresh, Gear & Anggota -->
       <div class="flex items-center justify-between gap-2 mb-4">
         <button
-          id="btn-open-diag"
+          id="btn-status-badge"
           type="button"
-          title="Ketuk untuk melihat Diagnostik Firebase"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/75 hover:bg-amber-950/90 active:scale-95 border border-amber-400/50 text-[11px] sm:text-xs font-bold text-amber-100 backdrop-blur-sm transition cursor-pointer min-w-0"
+          title="Pengaturan Google Sheets"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/80 hover:bg-amber-950 active:scale-95 border border-amber-400/50 text-[11px] sm:text-xs font-bold text-amber-100 backdrop-blur-sm transition cursor-pointer min-w-0"
         >
-          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
-          <span id="sync-text" class="truncate">Menghubungkan Firebase...</span>
-          <svg class="w-3.5 h-3.5 opacity-75 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+          <span id="status-label" class="truncate">Mode Lokal • Pasang URL Sheets</span>
         </button>
 
-        <button id="btn-open-members" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs sm:text-sm font-bold text-white border border-white/20 backdrop-blur-sm cursor-pointer shrink-0">
-          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-          <span>Anggota</span>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Tombol Refresh Manual -->
+          <button
+            id="btn-refresh"
+            type="button"
+            title="Refresh data dari Google Sheets"
+            aria-label="Refresh data"
+            class="hidden p-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-white border border-white/20 cursor-pointer"
+          >
+            <svg id="refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+
+          <!-- Tombol Pengaturan (Gear) -->
+          <button
+            id="btn-open-settings"
+            type="button"
+            title="Pengaturan Google Sheets"
+            aria-label="Pengaturan Google Sheets"
+            class="p-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-amber-300 border border-white/20 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+
+          <!-- Tombol Kelola Anggota -->
+          <button
+            id="btn-open-members"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs font-bold text-white border border-white/20 cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="hidden sm:inline">Anggota</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Judul & Subjudul -->
+      <!-- Judul & Info Acara -->
       <div class="text-center">
         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
           Khataman Al-Qur'an
         </h1>
-        <p class="text-emerald-100/95 text-xs sm:text-sm font-medium mt-1">
-          Serambi Masjid Al-Marhamah • Doa Bersama &amp; Kajian (Ba'da Maghrib)
+        <p class="text-emerald-100/95 text-xs sm:text-sm font-semibold mt-1">
+          Serambi Masjid Al-Marhamah • Doa Bersama &amp; Kajian
+        </p>
+        <p class="text-amber-200/90 text-[11px] sm:text-xs font-medium mt-0.5">
+          Ba'da Sholat Maghrib • Malam Senin (Jeda 1 Malam Senin)
         </p>
       </div>
     </div>
@@ -109,41 +147,25 @@
   <!-- ==================== KONTEN UTAMA ==================== -->
   <main class="max-w-xl mx-auto px-4 -mt-4 relative z-20 space-y-4">
 
-    <!-- BANNER ERROR KONEKSI (Hanya muncul saat gagal tersambung) -->
-    <section id="offline-banner" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-3.5 text-rose-800 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-xs">
-      <div class="flex items-start gap-2.5 min-w-0">
-        <span class="text-base leading-none mt-0.5 shrink-0">⚠️</span>
-        <div class="min-w-0">
-          <p class="font-bold">Firebase Tidak Tersambung</p>
-          <p id="offline-reason" class="text-rose-700/90 text-xs mt-0.5 break-words">Ketuk tombol Diagnostik atau Coba Sambung Ulang.</p>
-        </div>
-      </div>
-      <button id="btn-retry-banner" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs transition cursor-pointer">
-        Sambung Ulang
-      </button>
-    </section>
-
-    <!-- KARTU NAVIGASI JADWAL 2 MINGGUAN -->
+    <!-- KARTU NAVIGASI PERIODE -->
     <section class="bg-white rounded-2xl shadow-md border border-emerald-900/10 p-4">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <span id="round-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
-          Putaran ke-1
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <span id="period-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+          Periode #1
         </span>
-        <button id="btn-nearest" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 active:scale-95 transition text-amber-900 border border-amber-200 text-xs font-bold cursor-pointer">
-          <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span>Jadwal Aktif (6 Des 2026)</span>
+        <button id="btn-jump-base" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 active:scale-95 transition text-amber-900 border border-amber-200 text-xs font-bold cursor-pointer">
+          <span>📅</span>
+          <span>6 Des 2026</span>
         </button>
       </div>
 
-      <div class="text-center py-2.5 px-3 rounded-xl bg-cream-100/90 border border-cream-200">
+      <div class="text-center py-2.5 px-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
         <p class="text-[11px] uppercase tracking-wider font-bold text-emerald-700">Jadwal Khataman</p>
-        <h2 id="active-date-display" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
+        <h2 id="active-date-display" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
           Malam Senin, 6 Desember 2026
         </h2>
         <p class="text-[11px] text-slate-500 mt-0.5">
-          Jeda 1 Malam Senin (+14 hari) • Anggota bergeser otomatis tiap periode
+          Pergeseran 2 juz otomatis setiap 14 hari
         </p>
       </div>
 
@@ -160,41 +182,43 @@
     </section>
 
     <!-- BANNER KHATAM 30 JUZ -->
-    <section id="khatam-banner" class="hidden bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white rounded-2xl p-4 shadow-md border border-gold-400/60">
+    <section id="khatam-banner" class="hidden bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white rounded-2xl p-4 shadow-md border border-amber-400/60">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gold-500/25 border border-gold-400/50 flex items-center justify-center shrink-0 text-2xl">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center shrink-0 text-2xl">
           ✨
         </div>
         <div>
           <h3 class="font-extrabold text-sm sm:text-base text-amber-200">Alhamdulillah, Khatam 30 Juz!</h3>
           <p class="text-xs text-emerald-50/95 mt-0.5">
-            Semoga Allah menerima bacaan kita &amp; memberkahi doa bersama di Serambi Masjid Al-Marhamah.
+            Semoga bacaan kita diterima Allah SWT. Mari hadir doa bersama di serambi Masjid Al-Marhamah.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- KARTU PROGRESS BAR -->
+    <!-- KARTU PROGRESS RINGKAS -->
     <section class="bg-white rounded-2xl shadow-sm border border-emerald-900/10 p-4 space-y-3">
       <div class="flex items-end justify-between gap-2">
         <div>
-          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Total Progres Khataman</p>
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Total Progres</p>
           <div class="flex items-baseline gap-2 mt-0.5">
             <span id="stat-juz" class="text-2xl font-extrabold text-emerald-800">0 / 30 Juz</span>
-            <span id="stat-percent" class="text-sm font-bold text-gold-600">(0%)</span>
+            <span id="stat-percent" class="text-sm font-bold text-amber-600">(0%)</span>
           </div>
         </div>
         <div class="text-right">
-          <p class="text-[11px] font-semibold text-slate-500">Anggota Khatam (🌴🌴)</p>
-          <p id="stat-members" class="text-sm sm:text-base font-extrabold text-slate-800">0 / 15 Anggota</p>
+          <p class="text-[11px] font-semibold text-slate-500">Status Anggota</p>
+          <p id="stat-members" class="text-sm sm:text-base font-extrabold text-slate-800">0 / 15 Selesai</p>
         </div>
       </div>
 
-      <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
-        <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-gold-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      <!-- Progress Bar -->
+      <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <!-- Keterangan Kurma & Tombol Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
         <div class="inline-flex items-center gap-2 text-xs font-semibold text-amber-900 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200/80">
           <span>🌴 = 1 Juz</span>
           <span class="text-amber-300">|</span>
@@ -210,32 +234,47 @@
       </div>
     </section>
 
-    <!-- FILTER CEPAT -->
-    <section class="grid grid-cols-3 gap-2" id="filter-bar">
-      <button type="button" data-filter="all" class="filter-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-emerald-700 text-white border-emerald-700 shadow-xs">
+    <!-- FILTER CEPAT (PILL TABS) -->
+    <section id="filter-bar" class="grid grid-cols-3 gap-2">
+      <button type="button" data-filter="all" class="filter-btn py-2 px-2 rounded-full text-xs font-bold border transition cursor-pointer bg-emerald-700 text-white border-emerald-700 shadow-xs">
         Semua (15)
       </button>
-      <button type="button" data-filter="pending" class="filter-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+      <button type="button" data-filter="pending" class="filter-btn py-2 px-2 rounded-full text-xs font-bold border transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
         Belum (15)
       </button>
-      <button type="button" data-filter="done" class="filter-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+      <button type="button" data-filter="done" class="filter-btn py-2 px-2 rounded-full text-xs font-bold border transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
         Selesai (0)
       </button>
     </section>
 
-    <!-- DAFTAR ANGGOTA TERURUT JUZ 01-02 s/d 29-30 -->
+    <!-- DAFTAR ANGGOTA TERURUT JUZ 01-02 s/d JUZ 29-30 -->
     <section id="member-list" class="space-y-2.5">
-      <!-- Dirender secara instan oleh JavaScript -->
+      <!-- Dirender instan oleh JavaScript -->
     </section>
 
-    <!-- STATE KOSONG SAAT FILTER -->
+    <!-- STATE KOSONG FILTER -->
     <div id="empty-filter-state" class="hidden text-center py-8 px-4 bg-white rounded-2xl border border-dashed border-slate-300">
       <p id="empty-filter-text" class="text-slate-500 font-semibold text-sm">Tidak ada anggota pada filter ini.</p>
     </div>
 
+    <!-- FOOTER ELEGAN -->
+    <footer class="pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 border-t border-slate-200/80">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs font-mono text-[11px] font-semibold text-slate-700">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>developer : fatur62</span>
+      </div>
+
+      <button id="btn-open-readme" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 active:scale-95 border border-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span>Baca Saya</span>
+      </button>
+    </footer>
+
   </main>
 
-  <!-- ==================== STICKY BOTTOM ACTION BAR ==================== -->
+  <!-- ==================== STICKY BOTTOM BAR (AKSI WA) ==================== -->
   <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
     <div class="max-w-xl mx-auto px-3 py-2.5 grid grid-cols-3 gap-2">
       <button id="btn-copy-wa" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-95 transition text-white font-bold text-xs sm:text-sm shadow-sm cursor-pointer">
@@ -249,7 +288,7 @@
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
         </svg>
-        <span class="truncate">Kirim ke WA</span>
+        <span class="truncate">Kirim WA</span>
       </a>
 
       <button id="btn-open-preview" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 transition text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm cursor-pointer">
@@ -262,96 +301,80 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 1: DIAGNOSTIK FIREBASE ==================== -->
-  <div id="modal-diag" class="modal-backdrop hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
-        <div>
-          <h3 class="font-bold text-base">Diagnostik Koneksi Firebase</h3>
-          <p class="text-xs text-slate-300">Status sinkronisasi real-time antar HP</p>
-        </div>
-        <button type="button" data-close-modal="modal-diag" class="p-2 rounded-xl hover:bg-white/15 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="p-5 space-y-3 text-xs sm:text-sm">
-        <div class="grid grid-cols-3 gap-2 py-2 border-b border-slate-100">
-          <span class="font-semibold text-slate-500">Status Config</span>
-          <span id="diag-config" class="col-span-2 font-bold text-slate-800 break-all">-</span>
-        </div>
-        <div class="grid grid-cols-3 gap-2 py-2 border-b border-slate-100">
-          <span class="font-semibold text-slate-500">App ID</span>
-          <span id="diag-appid" class="col-span-2 font-mono text-xs text-slate-800 break-all">-</span>
-        </div>
-        <div class="grid grid-cols-3 gap-2 py-2 border-b border-slate-100">
-          <span class="font-semibold text-slate-500">Status Auth</span>
-          <span id="diag-auth" class="col-span-2 font-bold text-slate-800 break-all">-</span>
-        </div>
-        <div class="grid grid-cols-3 gap-2 py-2 border-b border-slate-100">
-          <span class="font-semibold text-slate-500">User UID</span>
-          <span id="diag-uid" class="col-span-2 font-mono text-xs text-slate-700 break-all">-</span>
-        </div>
-        <div class="grid grid-cols-3 gap-2 py-2 border-b border-slate-100">
-          <span class="font-semibold text-slate-500">Firestore Live</span>
-          <span id="diag-firestore" class="col-span-2 font-bold text-slate-800 break-all">-</span>
-        </div>
-        <div id="diag-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
-          <p class="font-bold text-xs mb-1">Pesan Error Asli:</p>
-          <p id="diag-error-msg" class="font-mono text-[11px] break-words"></p>
-        </div>
-      </div>
-
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
-        <button type="button" data-close-modal="modal-diag" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition cursor-pointer">
-          Tutup
-        </button>
-        <button id="btn-retry-diag" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition cursor-pointer">
-          Coba Sambung Ulang
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 2: PREVIEW LAPORAN WA ==================== -->
-  <div id="modal-preview" class="modal-backdrop hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
+  <!-- ==================== MODAL 1: PENGATURAN GOOGLE SHEETS ==================== -->
+  <div id="modal-settings" class="modal-backdrop hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-base">Preview Laporan WhatsApp</h3>
-          <p class="text-xs text-emerald-200">Terurut Juz 01-02 s/d Juz 29-30</p>
+          <h3 class="font-bold text-base">Pengaturan Google Sheets</h3>
+          <p class="text-xs text-emerald-200">Sinkronisasi antar HP via Google Apps Script</p>
         </div>
-        <button type="button" data-close-modal="modal-preview" class="p-2 rounded-xl hover:bg-white/15 transition cursor-pointer">
+        <button type="button" data-close-modal="modal-settings" class="p-2 rounded-xl hover:bg-white/15 transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div class="p-4 overflow-y-auto flex-1">
-        <textarea id="preview-wa-textarea" rows="18" class="w-full p-3.5 rounded-2xl bg-cream-100 border border-cream-200 font-mono text-xs sm:text-sm text-slate-800 leading-relaxed focus:outline-none focus:border-emerald-500"></textarea>
+      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <!-- Info Status Koneksi -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 font-semibold">Status Koneksi</span>
+            <span id="settings-status-text" class="font-bold text-amber-700">Mode Lokal</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 font-semibold">Sinkron Terakhir</span>
+            <span id="settings-last-sync" class="font-mono text-xs text-slate-700">-</span>
+          </div>
+        </div>
+
+        <!-- Kotak Error Asli (muncul hanya jika ada error) -->
+        <div id="settings-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
+          <p class="font-bold text-xs mb-0.5">Pesan Error:</p>
+          <p id="settings-error-msg" class="font-mono text-[11px] break-words"></p>
+        </div>
+
+        <!-- Input URL Web App -->
+        <div class="space-y-1.5">
+          <label for="input-gas-url" class="block font-bold text-slate-700 text-xs sm:text-sm">
+            URL Web App Google Apps Script
+          </label>
+          <input
+            id="input-gas-url"
+            type="url"
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"
+          />
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Tempel URL di sini untuk uji coba langsung di browser. Agar permanen untuk semua anggota di GitHub Pages, tempel URL yang sama pada konstanta <code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-emerald-800">DEFAULT_APPS_SCRIPT_URL</code> di bagian atas script <code class="font-mono">index.html</code>.
+          </p>
+        </div>
       </div>
 
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
-        <button type="button" data-close-modal="modal-preview" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition cursor-pointer">
-          Tutup
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-clear-gas-url" type="button" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm transition cursor-pointer">
+          Hapus URL (Mode Lokal)
         </button>
-        <button id="btn-copy-from-preview" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition cursor-pointer">
-          Salin Laporan WA
-        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" data-close-modal="modal-settings" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-100 transition cursor-pointer">
+            Tutup
+          </button>
+          <button id="btn-save-gas-url" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+            Simpan &amp; Tes Koneksi
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: KELOLA ANGGOTA ==================== -->
+  <!-- ==================== MODAL 2: KELOLA ANGGOTA ==================== -->
   <div id="modal-members" class="modal-backdrop hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
     <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between">
         <div>
           <h3 class="font-bold text-base">Kelola 15 Anggota Khataman</h3>
-          <p class="text-xs text-emerald-200">Urutan dasar Periode 6 Desember 2026</p>
+          <p class="text-xs text-emerald-200">Urutan dasar Periode #1 (6 Des 2026)</p>
         </div>
         <button type="button" data-close-modal="modal-members" class="p-2 rounded-xl hover:bg-white/15 transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -360,37 +383,30 @@
         </button>
       </div>
 
-      <!-- Tab Mode Edit: Satu per Satu vs Edit Massal -->
+      <!-- Tab Mode Edit -->
       <div class="px-5 pt-3 pb-2 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-2">
-        <button id="tab-edit-list" type="button" class="py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-xs">
-          Edit per Baris
+        <button id="tab-edit-boxes" type="button" class="py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-xs">
+          Edit per Kotak (15)
         </button>
         <button id="tab-edit-bulk" type="button" class="py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
-          Paste Massal (15 Baris)
+          Tempel Cepat 15 Baris
         </button>
       </div>
 
       <div class="p-4 overflow-y-auto flex-1 space-y-3">
-        <!-- Panel 1: Edit per Baris -->
-        <div id="panel-edit-list" class="space-y-2.5">
-          <div id="members-edit-rows" class="space-y-2">
-            <!-- Baris input anggota dirender dinamis -->
-          </div>
-          <button id="btn-add-member-row" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-1.5">
-            <span>+</span>
-            <span>Tambah Anggota</span>
-          </button>
+        <!-- Panel 1: 15 Kotak Input -->
+        <div id="panel-edit-boxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <!-- Dirender dinamis -->
         </div>
 
-        <!-- Panel 2: Edit Massal / Paste -->
+        <!-- Panel 2: Tempel Cepat 15 Baris -->
         <div id="panel-edit-bulk" class="hidden space-y-2">
           <p class="text-xs text-slate-500">
-            Tulis atau <em>copy-paste</em> 15 inisial/nama (1 baris = 1 anggota). Nomor urut di awal baris dibersihkan otomatis.
+            Tempel 15 baris inisial/nama dari WhatsApp (1 baris = 1 anggota). Nomor urut di awal baris dibersihkan otomatis.
           </p>
           <textarea id="members-bulk-textarea" rows="12" class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-sm text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"></textarea>
         </div>
 
-        <!-- Tombol Kembalikan Default -->
         <button id="btn-restore-defaults" type="button" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs transition cursor-pointer">
           Kembalikan 15 Inisial Default (FR - AZ)
         </button>
@@ -401,13 +417,13 @@
           Batal
         </button>
         <button id="btn-save-members" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition cursor-pointer">
-          Simpan ke Firebase
+          Simpan Anggota
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: KONFIRMASI RESET PERIODE ==================== -->
+  <!-- ==================== MODAL 3: RESET PERIODE ==================== -->
   <div id="modal-reset" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4">
       <div class="flex items-start gap-3">
@@ -419,7 +435,7 @@
         <div>
           <h4 class="font-extrabold text-slate-900 text-base">Reset Tanda Kurma?</h4>
           <p id="reset-modal-desc" class="text-xs sm:text-sm text-slate-600 mt-1">
-            Seluruh tanda kurma pada periode ini akan dikembalikan ke 0 Juz di semua HP.
+            Seluruh tanda kurma pada periode ini akan dikembalikan ke 0.
           </p>
         </div>
       </div>
@@ -435,26 +451,108 @@
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFIKASI ==================== -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
-    <div class="px-4 py-2.5 rounded-full bg-slate-900/95 text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 border border-white/15">
-      <span class="text-emerald-400 font-bold">✓</span>
-      <span id="toast-message">Berhasil!</span>
+  <!-- ==================== MODAL 4: PREVIEW LAPORAN WA ==================== -->
+  <div id="modal-preview" class="modal-backdrop hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Preview Laporan WhatsApp</h3>
+          <p class="text-xs text-emerald-200">Terurut Juz 01-02 s/d Juz 29-30</p>
+        </div>
+        <button type="button" data-close-modal="modal-preview" class="p-2 rounded-xl hover:bg-white/15 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1">
+        <textarea id="preview-wa-textarea" rows="19" class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 font-mono text-xs sm:text-sm text-slate-800 leading-relaxed focus:outline-none focus:border-emerald-500"></textarea>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+        <a id="btn-send-wa-preview" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+          Kirim WA
+        </a>
+        <div class="flex items-center gap-2">
+          <button type="button" data-close-modal="modal-preview" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-100 transition cursor-pointer">
+            Tutup
+          </button>
+          <button id="btn-copy-from-preview" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+            Salin WA
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ==================== APPLICATION SCRIPT (FIREBASE MODULAR v11.6.1) ==================== -->
-  <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- ==================== MODAL 5: BACA SAYA (README & MIT) ==================== -->
+  <div id="modal-readme" class="modal-backdrop hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Baca Saya &amp; Lisensi</h3>
+          <p class="text-xs text-emerald-200">Khataman Al-Qur'an Masjid Al-Marhamah</p>
+        </div>
+        <button type="button" data-close-modal="modal-readme" class="p-2 rounded-xl hover:bg-white/15 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
 
-    // ==================== KONSTANTA & DATA DEFAULT ====================
+      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div>
+          <h4 class="font-extrabold text-slate-900 mb-1">Cara Pakai untuk Anggota Grup</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Cari inisial nama Anda pada daftar yang sudah terurut dari <strong>Juz 01-02</strong> hingga <strong>Juz 29-30</strong>.</li>
+            <li>Ketuk tombol di sebelah kanan nama Anda: <strong>1x ketuk = 🌴 (1 Juz)</strong>, <strong>2x ketuk = 🌴🌴 (Selesai 2 Juz)</strong>, <strong>3x ketuk = kembali ke 0</strong>.</li>
+            <li>Saat pindah ke periode berikutnya (setiap 14 hari / jeda 1 Malam Senin), jatah juz tiap anggota otomatis bergeser 2 juz.</li>
+            <li>Gunakan tombol <strong>Salin WA</strong> atau <strong>Kirim WA</strong> di bagian bawah untuk membagikan progres ke grup WhatsApp.</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
+          <h4 class="font-extrabold text-slate-800">Lisensi MIT</h4>
+          <p>Copyright &copy; 2026 <strong>fatur62</strong> — Masjid Al-Marhamah.</p>
+          <p>
+            Aplikasi ini bebas digunakan, disalin, dimodifikasi, dan dibagikan untuk kepentingan umat dan kegiatan khataman Al-Qur'an, dengan menyertakan pemberitahuan hak cipta ini.
+          </p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" data-close-modal="modal-readme" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFIKASI (BAWAH LAYAR) ==================== -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 w-max max-w-[92vw]">
+    <div class="px-4 py-2.5 rounded-full bg-slate-900/95 text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 border border-white/15">
+      <span class="text-emerald-400 font-bold">✓</span>
+      <span id="toast-message" class="truncate">Berhasil!</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI SEBELUM UPLOAD KE GITHUB
+    // Contoh: "https://script.google.com/macros/s/AKfycbx.../exec"
+    // =========================================================================
+    const DEFAULT_APPS_SCRIPT_URL = "";
+
+    // ==================== KONSTANTA APLIKASI ====================
     const BASE_START_DATE = "2026-12-06"; // Periode 0: Malam Senin, 6 Desember 2026
     const PERIOD_DAYS = 14;               // Jeda 1 Malam Senin (+14 hari)
-    const JUZ_SLOTS = 15;                 // 15 slot x 2 juz = 30 juz
+    const JUZ_SLOTS = 15;                 // 15 anggota x 2 juz = 30 juz
+    const STORAGE_URL_KEY = "almarhamah_gas_url";
+    const STORAGE_LOCAL_DATA_KEY = "almarhamah_local_data_v1";
 
-    const DEFAULT_INITIALS = [
+    const DEFAULT_MEMBERS = [
       "FR", "WA", "MR", "HS", "AF",
       "AS", "SW", "UU", "SK", "B.YG",
       "PA", "B.AW", "NI", "AH", "AZ"
@@ -465,40 +563,56 @@
       "Juli", "Agustus", "September", "Oktober", "November", "Desember"
     ];
 
-    function createDefaultMembers() {
-      return DEFAULT_INITIALS.map((name, idx) => ({
-        id: `m${idx + 1}`,
-        name
-      }));
-    }
-
     // ==================== STATE APLIKASI ====================
     const state = {
-      members: createDefaultMembers(), // Default sementara sebelum snapshot pertama tiba
-      periodOffset: 0,                 // 0 = 2026-12-06, 1 = 2026-12-20, dst.
-      filter: "all",                   // "all" | "pending" | "done"
-      counts: {},                      // { [memberId]: 0 | 1 | 2 } untuk periode aktif
-      memberModalTab: "list",          // "list" | "bulk"
-      draftMembers: []                 // Draft sementara di modal Kelola Anggota
+      members: [...DEFAULT_MEMBERS],
+      periodOffset: 0,       // 0 = 2026-12-06, 1 = 2026-12-20, dst.
+      filter: "all",         // "all" | "pending" | "done"
+      progress: {},          // { "0": 2, "3": 1, ... } (key = index anggota)
+      memberModalTab: "boxes",
+      draftMembers: [...DEFAULT_MEMBERS],
+      syncStatus: "local",   // "local" | "syncing" | "synced" | "error"
+      lastSyncAt: "-",
+      lastError: "",
+      pendingWrites: 0       // Mencegah auto-refresh menimpa klik yang sedang dikirim
     };
 
-    // State Diagnostik Firebase
-    const diag = {
-      configStatus: "Memeriksa...",
-      appId: typeof __app_id !== "undefined" && __app_id ? __app_id : "khataman-almarhamah",
-      authStatus: "Menunggu...",
-      uid: "-",
-      firestoreStatus: "Belum aktif",
-      lastError: ""
-    };
+    // ==================== HELPER URL & LOCAL STORAGE ====================
+    function getActiveScriptUrl() {
+      if (DEFAULT_APPS_SCRIPT_URL && DEFAULT_APPS_SCRIPT_URL.trim() !== "") {
+        return DEFAULT_APPS_SCRIPT_URL.trim();
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_URL_KEY);
+        return saved ? saved.trim() : "";
+      } catch (e) {
+        return "";
+      }
+    }
 
-    // Referensi Firebase
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let unsubAuth = null;
-    let unsubMembers = null;
-    let unsubPeriod = null;
+    function loadLocalStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_LOCAL_DATA_KEY);
+        if (!raw) return { members: [...DEFAULT_MEMBERS], periods: {} };
+        const parsed = JSON.parse(raw);
+        return {
+          members: Array.isArray(parsed.members) && parsed.members.length === 15
+            ? parsed.members
+            : [...DEFAULT_MEMBERS],
+          periods: parsed.periods && typeof parsed.periods === "object" ? parsed.periods : {}
+        };
+      } catch (e) {
+        return { members: [...DEFAULT_MEMBERS], periods: {} };
+      }
+    }
+
+    function saveLocalStore(data) {
+      try {
+        localStorage.setItem(STORAGE_LOCAL_DATA_KEY, JSON.stringify(data));
+      } catch (e) {
+        console.warn("Gagal menyimpan ke localStorage:", e);
+      }
+    }
 
     // ==================== HELPER TANGGAL & PERGESERAN JUZ ====================
     function parseISODate(isoStr) {
@@ -527,38 +641,34 @@
       return `Malam Senin, ${dateObj.getDate()} ${BULAN_ID[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
     }
 
-    /**
-     * Rumus pergeseran juz otomatis per periode:
-     * slot = ((i + p) % 15 + 15) % 15
-     * Slot 0 = Juz 01-02, Slot 1 = Juz 03-04, ..., Slot 14 = Juz 29-30
-     */
-    function getSlotForMember(memberIndex, periodOffset) {
+    function getJuzBlock(memberIndex, periodOffset) {
       return (((memberIndex + periodOffset) % JUZ_SLOTS) + JUZ_SLOTS) % JUZ_SLOTS;
     }
 
-    function formatJuzFromSlot(slot) {
-      const juzAwal = String(slot * 2 + 1).padStart(2, "0");
-      const juzAkhir = String(slot * 2 + 2).padStart(2, "0");
-      return `Juz ${juzAwal}-${juzAkhir}`;
+    function formatJuzLabel(juzBlock) {
+      const awal = String(juzBlock * 2 + 1).padStart(2, "0");
+      const akhir = String(juzBlock * 2 + 2).padStart(2, "0");
+      return `Juz ${awal}-${akhir}`;
     }
 
     /**
-     * Menghasilkan daftar anggota yang sudah terurut rapi dari Juz 01-02 s/d Juz 29-30
-     * sehingga pergeseran anggota terlihat jelas di setiap periode.
+     * Menghasilkan array 15 baris yang selalu terurut dari Juz 01-02 (juzBlock 0)
+     * hingga Juz 29-30 (juzBlock 14).
      */
-    function getSortedEntriesByJuz() {
+    function getSortedRows() {
       return state.members
-        .map((member, baseIndex) => {
-          const slot = getSlotForMember(baseIndex, state.periodOffset);
+        .map((name, memberIndex) => {
+          const juzBlock = getJuzBlock(memberIndex, state.periodOffset);
+          const kurma = Number(state.progress[String(memberIndex)] || 0);
           return {
-            member,
-            baseIndex,
-            slot,
-            juzLabel: formatJuzFromSlot(slot),
-            count: Number(state.counts[member.id] || 0)
+            memberIndex,
+            name: String(name || `A${memberIndex + 1}`).trim(),
+            juzBlock,
+            juzLabel: formatJuzLabel(juzBlock),
+            kurma
           };
         })
-        .sort((a, b) => a.slot - b.slot || a.baseIndex - b.baseIndex);
+        .sort((a, b) => a.juzBlock - b.juzBlock);
     }
 
     function escapeHtml(str) {
@@ -569,98 +679,110 @@
         .replace(/"/g, "&quot;");
     }
 
-    // ==================== TOAST, STATUS BADGE & DIAGNOSTIK ====================
+    function formatNowTime() {
+      const now = new Date();
+      return now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    // ==================== TOAST & STATUS BADGE ====================
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById("toast");
       const msgEl = document.getElementById("toast-message");
       msgEl.textContent = message;
-      toast.classList.remove("opacity-0", "-translate-y-3");
+      toast.classList.remove("opacity-0", "translate-y-3");
       toast.classList.add("opacity-100", "translate-y-0");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.add("opacity-0", "-translate-y-3");
+        toast.classList.add("opacity-0", "translate-y-3");
         toast.classList.remove("opacity-100", "translate-y-0");
       }, 2400);
     }
 
-    function updateDiagUI() {
-      document.getElementById("diag-config").textContent = diag.configStatus;
-      document.getElementById("diag-appid").textContent = diag.appId;
-      document.getElementById("diag-auth").textContent = diag.authStatus;
-      document.getElementById("diag-uid").textContent = diag.uid;
-      document.getElementById("diag-firestore").textContent = diag.firestoreStatus;
+    function updateStatusUI() {
+      const badge = document.getElementById("btn-status-badge");
+      const dot = document.getElementById("status-dot");
+      const label = document.getElementById("status-label");
+      const refreshBtn = document.getElementById("btn-refresh");
+      const refreshIcon = document.getElementById("refresh-icon");
 
-      const errBox = document.getElementById("diag-error-box");
-      const errMsg = document.getElementById("diag-error-msg");
-      if (diag.lastError) {
+      const settingsStatus = document.getElementById("settings-status-text");
+      const settingsLastSync = document.getElementById("settings-last-sync");
+      const errBox = document.getElementById("settings-error-box");
+      const errMsg = document.getElementById("settings-error-msg");
+
+      const hasUrl = getActiveScriptUrl() !== "";
+      refreshBtn.classList.toggle("hidden", !hasUrl);
+      refreshIcon.classList.toggle("animate-spin-once", state.syncStatus === "syncing");
+
+      if (state.syncStatus === "synced") {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-950/80 hover:bg-emerald-950 active:scale-95 border border-emerald-400/50 text-[11px] sm:text-xs font-bold text-emerald-100 backdrop-blur-sm transition cursor-pointer min-w-0";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0";
+        label.textContent = "Tersinkron • Google Sheets";
+        settingsStatus.textContent = "Terhubung (Google Sheets)";
+        settingsStatus.className = "font-bold text-emerald-700";
+      } else if (state.syncStatus === "syncing") {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/80 hover:bg-amber-950 active:scale-95 border border-amber-400/50 text-[11px] sm:text-xs font-bold text-amber-100 backdrop-blur-sm transition cursor-pointer min-w-0";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0";
+        label.textContent = "Menyinkronkan Sheets...";
+        settingsStatus.textContent = "Menyinkronkan...";
+        settingsStatus.className = "font-bold text-amber-700";
+      } else if (state.syncStatus === "error") {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-950/85 hover:bg-rose-950 active:scale-95 border border-rose-400/60 text-[11px] sm:text-xs font-bold text-rose-100 backdrop-blur-sm transition cursor-pointer min-w-0";
+        dot.className = "w-2 h-2 rounded-full bg-rose-400 shrink-0";
+        label.textContent = "Gagal Sinkron • Ketuk";
+        settingsStatus.textContent = "Error Koneksi";
+        settingsStatus.className = "font-bold text-rose-700";
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/80 hover:bg-amber-950 active:scale-95 border border-amber-400/50 text-[11px] sm:text-xs font-bold text-amber-100 backdrop-blur-sm transition cursor-pointer min-w-0";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+        label.textContent = "Mode Lokal • Pasang URL Sheets";
+        settingsStatus.textContent = "Mode Lokal (Browser ini saja)";
+        settingsStatus.className = "font-bold text-amber-700";
+      }
+
+      settingsLastSync.textContent = state.lastSyncAt;
+
+      if (state.lastError) {
         errBox.classList.remove("hidden");
-        errMsg.textContent = diag.lastError;
+        errMsg.textContent = state.lastError;
       } else {
         errBox.classList.add("hidden");
         errMsg.textContent = "";
       }
     }
 
-    function setSyncStatus(status, reason = "") {
-      const badge = document.getElementById("btn-open-diag");
-      const dot = document.getElementById("sync-dot");
-      const text = document.getElementById("sync-text");
-      const offlineBanner = document.getElementById("offline-banner");
-      const offlineReason = document.getElementById("offline-reason");
-
-      if (status === "connecting") {
-        badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/75 hover:bg-amber-950/90 active:scale-95 border border-amber-400/50 text-[11px] sm:text-xs font-bold text-amber-100 backdrop-blur-sm transition cursor-pointer min-w-0";
-        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0";
-        text.textContent = "Menghubungkan Firebase...";
-        offlineBanner.classList.add("hidden");
-      } else if (status === "live") {
-        badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-950/75 hover:bg-emerald-950/90 active:scale-95 border border-emerald-400/50 text-[11px] sm:text-xs font-bold text-emerald-100 backdrop-blur-sm transition cursor-pointer min-w-0";
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0";
-        text.textContent = "Firebase Tersambung • Live";
-        offlineBanner.classList.add("hidden");
-      } else {
-        badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-950/85 hover:bg-rose-950 active:scale-95 border border-rose-400/60 text-[11px] sm:text-xs font-bold text-rose-100 backdrop-blur-sm transition cursor-pointer min-w-0";
-        dot.className = "w-2 h-2 rounded-full bg-rose-400 shrink-0";
-        text.textContent = "Tidak Tersambung";
-        offlineBanner.classList.remove("hidden");
-        if (reason) offlineReason.textContent = reason;
-      }
-
-      updateDiagUI();
-    }
-
     // ==================== FORMAT LAPORAN WHATSAPP ====================
     function buildWhatsAppReport() {
       const dateStr = formatMalamSenin(getActivePeriodDate());
-      const sortedEntries = getSortedEntriesByJuz();
+      const rows = getSortedRows();
       let totalJuz = 0;
-      let doneMembers = 0;
+      let doneCount = 0;
+
+      rows.forEach((r) => {
+        totalJuz += r.kurma;
+        if (r.kurma >= 2) doneCount++;
+      });
+
+      const padWidth = Math.max(6, ...rows.map((r) => r.name.length));
 
       const lines = [
         `*KHATAMAN AL-QUR'AN MASJID AL-MARHAMAH*`,
         `📅 ${dateStr}`,
-        `🕌 Ba'da Maghrib • Doa Bersama & Kajian di Serambi Masjid`,
+        `🕌 Serambi Masjid Al-Marhamah (Ba'da Maghrib)`,
+        `📊 Progres: ${totalJuz}/30 Juz (${doneCount}/15 Selesai)`,
         ``
       ];
 
-      // Padding spasi agar titik dua sejajar rapi
-      const maxLen = Math.max(5, ...sortedEntries.map((e) => String(e.member.name || "").trim().length));
-
-      sortedEntries.forEach(({ member, juzLabel, count }) => {
-        const name = String(member.name || "").trim();
-        const paddedName = name.padEnd(maxLen, " ");
-        totalJuz += count;
-        if (count >= 2) doneMembers++;
-
-        const kurmaStr = count === 2 ? " 🌴🌴" : count === 1 ? " 🌴" : "";
-        lines.push(`${paddedName} : ${juzLabel} =${kurmaStr}`);
+      rows.forEach((r) => {
+        const padded = r.name.padEnd(padWidth, " ");
+        const kurmaStr = r.kurma === 2 ? "🌴🌴" : r.kurma === 1 ? "🌴" : "";
+        lines.push(`${padded} : ${r.juzLabel} = ${kurmaStr}`);
       });
 
-      const targetJuz = sortedEntries.length * 2;
       lines.push(``);
-      lines.push(`Progress: ${totalJuz}/${targetJuz} Juz (${doneMembers}/${sortedEntries.length} Anggota Khatam)`);
-      lines.push(`Keterangan: 🌴 = 1 Juz | 🌴🌴 = 2 Juz (Selesai)`);
+      lines.push(`Ket: 🌴 = 1 Juz | 🌴🌴 = 2 Juz (Selesai)`);
+      lines.push(`Mari hadir doa bersama & kajian ba'da Maghrib di serambi Masjid Al-Marhamah.`);
 
       return lines.join("\n");
     }
@@ -678,58 +800,53 @@
       try {
         document.execCommand("copy");
         showToast(successMsg);
-      } catch (err) {
-        showToast("Buka Preview WA untuk menyalin manual");
+      } catch (e) {
+        showToast("Silakan salin dari menu Preview WA");
       }
       document.body.removeChild(ta);
     }
 
     // ==================== RENDER UI ====================
-    function renderAll(animatedMemberId = null) {
-      // 1. Header Jadwal
+    function renderAll(animatedMemberIdx = null) {
       const activeDate = getActivePeriodDate();
       document.getElementById("active-date-display").textContent = formatMalamSenin(activeDate);
-      const roundNum = state.periodOffset + 1;
-      document.getElementById("round-badge").textContent =
-        roundNum >= 1 ? `Putaran ke-${roundNum}` : `Putaran (${roundNum})`;
+      const periodNum = state.periodOffset + 1;
+      document.getElementById("period-badge").textContent =
+        periodNum >= 1 ? `Periode #${periodNum}` : `Periode #${periodNum}`;
 
-      // 2. Statistik & Daftar Terurut Juz 01-02 s/d 29-30
-      const sortedEntries = getSortedEntriesByJuz();
-      const totalMembers = sortedEntries.length;
-      const targetJuz = totalMembers * 2;
+      const rows = getSortedRows();
       let totalJuz = 0;
       let doneCount = 0;
 
-      sortedEntries.forEach((e) => {
-        totalJuz += e.count;
-        if (e.count >= 2) doneCount++;
+      rows.forEach((r) => {
+        totalJuz += r.kurma;
+        if (r.kurma >= 2) doneCount++;
       });
 
-      const pendingCount = totalMembers - doneCount;
-      const percent = targetJuz > 0 ? Math.round((totalJuz / targetJuz) * 100) : 0;
+      const pendingCount = rows.length - doneCount;
+      const percent = Math.round((totalJuz / 30) * 100);
 
-      document.getElementById("stat-juz").textContent = `${totalJuz} / ${targetJuz} Juz`;
+      document.getElementById("stat-juz").textContent = `${totalJuz} / 30 Juz`;
       document.getElementById("stat-percent").textContent = `(${percent}%)`;
-      document.getElementById("stat-members").textContent = `${doneCount} / ${totalMembers} Anggota`;
+      document.getElementById("stat-members").textContent = `${doneCount} / 15 Selesai`;
       document.getElementById("progress-bar").style.width = `${percent}%`;
 
-      const khatamBanner = document.getElementById("khatam-banner");
-      khatamBanner.classList.toggle("hidden", targetJuz === 0 || totalJuz < targetJuz);
+      document.getElementById("khatam-banner").classList.toggle("hidden", totalJuz < 30);
 
-      // Update tombol filter
+      // Update Pill Filter Tabs
       document.querySelectorAll(".filter-btn").forEach((btn) => {
         const f = btn.getAttribute("data-filter");
-        if (f === "all") btn.textContent = `Semua (${totalMembers})`;
+        if (f === "all") btn.textContent = `Semua (${rows.length})`;
         if (f === "pending") btn.textContent = `Belum (${pendingCount})`;
         if (f === "done") btn.textContent = `Selesai (${doneCount})`;
 
         const isActive = f === state.filter;
         btn.className = isActive
-          ? "filter-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-emerald-700 text-white border-emerald-700 shadow-xs"
-          : "filter-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
+          ? "filter-btn py-2 px-2 rounded-full text-xs font-bold border transition cursor-pointer bg-emerald-700 text-white border-emerald-700 shadow-xs"
+          : "filter-btn py-2 px-2 rounded-full text-xs font-bold border transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
       });
 
-      // 3. Render Kartu Anggota (Terurut Juz 01-02 s/d Juz 29-30)
+      // Render Daftar Anggota
       const listEl = document.getElementById("member-list");
       const emptyEl = document.getElementById("empty-filter-state");
       const emptyTextEl = document.getElementById("empty-filter-text");
@@ -737,57 +854,63 @@
       let html = "";
       let visibleCount = 0;
 
-      sortedEntries.forEach(({ member, juzLabel, count }) => {
-        if (state.filter === "done" && count < 2) return;
-        if (state.filter === "pending" && count >= 2) return;
-
+      rows.forEach((r) => {
+        if (state.filter === "done" && r.kurma < 2) return;
+        if (state.filter === "pending" && r.kurma >= 2) return;
         visibleCount++;
-        const isDone = count === 2;
-        const isHalf = count === 1;
-        const popClass = animatedMemberId === member.id ? "animate-kurma-pop" : "";
+
+        const isDone = r.kurma === 2;
+        const isHalf = r.kurma === 1;
+        const popClass = animatedMemberIdx === r.memberIndex ? "animate-kurma-pop" : "";
 
         const cardBg = isDone
           ? "bg-emerald-50/90 border-emerald-300"
           : isHalf
-          ? "bg-amber-50/60 border-amber-200"
+          ? "bg-amber-50/70 border-amber-200"
           : "bg-white border-slate-200/90 hover:border-emerald-200";
 
         const juzBadgeClass = isDone
           ? "bg-emerald-700 text-white"
           : "bg-emerald-100 text-emerald-900";
 
-        const statusHtml = isDone
-          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">2 Juz • Selesai</span>`
+        const statusText = isDone
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">Selesai 2 Juz</span>`
           : isHalf
           ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">1 Juz</span>`
-          : `<span class="text-[11px] font-medium text-slate-400">Belum dibaca</span>`;
+          : `<span class="text-[11px] font-medium text-slate-400">Belum</span>`;
 
-        const kurmaContent = isDone
-          ? `<span class="text-2xl leading-none ${popClass}">🌴🌴</span>`
-          : isHalf
-          ? `<span class="text-2xl leading-none ${popClass}">🌴</span>`
-          : `<div class="flex flex-col items-center leading-tight">
-               <span class="text-lg leading-none opacity-25 grayscale">🌴</span>
-               <span class="text-[10px] font-bold text-slate-400 mt-0.5">Ketuk</span>
-             </div>`;
+        let btnClass = "";
+        let btnInner = "";
+
+        if (isDone) {
+          btnClass = "bg-emerald-600 hover:bg-emerald-700 border-emerald-700 text-white shadow-sm";
+          btnInner = `<span class="text-xl sm:text-2xl leading-none ${popClass}">🌴🌴</span>`;
+        } else if (isHalf) {
+          btnClass = "bg-amber-100 hover:bg-amber-200 border-amber-300 text-amber-900 shadow-xs";
+          btnInner = `<span class="text-xl sm:text-2xl leading-none ${popClass}">🌴</span>`;
+        } else {
+          btnClass = "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-500";
+          btnInner = `<span class="text-xs font-bold">Ketuk 🌴</span>`;
+        }
 
         html += `
-          <div class="rounded-2xl border ${cardBg} p-3 transition-colors duration-200 flex items-center justify-between gap-2.5 shadow-xs">
+          <div class="rounded-2xl border ${cardBg} p-3 transition-colors duration-200 flex items-center justify-between gap-2.5 shadow-2xs">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="shrink-0 py-1.5 px-2.5 rounded-xl ${juzBadgeClass} text-xs font-extrabold tracking-tight">${juzLabel}</span>
+              <span class="shrink-0 py-1.5 px-2.5 rounded-xl ${juzBadgeClass} text-xs font-extrabold tracking-tight">${r.juzLabel}</span>
               <div class="min-w-0">
-                <p class="font-extrabold text-slate-900 text-base tracking-wide truncate">${escapeHtml(member.name)}</p>
-                <div class="mt-0.5">${statusHtml}</div>
+                <p class="font-extrabold text-slate-900 text-base tracking-wide truncate">${escapeHtml(r.name)}</p>
+                <div class="mt-0.5">${statusText}</div>
               </div>
             </div>
 
             <button
               type="button"
-              data-member-id="${escapeHtml(member.id)}"
-              aria-label="Ubah tanda kurma ${escapeHtml(member.name)}"
-              class="btn-kurma shrink-0 min-w-[88px] h-12 flex items-center justify-center px-3 rounded-xl bg-white hover:bg-cream-100 active:scale-95 border border-slate-200 shadow-xs transition cursor-pointer"
+              data-member-idx="${r.memberIndex}"
+              data-juz-label="${r.juzLabel}"
+              aria-label="Ubah tanda kurma ${escapeHtml(r.name)}"
+              class="btn-kurma shrink-0 min-w-[96px] h-12 flex items-center justify-center px-3 rounded-xl border active:scale-95 transition cursor-pointer ${btnClass}"
             >
-              ${kurmaContent}
+              ${btnInner}
             </button>
           </div>
         `;
@@ -800,348 +923,199 @@
         emptyTextEl.textContent =
           state.filter === "done"
             ? "Belum ada anggota yang selesai 2 juz (🌴🌴)."
-            : "Alhamdulillah, semua anggota sudah khatam 2 juz!";
+            : "Alhamdulillah, semua anggota sudah selesai 2 juz!";
       } else {
         emptyEl.classList.add("hidden");
       }
 
-      // 4. Update Link Kirim WA
-      const waReport = buildWhatsAppReport();
-      document.getElementById("btn-send-wa").href = `https://wa.me/?text=${encodeURIComponent(waReport)}`;
+      // Update link Kirim WA
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(buildWhatsAppReport())}`;
+      document.getElementById("btn-send-wa").href = waUrl;
+      document.getElementById("btn-send-wa-preview").href = waUrl;
     }
 
-    // ==================== FIRESTORE PATHS WAJIB (6 SEGMEN PUBLIK) ====================
-    function getMembersDocRef() {
-      return doc(db, "artifacts", diag.appId, "public", "data", "khataman_config", "members_list");
-    }
-
-    function getPeriodDocRef(periodKey) {
-      return doc(db, "artifacts", diag.appId, "public", "data", "khataman_periods", periodKey);
-    }
-
-    // ==================== FIRESTORE WRITE OPERATIONS (ATOMIC MERGE) ====================
-    async function toggleMemberKurma(memberId) {
-      const current = Number(state.counts[memberId] || 0);
-      const next = (current + 1) % 3; // 0 -> 1 -> 2 -> 0
-      const periodKey = getActivePeriodKey();
-
-      // 1. Optimistic UI instan
-      state.counts[memberId] = next;
-      renderAll(memberId);
-
-      // 2. Pastikan Auth & Firestore siap sebelum menulis
-      if (!db || !currentUser) {
-        showToast("Belum tersambung ke Firebase. Ketuk badge status di atas.");
-        return;
+    // ==================== KONEKSI GOOGLE APPS SCRIPT (GET & POST) ====================
+    function applyServerPayload(payload) {
+      if (Array.isArray(payload.members) && payload.members.length === 15) {
+        state.members = payload.members.map((m, i) => String(m || DEFAULT_MEMBERS[i]).trim());
       }
-
-      try {
-        await setDoc(
-          getPeriodDocRef(periodKey),
-          {
-            progress: { [memberId]: next },
-            updatedAt: serverTimestamp()
-          },
-          { merge: true }
-        );
-      } catch (err) {
-        console.error("Gagal menulis kurma ke Firestore:", err);
-        diag.firestoreStatus = "Error menulis data";
-        diag.lastError = err?.message || String(err);
-        setSyncStatus("offline", "Gagal menyimpan ke Firebase: " + diag.lastError);
-        showToast("Gagal menyimpan ke Firebase!");
+      if (payload.progress && typeof payload.progress === "object") {
+        state.progress = { ...payload.progress };
+      } else {
+        state.progress = {};
       }
-    }
-
-    async function saveMembersToCloud(newMembers) {
-      state.members = newMembers;
+      state.lastSyncAt = formatNowTime();
+      state.lastError = "";
+      state.syncStatus = "synced";
+      updateStatusUI();
       renderAll();
+    }
 
-      if (!db || !currentUser) {
-        showToast("Belum tersambung ke Firebase.");
+    async function fetchPeriodData(isSilent = false) {
+      const scriptUrl = getActiveScriptUrl();
+      const periodKey = getActivePeriodKey();
+
+      // Mode Lokal jika URL kosong
+      if (!scriptUrl) {
+        const local = loadLocalStore();
+        state.members = local.members;
+        state.progress = local.periods[periodKey] ? { ...local.periods[periodKey] } : {};
+        state.syncStatus = "local";
+        state.lastError = "";
+        updateStatusUI();
+        renderAll();
         return;
       }
 
+      // Jangan timpa jika ada klik yang sedang dikirim
+      if (isSilent && state.pendingWrites > 0) return;
+
+      if (!isSilent) {
+        state.syncStatus = "syncing";
+        updateStatusUI();
+      }
+
       try {
-        await setDoc(
-          getMembersDocRef(),
-          {
-            members: newMembers,
-            updatedAt: serverTimestamp()
-          },
-          { merge: true }
-        );
-        showToast("Daftar anggota tersimpan & tersinkron ke semua HP!");
+        const url = `${scriptUrl}?action=get&period=${encodeURIComponent(periodKey)}`;
+        const res = await fetch(url, { method: "GET" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || "Respon server tidak valid");
+
+        // Pastikan user tidak pindah periode saat fetch berlangsung
+        if (getActivePeriodKey() === periodKey && state.pendingWrites === 0) {
+          applyServerPayload(json);
+        }
       } catch (err) {
-        console.error("Gagal menyimpan anggota ke Firestore:", err);
-        diag.firestoreStatus = "Error menulis anggota";
-        diag.lastError = err?.message || String(err);
-        setSyncStatus("offline", "Gagal menyimpan anggota: " + diag.lastError);
-        showToast("Gagal menyimpan anggota ke Firebase!");
+        console.error("Gagal GET Google Sheets:", err);
+        state.syncStatus = "error";
+        state.lastError = err?.message || String(err);
+        updateStatusUI();
+        if (!isSilent) {
+          showToast("Gagal memuat data dari Google Sheets");
+        }
       }
     }
 
-    async function resetActivePeriodInCloud() {
+    async function postToSheets(bodyObj) {
+      const scriptUrl = getActiveScriptUrl();
+      if (!scriptUrl) return null;
+
+      state.pendingWrites++;
+      state.syncStatus = "syncing";
+      updateStatusUI();
+
+      try {
+        // WAJIB text/plain agar bebas CORS preflight dari GitHub Pages ke Google Apps Script
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(bodyObj)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || "Gagal menyimpan ke Sheets");
+
+        state.pendingWrites = Math.max(0, state.pendingWrites - 1);
+        if (state.pendingWrites === 0) {
+          applyServerPayload(json);
+        }
+        return json;
+      } catch (err) {
+        state.pendingWrites = Math.max(0, state.pendingWrites - 1);
+        console.error("Gagal POST Google Sheets:", err);
+        state.syncStatus = "error";
+        state.lastError = err?.message || String(err);
+        updateStatusUI();
+        showToast("Gagal menyimpan ke Google Sheets");
+        return null;
+      }
+    }
+
+    // ==================== AKSI DATA (KURMA, ANGGOTA, RESET) ====================
+    async function handleToggleKurma(memberIndex, juzLabel) {
+      const key = String(memberIndex);
+      const current = Number(state.progress[key] || 0);
+      const next = (current + 1) % 3;
       const periodKey = getActivePeriodKey();
-      const emptyProgress = {};
-      state.members.forEach((m) => {
-        emptyProgress[m.id] = 0;
+      const inisial = state.members[memberIndex] || `A${memberIndex + 1}`;
+
+      // 1. Optimistic UI Instan
+      state.progress[key] = next;
+      renderAll(memberIndex);
+
+      // 2. Simpan Lokal atau Kirim ke Google Sheets
+      const scriptUrl = getActiveScriptUrl();
+      if (!scriptUrl) {
+        const local = loadLocalStore();
+        local.members = [...state.members];
+        if (!local.periods[periodKey]) local.periods[periodKey] = {};
+        local.periods[periodKey][key] = next;
+        saveLocalStore(local);
+        return;
+      }
+
+      await postToSheets({
+        action: "setKurma",
+        period: periodKey,
+        memberIndex,
+        inisial,
+        juzLabel,
+        kurma: next
       });
+    }
 
-      // Optimistic UI
-      state.counts = {};
+    async function handleSaveMembers(newMembers15) {
+      state.members = [...newMembers15];
       renderAll();
 
-      if (!db || !currentUser) {
-        showToast("Belum tersambung ke Firebase.");
+      const scriptUrl = getActiveScriptUrl();
+      if (!scriptUrl) {
+        const local = loadLocalStore();
+        local.members = [...newMembers15];
+        saveLocalStore(local);
+        showToast("Daftar 15 anggota tersimpan (Mode Lokal)");
         return;
       }
 
-      try {
-        await setDoc(getPeriodDocRef(periodKey), {
-          progress: emptyProgress,
-          updatedAt: serverTimestamp()
-        });
-        showToast("Tanda kurma periode ini direset di semua HP!");
-      } catch (err) {
-        console.error("Gagal reset periode di Firestore:", err);
-        diag.firestoreStatus = "Error reset periode";
-        diag.lastError = err?.message || String(err);
-        setSyncStatus("offline", "Gagal mereset periode: " + diag.lastError);
-        showToast("Gagal mereset di Firebase!");
+      const res = await postToSheets({
+        action: "saveMembers",
+        members: newMembers15
+      });
+      if (res) {
+        showToast("Daftar 15 anggota tersimpan ke Google Sheets!");
       }
     }
 
-    // ==================== FIRESTORE REAL-TIME LISTENERS ====================
-    function attachMembersListener() {
-      if (!db || !currentUser) return;
-      if (unsubMembers) unsubMembers();
-
-      unsubMembers = onSnapshot(
-        getMembersDocRef(),
-        (snap) => {
-          diag.firestoreStatus = "Aktif (Live Listener)";
-          diag.lastError = "";
-          setSyncStatus("live");
-
-          // ANTI-TIMPA: Hanya update jika dokumen sudah ada di Firestore.
-          if (snap.exists()) {
-            const data = snap.data();
-            if (Array.isArray(data.members) && data.members.length > 0) {
-              state.members = data.members.map((m, idx) => ({
-                id: m.id || `m${idx + 1}`,
-                name: String(m.name || `Anggota ${idx + 1}`).trim()
-              }));
-              renderAll();
-            }
-          }
-        },
-        (error) => {
-          console.error("Members onSnapshot error:", error);
-          diag.firestoreStatus = "Listener Anggota Gagal";
-          diag.lastError = error?.message || String(error);
-          setSyncStatus("offline", diag.lastError);
-        }
-      );
-    }
-
-    function attachPeriodListener() {
-      if (!db || !currentUser) return;
-      if (unsubPeriod) unsubPeriod();
-
+    async function handleResetPeriod() {
       const periodKey = getActivePeriodKey();
-      unsubPeriod = onSnapshot(
-        getPeriodDocRef(periodKey),
-        (snap) => {
-          diag.firestoreStatus = `Aktif (${periodKey})`;
-          diag.lastError = "";
-          setSyncStatus("live");
+      state.progress = {};
+      renderAll();
 
-          const nextCounts = {};
-          if (snap.exists()) {
-            const data = snap.data();
-            // Baca format nested map `progress: { m1: 2 }`
-            if (data.progress && typeof data.progress === "object") {
-              Object.keys(data.progress).forEach((key) => {
-                if (typeof data.progress[key] === "number") {
-                  nextCounts[key] = data.progress[key];
-                }
-              });
-            }
-            // Kompatibilitas mundur jika ada field langsung di root dokumen
-            Object.keys(data).forEach((key) => {
-              if (key !== "updatedAt" && key !== "progress" && typeof data[key] === "number") {
-                if (typeof nextCounts[key] !== "number") {
-                  nextCounts[key] = data[key];
-                }
-              }
-            });
-          }
-
-          state.counts = nextCounts;
-          renderAll();
-        },
-        (error) => {
-          console.error("Period onSnapshot error:", error);
-          diag.firestoreStatus = "Listener Periode Gagal";
-          diag.lastError = error?.message || String(error);
-          setSyncStatus("offline", diag.lastError);
-        }
-      );
-    }
-
-    // ==================== INISIALISASI FIREBASE & AUTH TERLEBIH DAHULU ====================
-    async function connectFirebase() {
-      setSyncStatus("connecting");
-      diag.lastError = "";
-
-      // 1. Cek __firebase_config dari Canvas
-      let firebaseConfig = null;
-      try {
-        if (typeof __firebase_config !== "undefined" && __firebase_config) {
-          firebaseConfig = typeof __firebase_config === "string"
-            ? JSON.parse(__firebase_config)
-            : __firebase_config;
-        }
-      } catch (parseErr) {
-        diag.configStatus = "Gagal parse JSON";
-        diag.lastError = parseErr?.message || String(parseErr);
-        setSyncStatus("offline", "Format __firebase_config tidak valid.");
+      const scriptUrl = getActiveScriptUrl();
+      if (!scriptUrl) {
+        const local = loadLocalStore();
+        local.periods[periodKey] = {};
+        saveLocalStore(local);
+        showToast("Tanda kurma periode ini direset (Mode Lokal)");
         return;
       }
 
-      if (!firebaseConfig || !firebaseConfig.projectId) {
-        diag.configStatus = "Tidak ditemukan";
-        diag.authStatus = "Dibatalkan";
-        diag.firestoreStatus = "Tidak aktif";
-        diag.lastError = "Variabel global __firebase_config tidak tersedia di lingkungan ini.";
-        setSyncStatus("offline", diag.lastError);
-        return;
-      }
-
-      diag.configStatus = `OK (${firebaseConfig.projectId})`;
-      updateDiagUI();
-
-      try {
-        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        // 2. Pasang onAuthStateChanged: HANYA jalankan listener Firestore setelah user terautentikasi
-        if (unsubAuth) unsubAuth();
-        unsubAuth = onAuthStateChanged(auth, (user) => {
-          if (user) {
-            currentUser = user;
-            diag.authStatus = user.isAnonymous ? "Terautentikasi (Anonim)" : "Terautentikasi (Custom Token)";
-            diag.uid = user.uid;
-            updateDiagUI();
-
-            // Mulai listener Firestore sekarang
-            attachMembersListener();
-            attachPeriodListener();
-          } else {
-            currentUser = null;
-            diag.authStatus = "Belum login";
-            diag.uid = "-";
-            updateDiagUI();
-          }
-        });
-
-        // 3. Jalankan Auth (Custom Token prioritas utama, fallback Anonim)
-        const initialToken = typeof __initial_auth_token !== "undefined" && __initial_auth_token
-          ? __initial_auth_token
-          : null;
-
-        if (initialToken) {
-          try {
-            await signInWithCustomToken(auth, initialToken);
-          } catch (tokenErr) {
-            console.warn("Custom token gagal, fallback ke signInAnonymously:", tokenErr);
-            await signInAnonymously(auth);
-          }
-        } else {
-          await signInAnonymously(auth);
-        }
-      } catch (err) {
-        console.error("Firebase connect error:", err);
-        diag.authStatus = "Gagal Auth";
-        diag.firestoreStatus = "Tidak aktif";
-        diag.lastError = err?.message || String(err);
-        setSyncStatus("offline", diag.lastError);
+      const res = await postToSheets({
+        action: "resetPeriod",
+        period: periodKey
+      });
+      if (res) {
+        showToast("Tanda kurma periode ini direset di Google Sheets!");
       }
     }
 
-    // ==================== NAVIGASI PERIODE ====================
+    // ==================== NAVIGASI PERIODE & MODAL HELPERS ====================
     function switchPeriod(newOffset) {
       state.periodOffset = newOffset;
-      state.counts = {};
+      state.progress = {};
       renderAll();
-      if (currentUser && db) {
-        attachPeriodListener();
-      }
-    }
-
-    function jumpToNearestPeriod() {
-      const base = parseISODate(BASE_START_DATE);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const diffDays = Math.round((today - base) / (1000 * 60 * 60 * 24));
-      const nearestOffset = Math.max(0, Math.ceil(diffDays / PERIOD_DAYS));
-      switchPeriod(nearestOffset);
-      showToast("Menampilkan jadwal khataman aktif terdekat");
-    }
-
-    // ==================== MODAL KELOLA ANGGOTA (PER BARIS & MASSAL) ====================
-    function renderMemberEditRows() {
-      const container = document.getElementById("members-edit-rows");
-      let html = "";
-      state.draftMembers.forEach((m, idx) => {
-        html += `
-          <div class="flex items-center gap-2" data-row-idx="${idx}">
-            <span class="w-6 text-right text-xs font-bold text-slate-400 shrink-0">${idx + 1}.</span>
-            <input
-              type="text"
-              value="${escapeHtml(m.name)}"
-              data-input-idx="${idx}"
-              placeholder="Inisial / Nama"
-              class="member-name-input flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"
-            />
-            <button
-              type="button"
-              data-delete-idx="${idx}"
-              aria-label="Hapus anggota"
-              class="btn-delete-member p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition cursor-pointer shrink-0"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-              </svg>
-            </button>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-    }
-
-    function setMemberModalTab(tab) {
-      state.memberModalTab = tab;
-      const tabList = document.getElementById("tab-edit-list");
-      const tabBulk = document.getElementById("tab-edit-bulk");
-      const panelList = document.getElementById("panel-edit-list");
-      const panelBulk = document.getElementById("panel-edit-bulk");
-
-      if (tab === "list") {
-        tabList.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-xs";
-        tabBulk.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100";
-        panelList.classList.remove("hidden");
-        panelBulk.classList.add("hidden");
-        renderMemberEditRows();
-      } else {
-        tabBulk.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-xs";
-        tabList.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100";
-        panelBulk.classList.remove("hidden");
-        panelList.classList.add("hidden");
-        document.getElementById("members-bulk-textarea").value = state.draftMembers.map((m) => m.name).join("\n");
-      }
+      fetchPeriodData(false);
     }
 
     function openModal(id) {
@@ -1152,28 +1126,103 @@
       document.getElementById(id).classList.add("hidden");
     }
 
+    function renderMemberBoxes() {
+      const container = document.getElementById("panel-edit-boxes");
+      let html = "";
+      for (let i = 0; i < 15; i++) {
+        const val = state.draftMembers[i] || "";
+        const juzLbl = formatJuzLabel(i);
+        html += `
+          <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+            <span class="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-1 rounded-lg shrink-0">${juzLbl}</span>
+            <input
+              type="text"
+              data-box-idx="${i}"
+              value="${escapeHtml(val)}"
+              placeholder="Inisial ${i + 1}"
+              class="member-box-input w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:border-emerald-500 outline-none"
+            />
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function setMemberTab(tab) {
+      state.memberModalTab = tab;
+      const tabBoxes = document.getElementById("tab-edit-boxes");
+      const tabBulk = document.getElementById("tab-edit-bulk");
+      const panelBoxes = document.getElementById("panel-edit-boxes");
+      const panelBulk = document.getElementById("panel-edit-bulk");
+
+      if (tab === "boxes") {
+        tabBoxes.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-xs";
+        tabBulk.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100";
+        panelBoxes.classList.remove("hidden");
+        panelBulk.classList.add("hidden");
+        renderMemberBoxes();
+      } else {
+        tabBulk.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-xs";
+        tabBoxes.className = "py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100";
+        panelBulk.classList.remove("hidden");
+        panelBoxes.classList.add("hidden");
+        document.getElementById("members-bulk-textarea").value = state.draftMembers.join("\n");
+      }
+    }
+
     // ==================== EVENT LISTENERS ====================
     function bindAllEvents() {
-      // 1. Diagnostik & Retry Firebase
-      document.getElementById("btn-open-diag").addEventListener("click", () => {
-        updateDiagUI();
-        openModal("modal-diag");
-      });
-      document.getElementById("btn-retry-diag").addEventListener("click", () => {
-        connectFirebase();
-        showToast("Mencoba menyambungkan ulang ke Firebase...");
-      });
-      document.getElementById("btn-retry-banner").addEventListener("click", () => {
-        connectFirebase();
-        showToast("Mencoba menyambungkan ulang ke Firebase...");
+      // 1. Pengaturan Google Sheets
+      const openSettings = () => {
+        document.getElementById("input-gas-url").value = getActiveScriptUrl();
+        updateStatusUI();
+        openModal("modal-settings");
+      };
+      document.getElementById("btn-status-badge").addEventListener("click", openSettings);
+      document.getElementById("btn-open-settings").addEventListener("click", openSettings);
+
+      document.getElementById("btn-save-gas-url").addEventListener("click", async () => {
+        const val = document.getElementById("input-gas-url").value.trim();
+        if (!val || !val.startsWith("https://")) {
+          showToast("Masukkan URL Web App https://script.google.com/...");
+          return;
+        }
+        try {
+          localStorage.setItem(STORAGE_URL_KEY, val);
+        } catch (e) {}
+        closeModal("modal-settings");
+        showToast("Menghubungkan ke Google Sheets...");
+        await fetchPeriodData(false);
+        if (state.syncStatus === "synced") {
+          showToast("Berhasil terhubung ke Google Sheets!");
+        }
       });
 
-      // 2. Navigasi Periode
+      document.getElementById("btn-clear-gas-url").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(STORAGE_URL_KEY);
+        } catch (e) {}
+        document.getElementById("input-gas-url").value = "";
+        closeModal("modal-settings");
+        fetchPeriodData(false);
+        showToast("Beralih ke Mode Lokal");
+      });
+
+      // 2. Refresh Manual
+      document.getElementById("btn-refresh").addEventListener("click", () => {
+        fetchPeriodData(false);
+        showToast("Memuat ulang data dari Google Sheets...");
+      });
+
+      // 3. Navigasi Periode
       document.getElementById("btn-prev-period").addEventListener("click", () => switchPeriod(state.periodOffset - 1));
       document.getElementById("btn-next-period").addEventListener("click", () => switchPeriod(state.periodOffset + 1));
-      document.getElementById("btn-nearest").addEventListener("click", jumpToNearestPeriod);
+      document.getElementById("btn-jump-base").addEventListener("click", () => {
+        switchPeriod(0);
+        showToast("Kembali ke Periode #1 (6 Desember 2026)");
+      });
 
-      // 3. Filter Cepat
+      // 4. Filter Cepat
       document.getElementById("filter-bar").addEventListener("click", (e) => {
         const btn = e.target.closest(".filter-btn");
         if (!btn) return;
@@ -1181,15 +1230,16 @@
         renderAll();
       });
 
-      // 4. Ketuk Tanda Kurma (Event Delegation)
+      // 5. Ketuk Tanda Kurma (Event Delegation)
       document.getElementById("member-list").addEventListener("click", (e) => {
         const btn = e.target.closest(".btn-kurma");
         if (!btn) return;
-        const memberId = btn.getAttribute("data-member-id");
-        toggleMemberKurma(memberId);
+        const memberIdx = Number(btn.getAttribute("data-member-idx"));
+        const juzLabel = btn.getAttribute("data-juz-label");
+        handleToggleKurma(memberIdx, juzLabel);
       });
 
-      // 5. Salin Laporan WA & Preview WA
+      // 6. Salin & Preview WA
       document.getElementById("btn-copy-wa").addEventListener("click", () => {
         copyTextSafe(buildWhatsAppReport());
       });
@@ -1198,74 +1248,48 @@
         openModal("modal-preview");
       });
       document.getElementById("btn-copy-from-preview").addEventListener("click", () => {
-        const text = document.getElementById("preview-wa-textarea").value;
-        copyTextSafe(text, "Laporan WA berhasil disalin!");
+        copyTextSafe(document.getElementById("preview-wa-textarea").value);
       });
 
-      // 6. Modal Kelola Anggota
+      // 7. Kelola Anggota
       document.getElementById("btn-open-members").addEventListener("click", () => {
-        state.draftMembers = state.members.map((m) => ({ ...m }));
-        setMemberModalTab("list");
+        state.draftMembers = [...state.members];
+        setMemberTab("boxes");
         openModal("modal-members");
       });
 
-      document.getElementById("tab-edit-list").addEventListener("click", () => {
+      document.getElementById("tab-edit-boxes").addEventListener("click", () => {
         if (state.memberModalTab === "bulk") {
           const lines = document.getElementById("members-bulk-textarea").value
             .split("\n")
             .map((l) => l.replace(/^\s*\d+[\.\)\-\s]+/, "").trim())
             .filter(Boolean);
-          if (lines.length > 0) {
-            state.draftMembers = lines.map((name, idx) => ({
-              id: state.draftMembers[idx]?.id || `m${Date.now()}_${idx}`,
-              name
-            }));
+          for (let i = 0; i < 15; i++) {
+            state.draftMembers[i] = lines[i] || state.draftMembers[i] || DEFAULT_MEMBERS[i];
           }
         }
-        setMemberModalTab("list");
+        setMemberTab("boxes");
       });
 
       document.getElementById("tab-edit-bulk").addEventListener("click", () => {
-        setMemberModalTab("bulk");
+        setMemberTab("bulk");
       });
 
-      document.getElementById("members-edit-rows").addEventListener("input", (e) => {
-        const input = e.target.closest(".member-name-input");
+      document.getElementById("panel-edit-boxes").addEventListener("input", (e) => {
+        const input = e.target.closest(".member-box-input");
         if (!input) return;
-        const idx = Number(input.getAttribute("data-input-idx"));
-        if (state.draftMembers[idx]) {
-          state.draftMembers[idx].name = input.value;
-        }
-      });
-
-      document.getElementById("members-edit-rows").addEventListener("click", (e) => {
-        const delBtn = e.target.closest(".btn-delete-member");
-        if (!delBtn) return;
-        const idx = Number(delBtn.getAttribute("data-delete-idx"));
-        if (state.draftMembers.length <= 1) {
-          showToast("Minimal harus ada 1 anggota");
-          return;
-        }
-        state.draftMembers.splice(idx, 1);
-        renderMemberEditRows();
-      });
-
-      document.getElementById("btn-add-member-row").addEventListener("click", () => {
-        state.draftMembers.push({
-          id: `m${Date.now()}`,
-          name: `Anggota ${state.draftMembers.length + 1}`
-        });
-        renderMemberEditRows();
+        const idx = Number(input.getAttribute("data-box-idx"));
+        state.draftMembers[idx] = input.value;
       });
 
       document.getElementById("btn-restore-defaults").addEventListener("click", () => {
-        state.draftMembers = createDefaultMembers();
-        if (state.memberModalTab === "list") {
-          renderMemberEditRows();
+        state.draftMembers = [...DEFAULT_MEMBERS];
+        if (state.memberModalTab === "boxes") {
+          renderMemberBoxes();
         } else {
-          document.getElementById("members-bulk-textarea").value = state.draftMembers.map((m) => m.name).join("\n");
+          document.getElementById("members-bulk-textarea").value = state.draftMembers.join("\n");
         }
-        showToast("15 inisial default dimuat, klik Simpan ke Firebase");
+        showToast("15 inisial default dimuat, klik Simpan Anggota");
       });
 
       document.getElementById("btn-save-members").addEventListener("click", () => {
@@ -1275,37 +1299,36 @@
             .split("\n")
             .map((l) => l.replace(/^\s*\d+[\.\)\-\s]+/, "").trim())
             .filter(Boolean);
-          finalMembers = lines.map((name, idx) => ({
-            id: state.members[idx]?.id || `m${Date.now()}_${idx}`,
-            name
-          }));
+          for (let i = 0; i < 15; i++) {
+            finalMembers.push(lines[i] || DEFAULT_MEMBERS[i]);
+          }
         } else {
-          finalMembers = state.draftMembers
-            .map((m) => ({ id: m.id, name: String(m.name || "").trim() }))
-            .filter((m) => m.name.length > 0);
+          for (let i = 0; i < 15; i++) {
+            const val = String(state.draftMembers[i] || "").trim();
+            finalMembers.push(val || DEFAULT_MEMBERS[i]);
+          }
         }
-
-        if (finalMembers.length === 0) {
-          showToast("Daftar anggota tidak boleh kosong!");
-          return;
-        }
-
         closeModal("modal-members");
-        saveMembersToCloud(finalMembers);
+        handleSaveMembers(finalMembers);
       });
 
-      // 7. Modal Reset Periode
+      // 8. Reset Periode
       document.getElementById("btn-open-reset").addEventListener("click", () => {
         document.getElementById("reset-modal-desc").textContent =
-          `Seluruh tanda kurma pada ${formatMalamSenin(getActivePeriodDate())} akan dikembalikan ke 0 Juz di semua HP.`;
+          `Seluruh tanda kurma pada ${formatMalamSenin(getActivePeriodDate())} akan dikembalikan ke 0.`;
         openModal("modal-reset");
       });
       document.getElementById("btn-confirm-reset").addEventListener("click", () => {
         closeModal("modal-reset");
-        resetActivePeriodInCloud();
+        handleResetPeriod();
       });
 
-      // 8. Tutup Modal (tombol X, Batal, dan klik overlay gelap)
+      // 9. Baca Saya (README)
+      document.getElementById("btn-open-readme").addEventListener("click", () => {
+        openModal("modal-readme");
+      });
+
+      // 10. Tutup Semua Modal (X, Batal, Overlay)
       document.querySelectorAll("[data-close-modal]").forEach((btn) => {
         btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
       });
@@ -1316,10 +1339,17 @@
       });
     }
 
+    // ==================== AUTO-REFRESH 20 DETIK SAAT TAB AKTIF ====================
+    setInterval(() => {
+      if (!document.hidden && getActiveScriptUrl() !== "" && state.pendingWrites === 0) {
+        fetchPeriodData(true);
+      }
+    }, 20000);
+
     // ==================== BOOTSTRAP APLIKASI ====================
     bindAllEvents();
     renderAll();
-    connectFirebase();
+    fetchPeriodData(false);
   </script>
 </body>
 </html>

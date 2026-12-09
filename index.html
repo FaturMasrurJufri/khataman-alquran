@@ -1,50 +1,45 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MACA AL QUR-ĀN SAK MAKNANÉ • Masjid Al-Marhamah</title>
+  <title>MACA AL QUR-ĀN SAK MAKNANÉ — Masjid Al-Marhamah</title>
   <style>
     /* =========================================================================
-       DESIGN TOKENS & RESET (CSS MURNI — SUPER RINGAN DI HP & GITHUB PAGES)
+       DARK LUXURY ISLAMIC DESIGN TOKENS (PURE CSS — ZERO EXTERNAL CDN)
        ========================================================================= */
     :root {
-      --emerald-950: #022c22;
-      --emerald-900: #064e3b;
-      --emerald-800: #065f46;
-      --emerald-700: #047857;
-      --emerald-600: #059669;
-      --emerald-500: #10b981;
-      --emerald-100: #d1fae5;
-      --emerald-50: #ecfdf5;
+      --bg-obsidian: #071410;
+      --bg-bottle: #0c1f19;
+      --bg-card: #102720;
+      --bg-card-elevated: #143229;
+      --bg-input: #081813;
 
-      --gold-800: #92400e;
-      --gold-700: #b45309;
-      --gold-600: #d97706;
-      --gold-500: #f59e0b;
-      --gold-200: #fde68a;
-      --gold-100: #fef3c7;
-      --gold-50: #fffbeb;
+      --border-subtle: rgba(52, 211, 153, 0.16);
+      --border-emerald: rgba(16, 185, 129, 0.32);
+      --border-gold: rgba(212, 175, 55, 0.42);
+      --border-rose: rgba(244, 63, 94, 0.42);
 
-      --rose-800: #9f1239;
-      --rose-700: #be123c;
-      --rose-600: #e11d48;
-      --rose-200: #fecdd3;
-      --rose-50: #fff1f2;
+      --gold-primary: #d4af37;
+      --gold-bright: #f1d27a;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-glow: rgba(212, 175, 55, 0.25);
 
-      --bg-page: #f4f7f5;
-      --surface: #ffffff;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-400: #94a3b8;
-      --slate-300: #cbd5e1;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-      --slate-50: #f8fafc;
+      --emerald-bright: #34d399;
+      --emerald-mid: #10b981;
+      --emerald-deep: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+
+      --rose-bright: #fb7185;
+      --rose-deep: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.16);
+
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+
+      --text-cream: #f4f1e8;
+      --text-muted: #a7beb5;
+      --text-dim: #739186;
 
       --radius-sm: 10px;
       --radius-md: 14px;
@@ -52,10 +47,9 @@
       --radius-xl: 24px;
       --radius-full: 9999px;
 
-      --shadow-xs: 0 1px 2px rgba(2, 44, 34, 0.06);
-      --shadow-sm: 0 4px 12px rgba(2, 44, 34, 0.07);
-      --shadow-md: 0 10px 26px rgba(2, 44, 34, 0.14);
-      --shadow-lg: 0 20px 44px rgba(2, 44, 34, 0.28);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --shadow-gold: 0 0 22px rgba(212, 175, 55, 0.14);
+      --shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.65);
 
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
       --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
@@ -71,9 +65,13 @@
 
     body {
       margin: 0;
-      padding: 0 0 94px 0;
-      background-color: var(--bg-page);
-      color: var(--slate-800);
+      padding: 0 0 36px 0;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 50% -120px, rgba(212, 175, 55, 0.11) 0%, transparent 55%),
+        radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+      color: var(--text-cream);
       font-family: var(--font-sans);
       line-height: 1.45;
       min-height: 100vh;
@@ -91,6 +89,7 @@
       border: none;
       background: none;
       padding: 0;
+      color: inherit;
     }
 
     .hidden {
@@ -98,65 +97,42 @@
     }
 
     /* =========================================================================
-       HEADER ISLAMI MODERN (EMERALD GELAP + AKSEN EMAS LEMBUT)
+       LAYOUT WRAPPER (MOBILE-FIRST SINGLE COLUMN MAX-WIDTH 560PX)
        ========================================================================= */
-    .header {
-      position: relative;
-      background-color: var(--emerald-900);
-      background-image:
-        radial-gradient(rgba(251, 191, 36, 0.18) 1.3px, transparent 1.3px),
-        radial-gradient(rgba(251, 191, 36, 0.08) 1.3px, var(--emerald-900) 1.3px);
-      background-size: 26px 26px;
-      background-position: 0 0, 13px 13px;
-      color: #ffffff;
-      border-bottom-left-radius: 28px;
-      border-bottom-right-radius: 28px;
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-
-    .header::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(2, 44, 34, 0.52) 0%, rgba(6, 78, 59, 0.18) 48%, rgba(2, 44, 34, 0.78) 100%);
-      pointer-events: none;
-    }
-
-    .header-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 600px;
+    .app-shell {
+      width: 100%;
+      max-width: 560px;
       margin: 0 auto;
-      padding: 12px 14px 32px;
+      padding: 12px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    /* Baris Paling Atas: Status Kiri + Developer Badge & Baca Saya Kanan */
-    .header-top {
+    /* =========================================================================
+       TOP BAR (SYNC STATUS LEFT | DEVELOPER BADGE & BACA SAYA RIGHT)
+       ========================================================================= */
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 16px;
     }
 
-    /* Badge Status Sinkronisasi (Pojok Kiri Atas) */
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      max-width: 100%;
-      padding: 6px 11px;
+      padding: 7px 12px;
       border-radius: var(--radius-full);
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.01em;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(2, 44, 34, 0.65);
-      color: #ecfdf5;
-      backdrop-filter: blur(6px);
-      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-bottle);
+      color: var(--text-cream);
+      transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .status-badge:active {
@@ -164,21 +140,21 @@
     }
 
     .status-badge.is-synced {
-      background: rgba(6, 78, 59, 0.9);
-      border-color: rgba(52, 211, 153, 0.6);
-      color: #d1fae5;
+      background: rgba(5, 150, 105, 0.18);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
     }
 
     .status-badge.is-syncing {
-      background: rgba(120, 53, 15, 0.88);
-      border-color: rgba(251, 191, 36, 0.65);
-      color: #fef3c7;
+      background: var(--amber-soft);
+      border-color: rgba(251, 191, 36, 0.48);
+      color: #fde68a;
     }
 
     .status-badge.is-error {
-      background: rgba(159, 18, 57, 0.9);
-      border-color: rgba(253, 164, 175, 0.65);
-      color: #ffe4e6;
+      background: var(--rose-soft);
+      border-color: var(--border-rose);
+      color: #fecdd3;
     }
 
     .status-dot {
@@ -186,31 +162,23 @@
       height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: #34d399;
     }
 
     .status-badge.is-synced .status-dot {
-      background: #34d399;
+      background: var(--emerald-bright);
       animation: pulseGreen 2s infinite;
     }
 
     .status-badge.is-syncing .status-dot {
-      background: #fbbf24;
+      background: var(--amber-bright);
       animation: pulseAmber 1s infinite;
     }
 
     .status-badge.is-error .status-dot {
-      background: #fb7185;
+      background: var(--rose-bright);
     }
 
-    .status-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Pojok Kanan Atas: developer : fatur62 + Baca Saya */
-    .header-identity {
+    .top-right {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -223,103 +191,128 @@
       gap: 6px;
       padding: 6px 10px;
       border-radius: var(--radius-full);
-      background: rgba(2, 44, 34, 0.7);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: var(--bg-bottle);
+      border: 1px solid var(--border-emerald);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      color: #d1fae5;
+      color: #c8e6da;
       white-space: nowrap;
     }
 
     .green-pulse-dot {
-      width: 7.5px;
-      height: 7.5px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #10b981;
+      background: var(--emerald-bright);
       flex-shrink: 0;
       animation: pulseGreen 1.8s infinite;
     }
 
-    .readme-pill {
+    .readme-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: var(--radius-full);
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(253, 230, 138, 0.45);
-      color: #fef3c7;
-      font-size: 11px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
       transition: background-color 0.15s ease, transform 0.14s ease;
     }
 
-    .readme-pill:hover {
-      background: rgba(245, 158, 11, 0.32);
+    .readme-btn:hover {
+      background: rgba(212, 175, 55, 0.24);
     }
 
-    .readme-pill:active {
+    .readme-btn:active {
       transform: scale(0.95);
     }
 
-    /* Judul Utama */
-    .header-title-wrap {
+    /* =========================================================================
+       HERO HEADER CARD
+       ========================================================================= */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(155deg, #102a22 0%, #0a1b16 62%, #0d231c 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: 20px 16px 16px;
       text-align: center;
-      padding: 2px 6px 12px;
+      box-shadow: var(--shadow-card), var(--shadow-gold);
+      overflow: hidden;
     }
 
-    .header-title {
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      opacity: 0.75;
+    }
+
+    .hero-ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
       margin: 0;
       font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
       line-height: 1.25;
-      color: #ffffff;
-      text-shadow: 0 2px 10px rgba(2, 44, 34, 0.35);
+      color: var(--text-cream);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
     }
 
-    .header-sub {
-      margin: 6px 0 0;
-      font-size: 13px;
-      font-weight: 600;
-      color: #fde68a;
-    }
-
-    .header-meta {
-      margin: 4px 0 0;
-      font-size: 11.5px;
+    .hero-sub {
+      margin: 7px 0 0;
+      font-size: 12.5px;
       font-weight: 500;
-      color: #a7f3d0;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
 
-    /* Baris Aksi Cepat Header (Sync, Anggota, Reset) */
-    .header-tools {
+    .hero-tools {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 14px;
     }
 
     .tool-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 7px 12px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.13);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-cream);
       font-size: 12px;
       font-weight: 700;
-      transition: background-color 0.15s ease, transform 0.14s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
     }
 
     .tool-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-emerald);
     }
 
     .tool-btn:active {
@@ -330,32 +323,22 @@
       width: 15px;
       height: 15px;
       flex-shrink: 0;
+      color: var(--gold-bright);
     }
 
     /* =========================================================================
-       MAIN CONTAINER & CARDS
+       GENERIC LUXURY CARD
        ========================================================================= */
-    .main {
-      position: relative;
-      z-index: 3;
-      max-width: 600px;
-      margin: -18px auto 0;
-      padding: 0 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
     .card {
-      background: var(--surface);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      border: 1px solid rgba(6, 78, 59, 0.09);
-      box-shadow: var(--shadow-sm);
       padding: 15px;
+      box-shadow: var(--shadow-card);
     }
 
     /* =========================================================================
-       BANNER PERINGATAN UNSYNCED / GAGAL KIRIM
+       RETRY / UNSYNCED BANNER
        ========================================================================= */
     .retry-banner {
       display: flex;
@@ -364,10 +347,9 @@
       gap: 10px;
       padding: 11px 14px;
       border-radius: var(--radius-md);
-      background: var(--rose-50);
-      border: 1.5px solid var(--rose-200);
-      color: var(--rose-800);
-      box-shadow: var(--shadow-xs);
+      background: var(--rose-soft);
+      border: 1px solid var(--border-rose);
+      color: #fecdd3;
     }
 
     .retry-banner-text {
@@ -379,13 +361,13 @@
     .retry-banner-btn {
       flex-shrink: 0;
       padding: 8px 12px;
-      border-radius: 10px;
-      background: var(--rose-600);
+      border-radius: var(--radius-sm);
+      background: var(--rose-deep);
       color: #ffffff;
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
-      transition: transform 0.12s ease, background-color 0.15s ease;
+      transition: transform 0.12s ease;
     }
 
     .retry-banner-btn:active {
@@ -393,141 +375,123 @@
     }
 
     /* =========================================================================
-       NAVIGASI PERIODE 2 MINGGUAN
+       BIWEEKLY PERIOD NAVIGATION
        ========================================================================= */
-    .period-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .period-nav-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .pill-tag {
+    .pnav-btn {
       display: inline-flex;
       align-items: center;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      font-weight: 800;
-      background: var(--emerald-50);
-      color: var(--emerald-800);
-      border: 1px solid var(--emerald-100);
-    }
-
-    .btn-nearest {
-      display: inline-flex;
-      align-items: center;
+      justify-content: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 9px 10px;
       border-radius: var(--radius-sm);
-      background: var(--gold-50);
-      color: var(--gold-700);
-      border: 1px solid var(--gold-200);
+      background: var(--bg-bottle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-cream);
       font-size: 12px;
       font-weight: 700;
-      transition: background-color 0.15s ease, transform 0.14s ease;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
     }
 
-    .btn-nearest:hover {
-      background: var(--gold-100);
+    .pnav-btn:hover {
+      background: var(--bg-card-elevated);
+      border-color: var(--border-emerald);
     }
 
-    .btn-nearest:active {
+    .pnav-btn:active {
       transform: scale(0.96);
     }
 
-    .period-box {
-      display: grid;
-      grid-template-columns: 44px 1fr 44px;
-      align-items: center;
-      gap: 8px;
-      padding: 10px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #ecfdf5 0%, #f8faf9 100%);
-      border: 1px solid #d1fae5;
+    .pnav-btn.is-gold {
+      background: var(--gold-soft);
+      border-color: var(--border-gold);
+      color: var(--gold-bright);
     }
 
-    .nav-arrow {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+    .period-info-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(7, 20, 16, 0.85) 0%, rgba(16, 42, 34, 0.85) 100%);
+      border: 1px solid var(--border-emerald);
+      text-align: center;
+    }
+
+    .period-pill-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .period-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-size: 11px;
       font-weight: 800;
-      background: #ffffff;
-      color: var(--emerald-800);
-      border: 1px solid rgba(6, 78, 59, 0.18);
-      box-shadow: var(--shadow-xs);
-      transition: background-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
+      letter-spacing: 0.03em;
     }
 
-    .nav-arrow:hover {
-      background: var(--emerald-700);
-      color: #ffffff;
-      border-color: var(--emerald-700);
+    .period-hijri-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald-bright);
     }
 
-    .nav-arrow:active {
-      transform: scale(0.92);
-    }
-
-    .period-center {
-      text-align: center;
-      min-width: 0;
-    }
-
-    .period-label {
+    .period-range-title {
       margin: 0;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--emerald-700);
-    }
-
-    .period-date {
-      margin: 3px 0 2px;
       font-size: 15.5px;
       font-weight: 800;
-      color: var(--slate-900);
-      line-height: 1.25;
+      color: var(--text-cream);
     }
 
-    .period-range {
-      margin: 0;
-      font-size: 11.5px;
+    .period-doa-sub {
+      margin: 4px 0 0;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--slate-500);
+      color: var(--text-muted);
+    }
+
+    .period-doa-sub strong {
+      color: var(--gold-bright);
     }
 
     /* =========================================================================
-       BANNER KHATAM PENUH 30 JUZ
+       KHATAM BANNER (30 JUZ COMPLETE)
        ========================================================================= */
     .khatam-banner {
-      background: linear-gradient(135deg, var(--emerald-800) 0%, var(--emerald-700) 60%, #0f766e 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(16, 185, 129, 0.18) 100%);
+      border: 1px solid var(--border-gold);
       border-radius: var(--radius-lg);
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      box-shadow: var(--shadow-sm);
       padding: 13px 15px;
       display: flex;
       align-items: center;
       gap: 12px;
+      box-shadow: var(--shadow-gold);
     }
 
     .khatam-icon {
       width: 42px;
       height: 42px;
-      border-radius: 13px;
-      background: rgba(251, 191, 36, 0.2);
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 20px;
       flex-shrink: 0;
     }
 
@@ -535,17 +499,17 @@
       margin: 0;
       font-size: 14.5px;
       font-weight: 800;
-      color: #fde68a;
+      color: var(--gold-bright);
     }
 
     .khatam-desc {
       margin: 2px 0 0;
       font-size: 12px;
-      color: #ecfdf5;
+      color: var(--text-cream);
     }
 
     /* =========================================================================
-       RINGKASAN PROGRES
+       PROGRESS CARD & 3 WHATSAPP ACTION BUTTONS
        ========================================================================= */
     .progress-head {
       display: flex;
@@ -560,88 +524,152 @@
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--slate-500);
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
     }
 
     .progress-big {
       display: flex;
       align-items: baseline;
-      gap: 7px;
+      gap: 8px;
       margin-top: 2px;
     }
 
     .progress-juz {
       font-size: 23px;
       font-weight: 800;
-      color: var(--emerald-800);
+      color: var(--gold-bright);
       letter-spacing: -0.02em;
     }
 
     .progress-pct {
       font-size: 13.5px;
       font-weight: 800;
-      color: var(--gold-600);
-    }
-
-    .kholas-pill {
-      padding: 6px 11px;
-      border-radius: var(--radius-sm);
-      background: var(--emerald-50);
-      border: 1px solid var(--emerald-100);
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--emerald-800);
-      white-space: nowrap;
+      color: var(--emerald-bright);
     }
 
     .progress-track {
       width: 100%;
       height: 11px;
-      background: var(--slate-100);
+      background: var(--bg-obsidian);
       border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
       overflow: hidden;
-      border: 1px solid var(--slate-200);
-      margin-bottom: 11px;
+      margin-bottom: 12px;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--emerald-800) 0%, var(--emerald-600) 65%, var(--gold-500) 100%);
+      background: linear-gradient(90deg, var(--emerald-deep) 0%, var(--emerald-bright) 52%, var(--gold-bright) 100%);
       border-radius: var(--radius-full);
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .stat-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 13px;
     }
 
-    .legend-pill {
+    .stat-pill {
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-bottle);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .stat-pill-val {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-cream);
+    }
+
+    .stat-pill-lbl {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-pill.is-done {
+      border-color: rgba(52, 211, 153, 0.32);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .stat-pill.is-done .stat-pill-val {
+      color: var(--emerald-bright);
+    }
+
+    .stat-pill.is-half {
+      border-color: var(--border-gold);
+      background: var(--gold-soft);
+    }
+
+    .stat-pill.is-half .stat-pill-val {
+      color: var(--gold-bright);
+    }
+
+    /* 3 Tombol WhatsApp */
+    .wa-actions {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.95fr;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .wa-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 11px;
-      border-radius: var(--radius-sm);
-      background: var(--gold-50);
-      border: 1px solid var(--gold-200);
-      color: var(--gold-800);
-      font-size: 11.5px;
+      justify-content: center;
+      gap: 6px;
+      height: 42px;
+      padding: 0 8px;
+      border-radius: 12px;
+      font-size: 12px;
       font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.14s ease, filter 0.15s ease;
     }
 
-    .tap-hint {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--slate-500);
+    .wa-btn:active {
+      transform: scale(0.95);
+    }
+
+    .wa-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .wa-btn-copy {
+      background: linear-gradient(135deg, #d4af37 0%, #b88f22 100%);
+      color: #071410;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+    }
+
+    .wa-btn-send {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    .wa-btn-preview {
+      background: var(--bg-bottle);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
     }
 
     /* =========================================================================
-       FILTER CEPAT (4 TAB)
+       FILTER TABS
        ========================================================================= */
     .filter-bar {
       display: grid;
@@ -654,9 +682,9 @@
       border-radius: var(--radius-full);
       font-size: 11.5px;
       font-weight: 700;
-      border: 1px solid var(--slate-200);
-      background: var(--surface);
-      color: var(--slate-600);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-bottle);
+      color: var(--text-muted);
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -665,18 +693,19 @@
     }
 
     .filter-btn:hover {
-      background: var(--slate-50);
+      color: var(--text-cream);
+      border-color: var(--border-emerald);
     }
 
     .filter-btn.is-active {
-      background: var(--emerald-800);
-      border-color: var(--emerald-800);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(6, 78, 59, 0.25);
+      background: linear-gradient(135deg, #d4af37 0%, #b88f22 100%);
+      border-color: var(--gold-bright);
+      color: #071410;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
     }
 
     /* =========================================================================
-       DAFTAR ANGGOTA & TANDA KURMA INTERAKTIF
+       MEMBER LIST CARDS & INTERACTIVE KURMA BUTTON
        ========================================================================= */
     .member-list {
       display: flex;
@@ -691,21 +720,20 @@
       gap: 10px;
       padding: 11px 12px;
       border-radius: 16px;
-      background: var(--surface);
-      border: 1.5px solid var(--slate-200);
-      box-shadow: var(--shadow-xs);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .member-row.state-1 {
-      background: #fffdf5;
-      border-color: var(--gold-200);
+      background: linear-gradient(135deg, #122921 0%, #1b2a1d 100%);
+      border-color: var(--border-gold);
     }
 
     .member-row.state-2 {
-      background: var(--emerald-50);
-      border-color: #6ee7b7;
-      box-shadow: 0 3px 12px rgba(4, 120, 87, 0.08);
+      background: linear-gradient(135deg, #102f25 0%, #143628 100%);
+      border-color: rgba(52, 211, 153, 0.5);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.14), inset 0 0 0 1px rgba(212, 175, 55, 0.18);
     }
 
     .member-left {
@@ -718,21 +746,28 @@
 
     .juz-badge {
       flex-shrink: 0;
-      padding: 7px 10px;
+      min-width: 82px;
+      padding: 7px 9px;
       border-radius: 11px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      background: var(--emerald-100);
-      color: var(--emerald-900);
-      min-width: 80px;
+      background: var(--bg-bottle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
       text-align: center;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: all 0.2s ease;
+    }
+
+    .member-row.state-1 .juz-badge {
+      border-color: var(--border-gold);
+      color: var(--gold-bright);
     }
 
     .member-row.state-2 .juz-badge {
-      background: var(--emerald-700);
-      color: #ffffff;
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
     }
 
     .member-info {
@@ -749,53 +784,52 @@
       margin: 0;
       font-size: 16px;
       font-weight: 800;
-      color: var(--slate-900);
-      letter-spacing: 0.01em;
+      color: var(--text-cream);
+      letter-spacing: 0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .unsynced-dot {
+    .pending-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--gold-500);
+      background: var(--amber-bright);
       flex-shrink: 0;
-      title: "Menunggu sinkronisasi";
     }
 
     .member-status {
       display: inline-block;
       margin-top: 2px;
       font-size: 11px;
-      font-weight: 700;
-      color: var(--slate-400);
+      font-weight: 600;
+      color: var(--text-dim);
     }
 
     .member-row.state-1 .member-status {
-      color: var(--gold-700);
+      color: var(--gold-bright);
     }
 
     .member-row.state-2 .member-status {
-      color: var(--emerald-700);
+      color: var(--emerald-bright);
     }
 
-    /* Tombol Kurma Besar Nyaman di HP */
+    /* Thumb-Friendly Kurma Button */
     .kurma-btn {
       flex-shrink: 0;
-      min-width: 104px;
+      min-width: 106px;
       height: 48px;
       padding: 0 12px;
       border-radius: 13px;
-      border: 1.5px solid var(--slate-200);
-      background: var(--slate-100);
-      color: var(--slate-500);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-obsidian);
+      color: var(--text-dim);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .kurma-btn:active {
@@ -803,22 +837,22 @@
     }
 
     .kurma-btn.state-1 {
-      background: var(--gold-100);
-      border-color: var(--gold-500);
-      color: var(--gold-700);
+      background: var(--gold-soft);
+      border-color: var(--border-gold);
+      color: var(--gold-bright);
     }
 
     .kurma-btn.state-2 {
-      background: var(--emerald-700);
-      border-color: var(--emerald-800);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(212, 175, 55, 0.24) 100%);
+      border-color: var(--gold-primary);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.28);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.22);
     }
 
     .kurma-empty-label {
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--slate-500);
+      color: var(--text-dim);
     }
 
     .kurma-emoji {
@@ -834,92 +868,23 @@
     .empty-state {
       text-align: center;
       padding: 28px 16px;
-      background: var(--surface);
+      background: var(--bg-bottle);
       border-radius: var(--radius-lg);
-      border: 1.5px dashed var(--slate-300);
-      color: var(--slate-500);
+      border: 1px dashed var(--border-emerald);
+      color: var(--text-muted);
       font-size: 13px;
       font-weight: 600;
     }
 
     /* =========================================================================
-       STICKY BOTTOM ACTION BAR (3 TOMBOL WHATSAPP)
-       ========================================================================= */
-    .bottom-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--slate-200);
-      box-shadow: 0 -4px 20px rgba(2, 44, 34, 0.08);
-    }
-
-    .bottom-inner {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 10px 12px;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 0.95fr;
-      gap: 8px;
-    }
-
-    .wa-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 44px;
-      padding: 0 9px;
-      border-radius: 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: transform 0.14s ease, filter 0.15s ease;
-    }
-
-    .wa-btn:active {
-      transform: scale(0.95);
-    }
-
-    .wa-btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .wa-btn-copy {
-      background: var(--emerald-800);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(6, 78, 59, 0.25);
-    }
-
-    .wa-btn-send {
-      background: #16a34a;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
-    }
-
-    .wa-btn-preview {
-      background: var(--gold-50);
-      color: var(--gold-700);
-      border: 1px solid var(--gold-200);
-    }
-
-    /* =========================================================================
-       MODAL DIALOGS
+       MODALS (DARK LUXURY)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(3px);
+      background: rgba(2, 10, 8, 0.78);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -940,11 +905,12 @@
 
     .modal-card {
       width: 100%;
-      max-width: 540px;
+      max-width: 520px;
       max-height: 90vh;
-      background: var(--surface);
+      background: var(--bg-bottle);
+      border: 1px solid var(--border-gold);
       border-radius: 24px 24px 0 0;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-modal);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -963,8 +929,8 @@
     }
 
     .modal-head {
-      background: var(--emerald-900);
-      color: #ffffff;
+      background: linear-gradient(135deg, #0d261e 0%, #071410 100%);
+      border-bottom: 1px solid var(--border-subtle);
       padding: 15px 18px;
       display: flex;
       align-items: center;
@@ -976,12 +942,13 @@
       margin: 0;
       font-size: 16px;
       font-weight: 800;
+      color: var(--gold-bright);
     }
 
     .modal-sub {
       margin: 2px 0 0;
       font-size: 12px;
-      color: #a7f3d0;
+      color: var(--text-muted);
     }
 
     .modal-close {
@@ -991,14 +958,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.14);
+      color: var(--text-cream);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
       font-weight: 800;
       flex-shrink: 0;
     }
 
     .modal-close:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .modal-body {
@@ -1007,14 +975,14 @@
       display: flex;
       flex-direction: column;
       gap: 13px;
-      font-size: 13.5px;
-      color: var(--slate-700);
+      font-size: 13px;
+      color: var(--text-cream);
     }
 
     .modal-foot {
       padding: 12px 18px;
-      background: var(--slate-50);
-      border-top: 1px solid var(--slate-200);
+      background: var(--bg-obsidian);
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1033,10 +1001,10 @@
       gap: 6px;
       padding: 10px 14px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       text-decoration: none;
-      transition: transform 0.12s ease, background-color 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
     .btn:active {
@@ -1044,37 +1012,29 @@
     }
 
     .btn-primary {
-      background: var(--emerald-700);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--emerald-800);
+      background: linear-gradient(135deg, #d4af37 0%, #b88f22 100%);
+      color: #071410;
     }
 
     .btn-wa {
-      background: #16a34a;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
       color: #ffffff;
     }
 
     .btn-secondary {
-      background: #ffffff;
-      color: var(--slate-700);
-      border: 1px solid var(--slate-300);
+      background: var(--bg-card);
+      color: var(--text-cream);
+      border: 1px solid var(--border-subtle);
     }
 
-    .btn-secondary:hover {
-      background: var(--slate-100);
-    }
-
-    .btn-gold {
-      background: var(--gold-50);
-      color: var(--gold-700);
-      border: 1px solid var(--gold-200);
+    .btn-gold-outline {
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
     }
 
     .btn-danger {
-      background: var(--rose-600);
+      background: var(--rose-deep);
       color: #ffffff;
     }
 
@@ -1082,7 +1042,7 @@
       display: block;
       font-size: 12px;
       font-weight: 700;
-      color: var(--slate-800);
+      color: var(--gold-bright);
       margin-bottom: 5px;
     }
 
@@ -1090,9 +1050,9 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
-      border: 1.5px solid var(--slate-300);
-      background: #ffffff;
-      color: var(--slate-900);
+      border: 1px solid var(--border-emerald);
+      background: var(--bg-input);
+      color: var(--text-cream);
       font-family: var(--font-mono);
       font-size: 12px;
       line-height: 1.5;
@@ -1101,65 +1061,34 @@
     }
 
     .input-text:focus, .textarea-mono:focus {
-      border-color: var(--emerald-600);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
     }
 
-    .inline-hijri-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .preview-controls-grid {
+      display: grid;
+      grid-template-columns: 115px 1fr;
       gap: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: var(--gold-50);
-      border: 1px solid var(--gold-200);
     }
 
-    .inline-hijri-row label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold-800);
-    }
-
-    .inline-hijri-input {
-      width: 112px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      border: 1.5px solid var(--gold-500);
-      background: #ffffff;
-      color: var(--slate-900);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
-    }
-
-    /* Diagnostik & Inspeksi Data Server */
     .diag-section-title {
       margin: 0 0 6px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--emerald-800);
+      letter-spacing: 0.06em;
+      color: var(--gold-primary);
     }
 
     .diag-box {
       padding: 12px;
       border-radius: 13px;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       gap: 7px;
       font-size: 12px;
-    }
-
-    .diag-box.inspect {
-      background: var(--emerald-50);
-      border-color: #a7f3d0;
     }
 
     .diag-row {
@@ -1170,14 +1099,14 @@
     }
 
     .diag-key {
-      color: var(--slate-600);
+      color: var(--text-muted);
       font-weight: 600;
       flex-shrink: 0;
     }
 
     .diag-val {
       font-weight: 700;
-      color: var(--slate-900);
+      color: var(--text-cream);
       text-align: right;
       word-break: break-word;
     }
@@ -1190,9 +1119,9 @@
     .error-box {
       padding: 11px 12px;
       border-radius: 12px;
-      background: var(--rose-50);
-      border: 1px solid var(--rose-200);
-      color: var(--rose-700);
+      background: var(--rose-soft);
+      border: 1px solid var(--border-rose);
+      color: #fecdd3;
       font-size: 12px;
     }
 
@@ -1210,16 +1139,21 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .guide-list strong {
+      color: var(--text-cream);
     }
 
     .mit-box {
       padding: 12px;
       border-radius: 13px;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      font-size: 12px;
-      color: var(--slate-600);
-      line-height: 1.5;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
     }
 
     /* =========================================================================
@@ -1228,18 +1162,18 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 76px;
+      bottom: 24px;
       transform: translate(-50%, 16px);
       z-index: 90;
       max-width: 92vw;
-      padding: 10px 16px;
+      padding: 11px 18px;
       border-radius: var(--radius-full);
-      background: rgba(15, 23, 42, 0.94);
-      color: #ffffff;
+      background: #112c23;
+      color: var(--text-cream);
       font-size: 12.5px;
-      font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border-gold);
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -1254,7 +1188,7 @@
     }
 
     .toast-check {
-      color: #34d399;
+      color: var(--gold-bright);
       font-weight: 800;
     }
 
@@ -1262,9 +1196,9 @@
        ANIMATIONS
        ========================================================================= */
     @keyframes pulseGreen {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
     }
 
     @keyframes pulseAmber {
@@ -1275,7 +1209,7 @@
 
     @keyframes kurmaPop {
       0% { transform: scale(0.7); }
-      60% { transform: scale(1.2); }
+      60% { transform: scale(1.22); }
       100% { transform: scale(1); }
     }
 
@@ -1296,37 +1230,34 @@
 </head>
 <body>
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="header">
-    <div class="header-inner">
-      <!-- Baris Atas: Badge Status Kiri & Identitas Developer + Baca Saya Kanan -->
-      <div class="header-top">
-        <button id="btn-status-badge" type="button" class="status-badge is-syncing" title="Buka Diagnostik Sinkronisasi Google Sheets">
-          <span class="status-dot"></span>
-          <span id="status-label" class="status-text">Menghubungkan...</span>
+  <div class="app-shell">
+
+    <!-- ==================== TOP BAR ==================== -->
+    <div class="top-bar">
+      <button id="btn-status-badge" type="button" class="status-badge is-syncing" title="Buka Diagnostik & Inspeksi Server">
+        <span class="status-dot"></span>
+        <span id="status-label">Menghubungkan...</span>
+      </button>
+
+      <div class="top-right">
+        <span class="dev-badge">
+          <span class="green-pulse-dot"></span>
+          <span>developer : fatur62</span>
+        </span>
+        <button id="btn-open-readme" type="button" class="readme-btn">
+          <span>📖</span>
+          <span>Baca Saya</span>
         </button>
-
-        <div class="header-identity">
-          <span class="dev-badge">
-            <span class="green-pulse-dot"></span>
-            <span>developer : fatur62</span>
-          </span>
-          <button id="btn-open-readme" type="button" class="readme-pill" title="Panduan Pemakaian & Lisensi MIT">
-            <span>📖</span>
-            <span>Baca Saya</span>
-          </button>
-        </div>
       </div>
+    </div>
 
-      <!-- Judul & Subjudul -->
-      <div class="header-title-wrap">
-        <h1 class="header-title">MACA AL QUR-ĀN SAK MAKNANÉ</h1>
-        <p class="header-sub">Khataman Al-Qur'an • Serambi Selatan Masjid Al-Marhamah</p>
-        <p class="header-meta">2 Juz per Anggota • Malam Senin Ba'da Maghrib (Jeda 1 Pekan)</p>
-      </div>
+    <!-- ==================== HERO HEADER ==================== -->
+    <header class="hero-card">
+      <div class="hero-ornament">✦ Khataman Al-Qur'an 2 Juz ✦</div>
+      <h1 class="hero-title">MACA AL QUR-ĀN SAK MAKNANÉ</h1>
+      <p class="hero-sub">Masjid Al-Marhamah • Serambi Selatan • Ba'da Maghrib Malam Senin (2 Mingguan)</p>
 
-      <!-- Tombol Utilitas Header -->
-      <div class="header-tools">
+      <div class="hero-tools">
         <button id="btn-refresh" type="button" class="tool-btn" title="Sinkronkan sekarang dengan Google Sheets">
           <svg id="refresh-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -1348,135 +1279,132 @@
           <span>Reset</span>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- ==================== KONTEN UTAMA ==================== -->
-  <main class="main">
-
-    <!-- BANNER KIRIM ULANG (MUNCUL OTOMATIS JIKA ADA PERUBAHAN GAGAL KIRIM) -->
+    <!-- ==================== BANNER UNSYNCED ==================== -->
     <section id="retry-banner" class="retry-banner hidden">
       <div class="retry-banner-text" id="retry-banner-msg">
-        Ada data tersimpan lokal yang belum terkirim ke Google Sheets.
+        Ada perubahan kurma tersimpan lokal yang belum terkirim ke Google Sheets.
       </div>
-      <button id="btn-retry-sync" type="button" class="retry-banner-btn">Kirim Ulang / Sinkronkan</button>
+      <button id="btn-retry-sync" type="button" class="retry-banner-btn">Kirim Ulang</button>
     </section>
 
-    <!-- KARTU NAVIGASI PERIODE 2 MINGGUAN -->
+    <!-- ==================== NAVIGASI PERIODE 2 MINGGUAN ==================== -->
     <section class="card">
-      <div class="period-top">
-        <span id="period-badge" class="pill-tag">Periode #1</span>
-        <button id="btn-nearest-period" type="button" class="btn-nearest">
-          <span>📅</span>
-          <span>Periode Terdekat</span>
-        </button>
+      <div class="period-nav-row">
+        <button id="btn-prev-period" type="button" class="pnav-btn">‹ Sebelumnya</button>
+        <button id="btn-nearest-period" type="button" class="pnav-btn is-gold">Periode Terdekat</button>
+        <button id="btn-next-period" type="button" class="pnav-btn">Berikutnya ›</button>
       </div>
 
-      <div class="period-box">
-        <button id="btn-prev-period" type="button" class="nav-arrow" aria-label="Periode Sebelumnya" title="Periode Sebelumnya">◀</button>
-        <div class="period-center">
-          <p class="period-label">Do'a Khotmil Qur-an</p>
-          <h2 id="active-date-display" class="period-date">Malam Senin, 6 Desember 2026</h2>
-          <p id="active-range-display" class="period-range">13 November - 6 Desember 2026 / 1447 H</p>
+      <div class="period-info-box">
+        <div class="period-pill-row">
+          <span id="period-badge" class="period-tag">Periode #2</span>
+          <span id="period-hijri-display" class="period-hijri-tag">1448 H</span>
         </div>
-        <button id="btn-next-period" type="button" class="nav-arrow" aria-label="Periode Berikutnya" title="Periode Berikutnya">▶</button>
+        <h2 id="active-range-display" class="period-range-title">7 Desember - 20 Desember 2026</h2>
+        <p class="period-doa-sub">
+          Puncak Do'a Khotmil Qur-an: <strong id="active-doa-display">Malam Senin, 20 Desember 2026</strong>
+        </p>
       </div>
     </section>
 
-    <!-- BANNER KHATAM PENUH 30 JUZ -->
+    <!-- ==================== BANNER KHATAM PENUH ==================== -->
     <section id="khatam-banner" class="khatam-banner hidden">
       <div class="khatam-icon">✨</div>
       <div>
         <h3 class="khatam-title">Alhamdulillah, Khatam 30 Juz!</h3>
-        <p class="khatam-desc">Semua anggota telah kholas. Mari hadir do'a khotmil Qur-an &amp; berbagi pemahaman ayat di Serambi Selatan Masjid Al-Marhamah.</p>
+        <p class="khatam-desc">Seluruh anggota telah kholas. Mari hadir do'a khotmil Qur-an &amp; saling berbagi pemahaman ayat di Serambi Selatan Masjid Al-Marhamah.</p>
       </div>
     </section>
 
-    <!-- KARTU RINGKASAN PROGRES -->
+    <!-- ==================== RINGKASAN PROGRES & 3 TOMBOL WHATSAPP ==================== -->
     <section class="card">
       <div class="progress-head">
         <div>
-          <p class="progress-kicker">Total Progres Periode Ini</p>
+          <p class="progress-kicker">Juz Khatam Periode Ini</p>
           <div class="progress-big">
             <span id="stat-juz" class="progress-juz">0 / 30 Juz</span>
             <span id="stat-percent" class="progress-pct">(0%)</span>
           </div>
         </div>
-        <span id="stat-kholas-pill" class="kholas-pill">0 / 15 Anggota Kholas</span>
+        <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">🌴 = 1 Juz • 🌴🌴 = Kholas</span>
       </div>
 
       <div class="progress-track">
         <div id="progress-fill" class="progress-fill"></div>
       </div>
 
-      <div class="legend-row">
-        <div class="legend-pill">
-          <span>🌴 = 1 Juz</span>
-          <span style="opacity:0.4;">|</span>
-          <span>🌴🌴 = 2 Juz (kholas)</span>
+      <div class="stat-pills">
+        <div class="stat-pill is-done">
+          <span id="pill-done-count" class="stat-pill-val">0</span>
+          <span class="stat-pill-lbl">Selesai 2 Juz 🌴🌴</span>
         </div>
-        <span class="tap-hint">Ketuk tombol kurma di kanan</span>
+        <div class="stat-pill is-half">
+          <span id="pill-half-count" class="stat-pill-val">0</span>
+          <span class="stat-pill-lbl">1 Juz 🌴</span>
+        </div>
+        <div class="stat-pill">
+          <span id="pill-none-count" class="stat-pill-val">15</span>
+          <span class="stat-pill-lbl">Belum</span>
+        </div>
+      </div>
+
+      <!-- 3 Tombol Aksi WhatsApp -->
+      <div class="wa-actions">
+        <button id="btn-copy-wa" type="button" class="wa-btn wa-btn-copy">
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <span>Salin Laporan WA</span>
+        </button>
+
+        <a id="btn-send-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="wa-btn wa-btn-send">
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+          <span>Kirim ke WA</span>
+        </a>
+
+        <button id="btn-open-preview" type="button" class="wa-btn wa-btn-preview">
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span>Preview WA</span>
+        </button>
       </div>
     </section>
 
-    <!-- FILTER CEPAT 4 TAB -->
+    <!-- ==================== FILTER TABS ==================== -->
     <section id="filter-bar" class="filter-bar" aria-label="Filter status anggota">
-      <button type="button" data-filter="all" class="filter-btn is-active">Semua (15)</button>
-      <button type="button" data-filter="none" class="filter-btn">Belum (15)</button>
-      <button type="button" data-filter="half" class="filter-btn">1 Juz 🌴 (0)</button>
-      <button type="button" data-filter="done" class="filter-btn">Selesai 🌴🌴 (0)</button>
+      <button type="button" data-filter="all" class="filter-btn is-active">Semua</button>
+      <button type="button" data-filter="none" class="filter-btn">Belum</button>
+      <button type="button" data-filter="half" class="filter-btn">1 Juz 🌴</button>
+      <button type="button" data-filter="done" class="filter-btn">Selesai 🌴🌴</button>
     </section>
 
-    <!-- DAFTAR ANGGOTA TERURUT JUZ 01-02 s/d JUZ 29-30 -->
+    <!-- ==================== DAFTAR ANGGOTA (JUZ 01-02 s/d JUZ 29-30) ==================== -->
     <section id="member-list" class="member-list"></section>
 
-    <!-- EMPTY STATE FILTER -->
     <div id="empty-filter-state" class="empty-state hidden">
       Tidak ada anggota pada kategori filter ini.
     </div>
 
-  </main>
-
-  <!-- ==================== STICKY BOTTOM BAR (3 TOMBOL WHATSAPP) ==================== -->
-  <div class="bottom-bar">
-    <div class="bottom-inner">
-      <button id="btn-copy-wa" type="button" class="wa-btn wa-btn-copy">
-        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
-        </svg>
-        <span>Salin Laporan WA</span>
-      </button>
-
-      <a id="btn-send-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="wa-btn wa-btn-send">
-        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-        </svg>
-        <span>Kirim ke WA</span>
-      </a>
-
-      <button id="btn-open-preview" type="button" class="wa-btn wa-btn-preview">
-        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-        </svg>
-        <span>Preview WA</span>
-      </button>
-    </div>
   </div>
 
-  <!-- ==================== MODAL 1: DIAGNOSTIK SINKRONISASI ==================== -->
+  <!-- ==================== MODAL 1: DIAGNOSTIK & INSPEKSI SERVER ==================== -->
   <div id="modal-diag" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h3 class="modal-title">Diagnostik Sinkronisasi</h3>
-          <p class="modal-sub">Google Sheets via Google Apps Script</p>
+          <h3 class="modal-title">Diagnostik &amp; Inspeksi Server</h3>
+          <p class="modal-sub">Sinkronisasi Google Sheets via Apps Script</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="modal-diag" aria-label="Tutup">✕</button>
       </div>
 
       <div class="modal-body">
-        <!-- Status Koneksi -->
         <div>
           <p class="diag-section-title">Status Koneksi</p>
           <div class="diag-box">
@@ -1493,44 +1421,41 @@
               <span id="diag-http-status" class="diag-val mono">-</span>
             </div>
             <div class="diag-row">
-              <span class="diag-key">Antrean / Belum Terkirim</span>
+              <span class="diag-key">Antrean / Pending</span>
               <span id="diag-pending" class="diag-val mono">0 aktif / 0 tertunda</span>
             </div>
           </div>
         </div>
 
-        <!-- Inspeksi Data Server -->
         <div>
           <p class="diag-section-title">Inspeksi Data Server</p>
-          <div class="diag-box inspect">
+          <div class="diag-box">
             <div class="diag-row">
               <span class="diag-key">Period Key Aktif di HP</span>
-              <span id="diag-active-period" class="diag-val mono">2026-12-06</span>
+              <span id="diag-active-period" class="diag-val mono">2026-12-20</span>
             </div>
             <div class="diag-row">
-              <span class="diag-key">Key Periode Asli dari Sheet</span>
+              <span class="diag-key">Raw Period Keys dari Sheets</span>
               <span id="diag-server-keys" class="diag-val mono">(belum ada)</span>
             </div>
             <div class="diag-row">
-              <span class="diag-key">Entri Progres Periode Ini</span>
+              <span class="diag-key">Entri Progres Terbaca</span>
               <span id="diag-period-entries" class="diag-val mono">0 entri</span>
             </div>
           </div>
         </div>
 
-        <!-- Error Terakhir -->
         <div id="diag-error-box" class="error-box hidden">
           <strong>Pesan Error Terakhir:</strong>
           <code id="diag-error-msg"></code>
         </div>
 
-        <!-- Edit URL Apps Script -->
         <div>
-          <label for="input-script-url" class="field-label">URL Apps Script Aktif (Web App /exec)</label>
+          <label for="input-script-url" class="field-label">URL Apps Script Aktif (/exec)</label>
           <input id="input-script-url" type="url" class="input-text" placeholder="https://script.google.com/macros/s/.../exec" />
           <div style="display:flex; gap:8px; margin-top:8px;">
             <button id="btn-save-url" type="button" class="btn btn-secondary" style="flex:1;">Simpan URL</button>
-            <button id="btn-reset-default-url" type="button" class="btn btn-gold" style="flex:1;">Reset Default</button>
+            <button id="btn-reset-default-url" type="button" class="btn btn-gold-outline" style="flex:1;">Reset Default</button>
           </div>
         </div>
       </div>
@@ -1542,7 +1467,48 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: KELOLA ANGGOTA ==================== -->
+  <!-- ==================== MODAL 2: PREVIEW LAPORAN WHATSAPP ==================== -->
+  <div id="modal-preview" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">Preview Laporan WhatsApp</h3>
+          <p class="modal-sub">Sesuaikan Tahun Hijriah, Link Aplikasi, atau edit teks langsung</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-preview" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="preview-controls-grid">
+          <div>
+            <label for="input-hijri-override" class="field-label">Tahun Hijriah</label>
+            <input id="input-hijri-override" type="text" class="input-text" placeholder="1448" />
+          </div>
+          <div>
+            <label for="input-app-url" class="field-label">Link Aplikasi (disimpan lokal)</label>
+            <input id="input-app-url" type="url" class="input-text" placeholder="https://faturmasrurjufri.github.io/khataman-alquran/" />
+          </div>
+        </div>
+
+        <div>
+          <label for="preview-wa-textarea" class="field-label">Teks Laporan WhatsApp</label>
+          <textarea id="preview-wa-textarea" rows="19" class="textarea-mono"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-foot space-between">
+        <a id="btn-send-wa-preview" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+          Kirim ke WA
+        </a>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-preview">Tutup</button>
+          <button id="btn-copy-from-preview" type="button" class="btn btn-primary">Salin Teks</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: KELOLA ANGGOTA ==================== -->
   <div id="modal-members" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
@@ -1554,74 +1520,45 @@
       </div>
 
       <div class="modal-body">
-        <p style="margin:0; font-size:12.5px; color:var(--slate-600);">
-          Tulis <strong>1 inisial per baris</strong> (bisa langsung <em>copy-paste</em> dari laporan WhatsApp). Nomor urut atau teks setelah titik dua otomatis dibersihkan.
-        </p>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <span style="font-size:12px; color:var(--text-muted);">Tulis <strong>1 inisial per baris</strong>:</span>
+          <span id="members-live-count" class="period-tag">15 Anggota</span>
+        </div>
+
         <textarea id="members-textarea" rows="12" class="textarea-mono" placeholder="FR&#10;WA&#10;MR&#10;..."></textarea>
-        <button id="btn-restore-default-members" type="button" class="btn btn-gold" style="width:100%;">
-          Reset Default 15 Inisial (FR – AZ)
+
+        <button id="btn-restore-default-members" type="button" class="btn btn-gold-outline" style="width:100%;">
+          Kembalikan Default 15 Anggota
         </button>
       </div>
 
       <div class="modal-foot">
         <button type="button" class="btn btn-secondary" data-close-modal="modal-members">Batal</button>
-        <button id="btn-save-members" type="button" class="btn btn-primary">Simpan Anggota</button>
+        <button id="btn-save-members" type="button" class="btn btn-primary">Simpan Daftar Anggota</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: RESET PERIODE ==================== -->
+  <!-- ==================== MODAL 4: RESET PERIODE ==================== -->
   <div id="modal-reset" class="modal-backdrop is-center hidden">
     <div class="modal-card is-sm">
-      <div class="modal-head" style="background: var(--rose-700);">
+      <div class="modal-head" style="border-bottom-color: var(--border-rose);">
         <div>
-          <h3 class="modal-title">Reset Tanda Kurma?</h3>
-          <p class="modal-sub" style="color: #ffe4e6;">Khusus periode yang sedang dibuka</p>
+          <h3 class="modal-title" style="color: var(--rose-bright);">Reset Periode Ini?</h3>
+          <p class="modal-sub">Hanya menolkan periode yang sedang aktif</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="modal-reset" aria-label="Tutup">✕</button>
       </div>
 
       <div class="modal-body">
-        <p id="reset-desc" style="margin:0;">
-          Seluruh tanda kurma pada periode ini akan dikosongkan ke 0. Data periode lain tetap aman.
+        <p id="reset-desc" style="margin:0; color:var(--text-muted); line-height:1.55;">
+          Seluruh tanda kurma pada periode ini akan diubah menjadi 0 di Google Sheets. Periode lain dan daftar anggota tetap aman.
         </p>
       </div>
 
       <div class="modal-foot">
         <button type="button" class="btn btn-secondary" data-close-modal="modal-reset">Batal</button>
-        <button id="btn-confirm-reset" type="button" class="btn btn-danger">Ya, Reset Periode</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 4: PREVIEW LAPORAN WA ==================== -->
-  <div id="modal-preview" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <h3 class="modal-title">Preview Laporan WhatsApp</h3>
-          <p class="modal-sub">Bisa diedit langsung sebelum disalin atau dikirim</p>
-        </div>
-        <button type="button" class="modal-close" data-close-modal="modal-preview" aria-label="Tutup">✕</button>
-      </div>
-
-      <div class="modal-body">
-        <div class="inline-hijri-row">
-          <label for="input-hijri-override">Tahun Hijriah (disimpan lokal):</label>
-          <input id="input-hijri-override" type="text" class="inline-hijri-input" placeholder="1447 H" />
-        </div>
-
-        <textarea id="preview-wa-textarea" rows="20" class="textarea-mono"></textarea>
-      </div>
-
-      <div class="modal-foot space-between">
-        <a id="btn-send-wa-preview" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
-          Kirim ke WA
-        </a>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-secondary" data-close-modal="modal-preview">Tutup</button>
-          <button id="btn-copy-from-preview" type="button" class="btn btn-primary">Salin Teks</button>
-        </div>
+        <button id="btn-confirm-reset" type="button" class="btn btn-danger">Ya, Reset Periode Ini</button>
       </div>
     </div>
   </div>
@@ -1639,25 +1576,20 @@
 
       <div class="modal-body">
         <div>
-          <strong style="color:var(--slate-900);">Panduan Pemakaian:</strong>
+          <strong style="color:var(--gold-bright);">Panduan Pemakaian:</strong>
           <ul class="guide-list">
-            <li>Daftar tampilan dan laporan WhatsApp selalu terurut dari <strong>Juz 01-02</strong> sampai <strong>Juz 29-30</strong>.</li>
-            <li>Ketuk tombol kurma di sebelah kanan inisial Anda:
-              <strong>1x = 🌴 (1 Juz)</strong>,
-              <strong>2x = 🌴🌴 (2 Juz / kholas)</strong>,
-              <strong>3x = kosong (belum)</strong>.
-            </li>
-            <li><strong>Pergeseran Juz Otomatis:</strong> Setiap berpindah ke periode berikutnya (+14 hari / Malam Senin jeda 1 pekan), jatah juz tiap anggota otomatis bergeser maju 2 juz (FR dari Juz 01-02 ke Juz 03-04, dan AZ dari Juz 29-30 berputar ke Juz 01-02).</li>
-            <li><strong>Sinkronisasi Google Sheets Anti-Hilang:</strong> Setiap ketukan langsung disimpan di HP dan dikirim berurutan ke Google Sheets. Jika tanggal di Sheets meleset ±1 hari akibat perbedaan zona waktu UTC/WIB, aplikasi otomatis mencocokkannya ke periode resmi terdekat.</li>
-            <li><strong>Diagnostik:</strong> Ketuk badge status di pojok kiri atas untuk mengecek status HTTP, inspeksi key periode dari Google Sheets, atau mengganti URL Web App Apps Script.</li>
+            <li><strong>Cara Klik Kurma:</strong> Ketuk tombol kurma di kanan inisial Anda. 1x = <strong>🌴 (1 Juz)</strong>, 2x = <strong>🌴🌴 (Kholas 2 Juz)</strong>, 3x = <strong>Belum (0)</strong>.</li>
+            <li><strong>Pergeseran Otomatis Tiap 2 Minggu:</strong> Tampilan selalu urut dari <strong>Juz 01-02</strong> s/d <strong>Juz 29-30</strong>. Setiap berpindah periode (+14 hari), jatah juz anggota otomatis bergeser maju 2 juz.</li>
+            <li><strong>Cara Share WhatsApp:</strong> Gunakan tombol <strong>Salin Laporan WA</strong>, <strong>Kirim ke WA</strong>, atau <strong>Preview WA</strong> (bisa ubah Tahun Hijriah &amp; Link Aplikasi sebelum dikirim).</li>
+            <li><strong>Sinkronisasi Google Sheets:</strong> Setiap ketukan langsung tersimpan lokal dan dikirim ke Google Sheets. Ketuk badge status di pojok kiri atas untuk mengecek status koneksi &amp; inspeksi data server.</li>
           </ul>
         </div>
 
         <div class="mit-box">
-          <strong style="color:var(--slate-800); display:block; margin-bottom:4px;">MIT License</strong>
+          <strong style="color:var(--gold-bright); display:block; margin-bottom:4px;">MIT License</strong>
           Copyright &copy; 2026 <strong>fatur62</strong><br /><br />
           Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:<br /><br />
-          The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+          The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
         </div>
       </div>
 
@@ -1667,40 +1599,37 @@
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFIKASI ==================== -->
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" class="toast" role="status" aria-live="polite">
-    <span class="toast-check">✓</span>
+    <span class="toast-check">✦</span>
     <span id="toast-message">Berhasil!</span>
   </div>
 
-  <!-- ==================== JAVASCRIPT MURNI ==================== -->
+  <!-- ==================== JAVASCRIPT (PURE ES6) ==================== -->
   <script>
     "use strict";
 
     // =========================================================================
-    // 1. KONFIGURASI BACKEND GOOGLE APPS SCRIPT & KONSTANTA JADWAL
+    // 1. CRITICAL CONFIGURATION CONSTANTS
     // =========================================================================
     const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpFqy8mlv76XAnbEHaWmRia9-gjFFUcVHs2rviv9j-_YgZgbsbNnMmauwESb1OK1Uh/exec";
-
-    // Base jadwal resmi: Periode 0 = 6 Desember 2026 (bulan 11 dalam kalender JS 0-indexed)
-    const BASE_YEAR = 2026;
-    const BASE_MONTH_INDEX = 11; // Desember
-    const BASE_DAY = 6;
-    const PERIOD_DAYS = 14;
-
-    const AUTO_REFRESH_MS = 15000;
-    const POST_WRITE_COOLDOWN_MS = 6000;
-
-    const STORAGE_CACHE_KEY = "maca_alquran_almarhamah_state_v4";
-    const STORAGE_UNSYNCED_KEY = "maca_alquran_almarhamah_unsynced_v4";
-    const STORAGE_CUSTOM_URL_KEY = "maca_alquran_almarhamah_script_url_v4";
-    const STORAGE_HIJRI_MAP_KEY = "maca_alquran_almarhamah_hijri_v4";
-
+    const APP_PUBLIC_URL = "https://faturmasrurjufri.github.io/khataman-alquran/";
+    const BASE_DATE_PARTS = { year: 2026, month: 12, day: 6 }; // Period 0 = 6 Desember 2026 (Malam Senin), +14 hari per periode
     const DEFAULT_MEMBERS = [
       "FR", "WA", "MR", "HS", "AF",
       "AS", "SW", "UU", "SK", "B.YG",
       "PA", "B.AW", "NI", "AH", "AZ"
     ];
+
+    const PERIOD_DAYS = 14;
+    const AUTO_REFRESH_MS = 15000;
+    const POST_WRITE_COOLDOWN_MS = 6000;
+
+    const STORAGE_CACHE_KEY = "maca_alquran_almarhamah_cache_v5";
+    const STORAGE_UNSYNCED_KEY = "maca_alquran_almarhamah_unsynced_v5";
+    const STORAGE_SCRIPT_URL_KEY = "maca_alquran_almarhamah_script_url_v5";
+    const STORAGE_APP_URL_KEY = "maca_alquran_almarhamah_app_url_v5";
+    const STORAGE_HIJRI_MAP_KEY = "maca_alquran_almarhamah_hijri_v5";
 
     const BULAN_ID = [
       "Januari", "Februari", "Maret", "April", "Mei", "Juni",
@@ -1708,48 +1637,43 @@
     ];
 
     // =========================================================================
-    // 2. STATE APLIKASI & PROTEKSI WRITE QUEUE / OPTIMISTIC UI
+    // 2. APPLICATION STATE & SYNC PROTECTION
     // =========================================================================
     const state = {
       members: [...DEFAULT_MEMBERS],
-      progress: {},             // { "2026-12-06": { "FR": 2, "WA": 0, ... } }
-      hijriByPeriod: {},        // { "2026-12-06": "1447 H" }
-      periodIndex: 0,           // 0 = 6 Des 2026, 1 = 20 Des 2026, dst.
+      progress: {},             // { "YYYY-MM-DD": { "FR": 2, ... } }
+      hijriByPeriod: {},        // { "YYYY-MM-DD": "1448" }
+      appPublicUrl: APP_PUBLIC_URL,
+      periodIndex: 0,
       filter: "all",            // "all" | "none" | "half" | "done"
       syncStatus: "syncing",    // "synced" | "syncing" | "error"
       syncLabel: "Menghubungkan...",
       lastSyncAt: "-",
       lastHttpStatus: "-",
       lastError: "",
-      rawServerPeriodKeys: []   // Untuk Inspeksi Data Server di modal Diagnostik
+      rawServerPeriodKeys: []
     };
 
-    // Peta penanda ketukan yang sedang dalam proses kirim: key = `${periodKey}||${memberName}`
-    const pendingMap = Object.create(null);
-
-    // Peta penanda ketukan yang sempat gagal kirim (tetap dilindungi agar tidak tertimpa GET)
+    const pendingMap = Object.create(null); // key: `${periodKey}::${memberName}`
     let unsyncedMap = Object.create(null);
-
     let writeSeq = 0;
     let getSeq = 0;
     let writeQueue = Promise.resolve();
     let writeQueueCount = 0;
-    let lastWriteCompletedAt = 0;
+    let lastWriteAt = 0;
 
     // =========================================================================
-    // 3. HELPER URL & LOCALSTORAGE
+    // 3. LOCALSTORAGE & URL HELPERS
     // =========================================================================
     function getActiveScriptUrl() {
       try {
-        const custom = localStorage.getItem(STORAGE_CUSTOM_URL_KEY);
-        if (custom && /^https:\/\/.+/.test(custom.trim())) {
-          return custom.trim();
-        }
+        const custom = localStorage.getItem(STORAGE_SCRIPT_URL_KEY);
+        if (custom && /^https:\/\/.+/.test(custom.trim())) return custom.trim();
       } catch (err) {}
       return DEFAULT_APPS_SCRIPT_URL;
     }
 
-    function loadLocalStorage() {
+    function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_CACHE_KEY);
         if (raw) {
@@ -1760,13 +1684,9 @@
           if (parsed.progress && typeof parsed.progress === "object") {
             state.progress = parsed.progress;
           }
-          if (parsed.lastSyncAt) {
-            state.lastSyncAt = parsed.lastSyncAt;
-          }
+          if (parsed.lastSyncAt) state.lastSyncAt = parsed.lastSyncAt;
         }
-      } catch (err) {
-        console.warn("Gagal membaca cache lokal:", err);
-      }
+      } catch (err) {}
 
       try {
         const rawUnsynced = localStorage.getItem(STORAGE_UNSYNCED_KEY);
@@ -1774,12 +1694,11 @@
           const parsed = JSON.parse(rawUnsynced);
           if (parsed && typeof parsed === "object") {
             unsyncedMap = Object.assign(Object.create(null), parsed);
-            // Terapkan perubahan unsynced ke state.progress agar tidak hilang saat reload
             Object.keys(unsyncedMap).forEach(k => {
               const item = unsyncedMap[k];
               if (item && item.period && item.member) {
                 if (!state.progress[item.period]) state.progress[item.period] = {};
-                state.progress[item.period][item.member] = sanitizeKurmaValue(item.kurma);
+                state.progress[item.period][item.member] = sanitizeKurma(item.kurma);
               }
             });
           }
@@ -1792,9 +1711,14 @@
         const rawHijri = localStorage.getItem(STORAGE_HIJRI_MAP_KEY);
         if (rawHijri) {
           const parsed = JSON.parse(rawHijri);
-          if (parsed && typeof parsed === "object") {
-            state.hijriByPeriod = parsed;
-          }
+          if (parsed && typeof parsed === "object") state.hijriByPeriod = parsed;
+        }
+      } catch (err) {}
+
+      try {
+        const savedAppUrl = localStorage.getItem(STORAGE_APP_URL_KEY);
+        if (savedAppUrl && savedAppUrl.trim()) {
+          state.appPublicUrl = savedAppUrl.trim();
         }
       } catch (err) {}
     }
@@ -1822,47 +1746,39 @@
     }
 
     // =========================================================================
-    // 4. ARITMATIKA KALENDER LOKAL MURNI (TANPA .toISOString() UNTUK PERIODKEY)
+    // 4. PURE LOCAL-CALENDAR DATE MATH (NO .toISOString() FOR PERIOD KEYS)
     // =========================================================================
-    function formatLocalDateToKey(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+    function pad2(num) {
+      return String(num).padStart(2, "0");
     }
 
-    function getPeriodDateByIndex(periodIdx) {
-      return new Date(BASE_YEAR, BASE_MONTH_INDEX, BASE_DAY + periodIdx * PERIOD_DAYS);
+    function formatPeriodKey(dateObj) {
+      return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
     }
 
-    function getPeriodKeyByIndex(periodIdx) {
-      return formatLocalDateToKey(getPeriodDateByIndex(periodIdx));
+    function getPeriodEndDate(p) {
+      return new Date(BASE_DATE_PARTS.year, BASE_DATE_PARTS.month - 1, BASE_DATE_PARTS.day + p * PERIOD_DAYS);
     }
 
-    function getActivePeriodDate() {
-      return getPeriodDateByIndex(state.periodIndex);
+    function getPeriodStartDate(p) {
+      if (p === 0) {
+        return new Date(2026, 10, 13); // 13 November 2026
+      }
+      return new Date(BASE_DATE_PARTS.year, BASE_DATE_PARTS.month - 1, BASE_DATE_PARTS.day + p * PERIOD_DAYS - 13);
     }
 
     function getActivePeriodKey() {
-      return getPeriodKeyByIndex(state.periodIndex);
+      return formatPeriodKey(getPeriodEndDate(state.periodIndex));
     }
 
     /**
-     * Rentang tanggal periode:
-     * - Periode 0 (6 Desember 2026): mulai 13 November 2026
-     * - Periode lainnya: mulai hari setelah khataman sebelumnya (H-13)
+     * Memilih periode pertama yang tanggal selesainya >= tanggal lokal hari ini.
+     * Contoh: pada 9 Desember 2026, otomatis memilih Period 1 (20 Desember 2026).
      */
-    function getActivePeriodStartDate() {
-      if (state.periodIndex === 0) {
-        return new Date(2026, 10, 13); // 13 November 2026
-      }
-      return new Date(BASE_YEAR, BASE_MONTH_INDEX, BASE_DAY + state.periodIndex * PERIOD_DAYS - 13);
-    }
-
-    function getNearestPeriodIndex() {
+    function getNearestUpcomingPeriodIndex() {
       const now = new Date();
       const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-      const baseUtc = Date.UTC(BASE_YEAR, BASE_MONTH_INDEX, BASE_DAY);
+      const baseUtc = Date.UTC(BASE_DATE_PARTS.year, BASE_DATE_PARTS.month - 1, BASE_DATE_PARTS.day);
       const diffDays = Math.round((todayUtc - baseUtc) / 86400000);
       return Math.ceil(diffDays / PERIOD_DAYS);
     }
@@ -1871,183 +1787,121 @@
       return `${dateObj.getDate()} ${BULAN_ID[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
     }
 
-    function formatMalamSenin(dateObj) {
-      return `Malam Senin, ${formatTanggalID(dateObj)}`;
-    }
-
-    function formatPeriodRangeText() {
-      const start = getActivePeriodStartDate();
-      const end = getActivePeriodDate();
+    function formatPeriodRangeText(p) {
+      const start = getPeriodStartDate(p);
+      const end = getPeriodEndDate(p);
       if (start.getFullYear() === end.getFullYear()) {
         return `${start.getDate()} ${BULAN_ID[start.getMonth()]} - ${end.getDate()} ${BULAN_ID[end.getMonth()]} ${end.getFullYear()}`;
       }
       return `${formatTanggalID(start)} - ${formatTanggalID(end)}`;
     }
 
-    function getDefaultHijriYearForPeriod(periodIdx) {
-      // Sesuai permintaan pengguna, Periode 0 (13 Nov - 6 Des 2026) default "1447 H"
-      if (periodIdx === 0) {
-        return "1447 H";
-      }
-      const dateObj = getPeriodDateByIndex(periodIdx);
+    function getDefaultHijriYearNumber(p) {
+      const end = getPeriodEndDate(p);
       try {
-        const formatted = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { year: "numeric" }).format(dateObj);
+        const formatted = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { year: "numeric" }).format(end);
         const match = formatted.match(/\d{3,4}/);
-        if (match) return `${match[0]} H`;
+        if (match) return match[0];
       } catch (err) {}
-      // Fallback matematis Hijriah
-      const gYear = dateObj.getFullYear();
-      const gMonth = dateObj.getMonth() + 1;
-      const gDay = dateObj.getDate();
-      const jd = Math.floor((1461 * (gYear + 4800 + Math.floor((gMonth - 14) / 12))) / 4)
-        + Math.floor((367 * (gMonth - 2 - 12 * Math.floor((gMonth - 14) / 12))) / 12)
-        - Math.floor((3 * Math.floor((gYear + 4900 + Math.floor((gMonth - 14) / 12)) / 100)) / 4)
-        + gDay - 32075;
-      const l = jd - 1948440 + 10632;
-      const n = Math.floor((l - 1) / 10631);
-      const l2 = l - 10631 * n + 354;
-      const j = (Math.floor((10985 - l2) / 5316)) * (Math.floor((50 * l2) / 17719))
-        + (Math.floor(l2 / 5670)) * (Math.floor((43 * l2) / 15238));
-      const l3 = l2 - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50))
-        - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
-      return `${30 * n + j - 30} H`;
+      return "1448";
     }
 
-    function getActiveHijriYear() {
+    function getActiveHijriYearNumber() {
       const key = getActivePeriodKey();
       const saved = state.hijriByPeriod[key];
       if (saved && saved.trim()) {
-        return saved.trim();
+        return saved.trim().replace(/\s*H$/i, "");
       }
-      return getDefaultHijriYearForPeriod(state.periodIndex);
+      return getDefaultHijriYearNumber(state.periodIndex);
     }
 
     // =========================================================================
-    // 5. NORMALISASI & SNAPPING TANGGAL SERVER (ANTI-GESER ±1 HARI UTC/WIB)
+    // 5. SERVER DATE NORMALIZATION & ±2 DAYS SNAPPING (ANTI-DISAPPEARING KURMA)
     // =========================================================================
-    function sanitizeKurmaValue(val) {
+    function sanitizeKurma(val) {
       const n = Math.round(Number(val));
       if (n >= 2) return 2;
       if (n === 1) return 1;
       return 0;
     }
 
-    /**
-     * Menghitung jarak hari suatu tanggal (y, m, d) terhadap jadwal resmi
-     * (base 2026-12-06, kelipatan 14 hari).
-     */
-    function snapDateToOfficialPeriodKey(year, month, day) {
+    function snapYMDToOfficialPeriod(year, month, day) {
       if (!year || month < 1 || month > 12 || day < 1 || day > 31) return null;
       const targetUtc = Date.UTC(year, month - 1, day);
-      const baseUtc = Date.UTC(BASE_YEAR, BASE_MONTH_INDEX, BASE_DAY);
+      const baseUtc = Date.UTC(BASE_DATE_PARTS.year, BASE_DATE_PARTS.month - 1, BASE_DATE_PARTS.day);
       const diffDays = Math.round((targetUtc - baseUtc) / 86400000);
       const nearestIdx = Math.round(diffDays / PERIOD_DAYS);
-      const deltaFromOfficial = diffDays - nearestIdx * PERIOD_DAYS;
+      const delta = diffDays - nearestIdx * PERIOD_DAYS;
 
-      if (Math.abs(deltaFromOfficial) <= 1) {
+      if (Math.abs(delta) <= 2) {
         return {
-          key: getPeriodKeyByIndex(nearestIdx),
-          snapped: deltaFromOfficial !== 0,
-          exact: deltaFromOfficial === 0
+          key: formatPeriodKey(getPeriodEndDate(nearestIdx)),
+          exact: delta === 0
         };
       }
-      const paddedM = String(month).padStart(2, "0");
-      const paddedD = String(day).padStart(2, "0");
       return {
-        key: `${year}-${paddedM}-${paddedD}`,
-        snapped: false,
+        key: `${year}-${pad2(month)}-${pad2(day)}`,
         exact: false
       };
     }
 
-    /**
-     * Mengekstrak tanggal dari berbagai format key yang mungkin dikembalikan Google Sheets:
-     * - "2026-12-06" / "'2026-12-06"
-     * - "2026-12-05T17:00:00.000Z"
-     * - "06/12/2026" (DD/MM/YYYY) atau "12/6/2026" (M/D/YYYY)
-     */
     function parseAndSnapServerPeriodKey(rawKey) {
       const cleaned = String(rawKey || "").trim().replace(/^'+/, "").trim();
       if (!cleaned) return null;
 
-      // 1. Format ISO YYYY-MM-DD atau YYYY-MM-DDT...
+      // 1. YYYY-MM-DD atau YYYY-MM-DDT...
       const isoMatch = cleaned.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
       if (isoMatch) {
-        return snapDateToOfficialPeriodKey(
-          Number(isoMatch[1]),
-          Number(isoMatch[2]),
-          Number(isoMatch[3])
-        );
+        return snapYMDToOfficialPeriod(Number(isoMatch[1]), Number(isoMatch[2]), Number(isoMatch[3]));
       }
 
-      // 2. Format slash atau strip DD/MM/YYYY atau M/D/YYYY
+      // 2. DD/MM/YYYY atau M/D/YYYY
       const slashMatch = cleaned.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
       if (slashMatch) {
         const a = Number(slashMatch[1]);
         const b = Number(slashMatch[2]);
         const y = Number(slashMatch[3]);
-
-        // Jika angka pertama > 12 pasti DD/MM/YYYY
-        if (a > 12) {
-          return snapDateToOfficialPeriodKey(y, b, a);
-        }
-        // Jika angka kedua > 12 pasti M/D/YYYY
-        if (b > 12) {
-          return snapDateToOfficialPeriodKey(y, a, b);
-        }
-        // Jika keduanya <= 12, uji mana yang cocok dengan jadwal resmi (±1 hari)
-        const asDMY = snapDateToOfficialPeriodKey(y, b, a);
-        const asMDY = snapDateToOfficialPeriodKey(y, a, b);
-        if (asDMY && (asDMY.exact || asDMY.snapped)) return asDMY;
-        if (asMDY && (asMDY.exact || asMDY.snapped)) return asMDY;
-        return asDMY || asMDY;
+        if (a > 12) return snapYMDToOfficialPeriod(y, b, a);
+        if (b > 12) return snapYMDToOfficialPeriod(y, a, b);
+        const dmy = snapYMDToOfficialPeriod(y, b, a);
+        const mdy = snapYMDToOfficialPeriod(y, a, b);
+        if (dmy && dmy.exact) return dmy;
+        if (mdy && mdy.exact) return mdy;
+        return dmy || mdy;
       }
 
-      // 3. Fallback Date.parse untuk format string tanggal lain (misal "Sun Dec 06 2026 ...")
+      // 3. Fallback Date.parse
       const parsed = new Date(cleaned);
       if (!isNaN(parsed.getTime())) {
-        return snapDateToOfficialPeriodKey(
-          parsed.getFullYear(),
-          parsed.getMonth() + 1,
-          parsed.getDate()
-        );
+        return snapYMDToOfficialPeriod(parsed.getFullYear(), parsed.getMonth() + 1, parsed.getDate());
       }
 
-      return { key: cleaned, snapped: false, exact: false };
+      return { key: cleaned, exact: false };
     }
 
-    /**
-     * Menormalkan seluruh objek json.progress dari server Google Sheets.
-     * Key yang meleset ±1 hari otomatis dipetakan (snap) ke key periode resmi terdekat.
-     */
     function normalizeServerProgress(rawProgress) {
       const normalized = {};
-      if (!rawProgress || typeof rawProgress !== "object") {
-        return normalized;
-      }
+      if (!rawProgress || typeof rawProgress !== "object") return normalized;
 
-      // Urutkan agar key yang "exact" diproses terakhir sehingga menang bila ada key duplikat meleset ±1 hari
-      const entries = Object.keys(rawProgress).map(rawKey => ({
-        rawKey,
-        info: parseAndSnapServerPeriodKey(rawKey),
-        valObj: rawProgress[rawKey]
-      })).filter(e => e.info && e.info.key && e.valObj && typeof e.valObj === "object");
+      const entries = Object.keys(rawProgress)
+        .map(rawKey => ({
+          rawKey,
+          info: parseAndSnapServerPeriodKey(rawKey),
+          valObj: rawProgress[rawKey]
+        }))
+        .filter(e => e.info && e.info.key && e.valObj && typeof e.valObj === "object");
 
+      // Proses key exact paling akhir agar menang jika ada duplikat tanggal meleset
       entries.sort((a, b) => Number(a.info.exact) - Number(b.info.exact));
 
       entries.forEach(({ info, valObj }) => {
         const targetKey = info.key;
-        if (!normalized[targetKey]) {
-          normalized[targetKey] = {};
-        }
+        if (!normalized[targetKey]) normalized[targetKey] = {};
         Object.keys(valObj).forEach(rawMember => {
           const member = String(rawMember || "").trim();
           if (!member) return;
-          const kurma = sanitizeKurmaValue(valObj[rawMember]);
-          // Jika berasal dari key yang meleset ±1 hari, jangan timpa nilai non-zero dengan 0
-          if (!info.exact && normalized[targetKey][member] > 0 && kurma === 0) {
-            return;
-          }
+          const kurma = sanitizeKurma(valObj[rawMember]);
+          if (!info.exact && normalized[targetKey][member] > 0 && kurma === 0) return;
           normalized[targetKey][member] = kurma;
         });
       });
@@ -2055,61 +1909,39 @@
       return normalized;
     }
 
-    /**
-     * Menggabungkan progress server yang sudah dinormalkan ke state lokal
-     * TANPA pernah menimpa key yang masih aktif di pendingMap atau unsyncedMap.
-     */
     function mergeServerProgressSafely(serverRawProgress, confirmedItem = null) {
       const normalized = normalizeServerProgress(serverRawProgress);
-
-      // Mulai dari hasil normalisasi server
       const merged = {};
+
       Object.keys(normalized).forEach(pKey => {
         merged[pKey] = Object.assign({}, normalized[pKey]);
       });
 
-      // Pertahankan item yang baru saja dikonfirmasi sukses POST (anti-hilang jika server baca balik key berbeda)
       if (confirmedItem && confirmedItem.period && confirmedItem.member) {
         if (!merged[confirmedItem.period]) merged[confirmedItem.period] = {};
-        merged[confirmedItem.period][confirmedItem.member] = sanitizeKurmaValue(confirmedItem.kurma);
+        merged[confirmedItem.period][confirmedItem.member] = sanitizeKurma(confirmedItem.kurma);
       }
 
-      // Lindungi semua item yang gagal kirim (unsyncedMap)
       Object.keys(unsyncedMap).forEach(uKey => {
         const item = unsyncedMap[uKey];
         if (!item || !item.period || !item.member) return;
         if (!merged[item.period]) merged[item.period] = {};
-        merged[item.period][item.member] = sanitizeKurmaValue(item.kurma);
+        merged[item.period][item.member] = sanitizeKurma(item.kurma);
       });
 
-      // Lindungi semua item yang masih dalam antrean aktif (pendingMap)
       Object.keys(pendingMap).forEach(pKey => {
         const item = pendingMap[pKey];
         if (!item || !item.period || !item.member) return;
         if (!merged[item.period]) merged[item.period] = {};
-        merged[item.period][item.member] = sanitizeKurmaValue(item.kurma);
+        merged[item.period][item.member] = sanitizeKurma(item.kurma);
       });
 
       state.progress = merged;
     }
 
     // =========================================================================
-    // 6. PERGESERAN JUZ OTOMATIS (TERURUT JUZ 01-02 s/d JUZ 29-30)
+    // 6. AUTOMATIC JUZ ROTATION (SORTED JUZ 01-02 UP TO JUZ 29-30)
     // =========================================================================
-    function formatJuzRange(slotIndex) {
-      const awal = String(slotIndex * 2 + 1).padStart(2, "0");
-      const akhir = String(slotIndex * 2 + 2).padStart(2, "0");
-      return `Juz ${awal}-${akhir}`;
-    }
-
-    /**
-     * Rumus resmi:
-     * Pada periode ke-p, slot juz ke-s (s = 0..N-1) diisi oleh:
-     * members[((s - p) % N + N) % N]
-     * Sehingga:
-     * - Periode 0: s=0 (Juz 01-02) -> FR, s=14 (Juz 29-30) -> AZ
-     * - Periode 1: s=0 (Juz 01-02) -> AZ, s=1 (Juz 03-04) -> FR
-     */
     function getRowsForActivePeriod() {
       const N = state.members.length;
       const p = state.periodIndex;
@@ -2120,16 +1952,17 @@
       for (let s = 0; s < N; s++) {
         const memberIdx = (((s - p) % N) + N) % N;
         const memberName = state.members[memberIdx];
-        const kurma = sanitizeKurmaValue(periodData[memberName] || 0);
-        const compositeKey = `${periodKey}||${memberName}`;
-        const isPendingOrUnsynced = Boolean(pendingMap[compositeKey] || unsyncedMap[compositeKey]);
+        const kurma = sanitizeKurma(periodData[memberName] || 0);
+        const compositeKey = `${periodKey}::${memberName}`;
 
         rows.push({
           slot: s,
-          juzLabel: formatJuzRange(s),
+          j1: pad2(s * 2 + 1),
+          j2: pad2(s * 2 + 2),
+          juzLabel: `Juz ${pad2(s * 2 + 1)}-${pad2(s * 2 + 2)}`,
           name: memberName,
           kurma: kurma,
-          isPendingOrUnsynced: isPendingOrUnsynced
+          isPending: Boolean(pendingMap[compositeKey] || unsyncedMap[compositeKey])
         });
       }
 
@@ -2137,47 +1970,43 @@
     }
 
     // =========================================================================
-    // 7. FORMAT LAPORAN WHATSAPP (PERSIS SESUAI PERMINTAAN)
+    // 7. EXACT WHATSAPP SHARE FORMAT
     // =========================================================================
     function buildWhatsAppReport() {
-      const rangeStr = formatPeriodRangeText();
-      const hijriStr = getActiveHijriYear();
-      const doaDateStr = formatTanggalID(getActivePeriodDate());
+      const rangeStr = formatPeriodRangeText(state.periodIndex);
+      const hijriNum = getActiveHijriYearNumber();
+      const doaDateStr = formatTanggalID(getPeriodEndDate(state.periodIndex));
+      const appUrl = (state.appPublicUrl || APP_PUBLIC_URL).trim();
       const rows = getRowsForActivePeriod();
 
-      // Padding nama inisial agar tanda ':' sejajar rapi (min lebar 7 seperti FR     : & B.YG   :)
       const maxLen = rows.reduce((max, r) => Math.max(max, r.name.length), 0);
-      const padWidth = Math.max(7, maxLen + 2);
+      const padWidth = Math.max(7, maxLen + 1);
 
-      const lines = [
+      const memberLines = rows.map(r => {
+        const paddedName = r.name.padEnd(padWidth, " ");
+        if (r.kurma === 2) return `${paddedName}: ${r.juzLabel} = 🌴🌴`;
+        if (r.kurma === 1) return `${paddedName}: ${r.juzLabel} = 🌴`;
+        return `${paddedName}: ${r.juzLabel} =`;
+      });
+
+      return [
         "*MACA AL QUR-ĀN SAK MAKNANÉ*",
         "",
         "Bismillāhirrohmānirrohīm",
-        `Pembacaan Al-Qur-an dan terjemah secara berjamaah pada periode ${rangeStr}/${hijriStr}*`,
-        ""
-      ];
-
-      rows.forEach(r => {
-        const paddedName = r.name.padEnd(padWidth, " ");
-        if (r.kurma === 2) {
-          lines.push(`${paddedName}: ${r.juzLabel} = 🌴🌴`);
-        } else if (r.kurma === 1) {
-          lines.push(`${paddedName}: ${r.juzLabel} = 🌴`);
-        } else {
-          lines.push(`${paddedName}: ${r.juzLabel} =`);
-        }
-      });
-
-      lines.push("");
-      lines.push("🌴 = *_kholas_*");
-      lines.push("");
-      lines.push(`Do'a khotmil Qur-an dan saling berbagi pemahaman ayat, dilaksanakan pada tanggal ${doaDateStr} di Serambi Selatan Masjid Al-Marhamah`);
-
-      return lines.join("\n");
+        `Pembacaan Al-Qur-an dan terjemah secara berjamaah pada periode ${rangeStr}/${hijriNum} H*`,
+        "Mau ngisi kurma? Silakan isikan melalui link 👇",
+        appUrl,
+        "",
+        ...memberLines,
+        "",
+        "🌴 = *_kholas_*",
+        "",
+        `Do'a khotmil Qur-an dan saling berbagi pemahaman ayat, dilaksanakan pada tanggal ${doaDateStr} di Serambi Selatan Masjid Al-Marhamah`
+      ].join("\n");
     }
 
     // =========================================================================
-    // 8. CLIPBOARD FALLBACK BERLAPIS & TOAST
+    // 8. CLIPBOARD & TOAST HELPERS
     // =========================================================================
     let toastTimer = null;
     function showToast(message) {
@@ -2190,8 +2019,8 @@
       }, 2500);
     }
 
-    function copyTextWithFallback(text, successMsg) {
-      // Lapisan 1: document.execCommand('copy') — paling stabil di iframe & Android WebView
+    function copyTextToClipboard(text, successMsg) {
+      // Gunakan document.execCommand('copy') terlebih dahulu agar stabil di iframe & mobile browser
       let copied = false;
       try {
         const ta = document.createElement("textarea");
@@ -2215,7 +2044,6 @@
         return;
       }
 
-      // Lapisan 2: navigator.clipboard.writeText
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(text)
           .then(() => showToast(successMsg || "Laporan WA berhasil disalin!"))
@@ -2242,14 +2070,10 @@
     }
 
     // =========================================================================
-    // 9. KOMUNIKASI GOOGLE APPS SCRIPT (GET & POST)
+    // 9. GOOGLE SHEETS / APPS SCRIPT SYNC ENGINE
     // =========================================================================
-    function isServerResponseOk(json) {
-      return Boolean(
-        json &&
-        typeof json === "object" &&
-        (json.status === "ok" || json.status === "success" || json.ok === true)
-      );
+    function isServerOk(json) {
+      return Boolean(json && typeof json === "object" && (json.status === "ok" || json.status === "success" || json.ok === true));
     }
 
     function setSyncState(status, label) {
@@ -2261,13 +2085,12 @@
     async function fetchFromSheets(options = {}) {
       const { isBackground = false, showSuccessToast = false } = options;
 
-      // Aturan ketat auto-refresh: jangan jalan jika ada antrean tulis, pendingMap, cooldown < 6 detik, atau tab tidak aktif
       if (isBackground) {
         if (
           document.hidden ||
           writeQueueCount > 0 ||
           Object.keys(pendingMap).length > 0 ||
-          (Date.now() - lastWriteCompletedAt < POST_WRITE_COOLDOWN_MS)
+          (Date.now() - lastWriteAt < POST_WRITE_COOLDOWN_MS)
         ) {
           return false;
         }
@@ -2292,24 +2115,20 @@
         });
 
         state.lastHttpStatus = `${res.status} ${res.statusText || "OK"}`.trim();
-
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         const text = await res.text();
         let json;
         try {
           json = JSON.parse(text);
-        } catch (parseErr) {
-          throw new Error("Respon server bukan JSON valid (pastikan deployment akses = Siapa saja / Anyone).");
+        } catch (err) {
+          throw new Error("Respon server bukan JSON valid (pastikan akses deployment = Siapa saja / Anyone).");
         }
 
-        if (!isServerResponseOk(json)) {
+        if (!isServerOk(json)) {
           throw new Error(json.message || json.error || "Respon Apps Script tidak berstatus ok.");
         }
 
-        // Abaikan respon GET usang jika sudah ada GET lebih baru atau ada klik baru saat GET berjalan
         if (myGetSeq !== getSeq || writeSeq !== writeSeqSnapshot) {
           return true;
         }
@@ -2330,34 +2149,27 @@
         state.lastError = "";
         saveLocalCache();
 
-        const hasUnsynced = Object.keys(unsyncedMap).length > 0;
-        if (hasUnsynced) {
-          setSyncState("error", "Mode Lokal / Gagal");
+        if (Object.keys(unsyncedMap).length > 0) {
+          setSyncState("error", "Mode Lokal / Error");
         } else {
-          setSyncState("synced", "Tersinkron Sheets");
+          setSyncState("synced", "Tersinkron • Sheets");
         }
 
         renderAll();
-        if (showSuccessToast) {
-          showToast("Data berhasil disinkronkan dari Google Sheets!");
-        }
+        if (showSuccessToast) showToast("Berhasil tersinkron dengan Google Sheets!");
         return true;
       } catch (err) {
         if (myGetSeq === getSeq) {
           state.lastError = err && err.message ? err.message : String(err);
           if (!state.lastHttpStatus || state.lastHttpStatus === "-") {
-            state.lastHttpStatus = "Network/CORS Error";
+            state.lastHttpStatus = "Network / CORS Error";
           }
-          setSyncState("error", "Mode Lokal / Gagal");
+          setSyncState("error", "Mode Lokal / Error");
         }
         return false;
       }
     }
 
-    /**
-     * Mengirim perubahan ke Google Sheets melalui writeQueue berurutan.
-     * TIDAK PERNAH me-rollback kurma ke 0 jika gagal kirim.
-     */
     function enqueuePost(payload, meta = {}) {
       writeQueueCount++;
       setSyncState("syncing", "Menyimpan...");
@@ -2373,28 +2185,24 @@
           });
 
           state.lastHttpStatus = `${res.status} ${res.statusText || "OK"}`.trim();
-
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
           const text = await res.text();
           let json;
           try {
             json = JSON.parse(text);
-          } catch (parseErr) {
+          } catch (err) {
             throw new Error("Respon POST bukan JSON valid.");
           }
 
-          if (!isServerResponseOk(json)) {
+          if (!isServerOk(json)) {
             throw new Error(json.message || json.error || "Apps Script menolak permintaan POST.");
           }
 
-          lastWriteCompletedAt = Date.now();
+          lastWriteAt = Date.now();
           state.lastSyncAt = formatTimeNow();
           state.lastError = "";
 
-          // Bersihkan pendingMap HANYA jika sequence cocok
           if (meta.type === "setProgress" && meta.compositeKey) {
             if (pendingMap[meta.compositeKey] && pendingMap[meta.compositeKey].seq === meta.seq) {
               delete pendingMap[meta.compositeKey];
@@ -2415,7 +2223,6 @@
             saveUnsyncedMap();
           }
 
-          // Perbarui inspeksi key server & gabungkan progress dengan aman
           if (Array.isArray(json.members) && json.members.length > 0 && meta.type !== "saveMembers") {
             state.members = json.members.map(m => String(m).trim()).filter(Boolean);
           }
@@ -2427,11 +2234,10 @@
               : null;
             mergeServerProgressSafely(json.progress, confirmedItem);
 
-            // Jika baru saja reset periode dan tidak ada klik baru setelahnya, pastikan periode tetap 0
             if (meta.type === "resetPeriod" && meta.period) {
               if (!state.progress[meta.period]) state.progress[meta.period] = {};
               state.members.forEach(m => {
-                const ck = `${meta.period}||${m}`;
+                const ck = `${meta.period}::${m}`;
                 if (!pendingMap[ck] && !unsyncedMap[ck]) {
                   state.progress[meta.period][m] = 0;
                 }
@@ -2440,11 +2246,8 @@
           }
 
           saveLocalCache();
-          if (meta.successToast) {
-            showToast(meta.successToast);
-          }
+          if (meta.successToast) showToast(meta.successToast);
         } catch (err) {
-          // JANGAN PERNAH rollback state.progress ke 0! Simpan di unsyncedMap agar terlindungi & bisa dikirim ulang
           state.lastError = err && err.message ? err.message : String(err);
 
           if (meta.type === "setProgress" && meta.compositeKey) {
@@ -2468,20 +2271,18 @@
             saveUnsyncedMap();
           }
 
-          if (meta.failToast) {
-            showToast(meta.failToast);
-          }
+          if (meta.failToast) showToast(meta.failToast);
         } finally {
           writeQueueCount = Math.max(0, writeQueueCount - 1);
-          const remainingPending = Object.keys(pendingMap).length;
-          const remainingUnsynced = Object.keys(unsyncedMap).length;
+          const remPending = Object.keys(pendingMap).length;
+          const remUnsynced = Object.keys(unsyncedMap).length;
 
-          if (writeQueueCount > 0 || remainingPending > 0) {
+          if (writeQueueCount > 0 || remPending > 0) {
             setSyncState("syncing", "Menyimpan...");
-          } else if (remainingUnsynced > 0 || state.lastError) {
-            setSyncState("error", "Mode Lokal / Gagal");
+          } else if (remUnsynced > 0 || state.lastError) {
+            setSyncState("error", "Mode Lokal / Error");
           } else {
-            setSyncState("synced", "Tersinkron Sheets");
+            setSyncState("synced", "Tersinkron • Sheets");
           }
 
           renderAll();
@@ -2491,9 +2292,6 @@
       return writeQueue;
     }
 
-    /**
-     * Mengirim ulang seluruh perubahan lokal yang sempat gagal lalu menyinkronkan data dari Sheets.
-     */
     async function retryUnsyncedAndSync(showFeedback = true) {
       const unsyncedKeys = Object.keys(unsyncedMap);
       if (unsyncedKeys.length > 0) {
@@ -2505,7 +2303,8 @@
             period: item.period,
             member: item.member,
             kurma: item.kurma,
-            seq: seq
+            seq: seq,
+            ts: Date.now()
           };
           enqueuePost(
             {
@@ -2530,39 +2329,38 @@
       const ok = await fetchFromSheets({ isBackground: false, showSuccessToast: false });
       if (showFeedback) {
         if (ok && Object.keys(unsyncedMap).length === 0) {
-          showToast("Berhasil tersinkron dengan Google Sheets!");
+          showToast("Data tersinkron dengan Google Sheets!");
         } else {
-          showToast("Belum tersambung — data tetap aman tersimpan di HP");
+          showToast("Belum tersambung — data tetap aman di HP");
         }
       }
     }
 
     // =========================================================================
-    // 10. AKSI PENGGUNA (KLIK KURMA, SIMPAN ANGGOTA, RESET PERIODE)
+    // 10. USER ACTIONS
     // =========================================================================
     function handleToggleKurma(memberName) {
       const periodKey = getActivePeriodKey();
-      if (!state.progress[periodKey]) {
-        state.progress[periodKey] = {};
-      }
+      if (!state.progress[periodKey]) state.progress[periodKey] = {};
 
-      const currentVal = sanitizeKurmaValue(state.progress[periodKey][memberName] || 0);
+      const currentVal = sanitizeKurma(state.progress[periodKey][memberName] || 0);
       const nextVal = (currentVal + 1) % 3;
-      const compositeKey = `${periodKey}||${memberName}`;
+      const compositeKey = `${periodKey}::${memberName}`;
       const seq = ++writeSeq;
 
-      // 1) Update state + simpan localStorage + render instan
+      lastWriteAt = Date.now();
       state.progress[periodKey][memberName] = nextVal;
       pendingMap[compositeKey] = {
         period: periodKey,
         member: memberName,
         kurma: nextVal,
-        seq: seq
+        seq: seq,
+        ts: lastWriteAt
       };
+
       saveLocalCache();
       renderAll(memberName);
 
-      // 2) Masukkan ke antrean POST berurutan
       enqueuePost(
         {
           action: "setProgress",
@@ -2581,25 +2379,29 @@
       );
     }
 
-    function handleSaveMembers() {
-      const rawText = document.getElementById("members-textarea").value;
-      const parsed = rawText
+    function parseMembersText(rawText) {
+      const cleaned = rawText
         .split(/\r?\n/)
         .map(line => line.replace(/^\s*\d+[\.\)\-\s]+/, "").trim())
         .map(line => line.split(":")[0].trim())
         .filter(Boolean);
 
-      if (parsed.length === 0) {
+      const unique = [];
+      cleaned.forEach(m => {
+        if (!unique.includes(m)) unique.push(m);
+      });
+      return unique;
+    }
+
+    function handleSaveMembers() {
+      const uniqueMembers = parseMembersText(document.getElementById("members-textarea").value);
+      if (uniqueMembers.length === 0) {
         showToast("Minimal isi 1 inisial anggota");
         return;
       }
 
-      const uniqueMembers = [];
-      parsed.forEach(m => {
-        if (!uniqueMembers.includes(m)) uniqueMembers.push(m);
-      });
-
       closeModal("modal-members");
+      lastWriteAt = Date.now();
       state.members = uniqueMembers;
       saveLocalCache();
       renderAll();
@@ -2608,7 +2410,7 @@
         { action: "saveMembers", members: uniqueMembers },
         {
           type: "saveMembers",
-          successToast: `Daftar ${uniqueMembers.length} anggota tersimpan ke Sheets!`,
+          successToast: `Daftar ${uniqueMembers.length} anggota tersimpan!`,
           failToast: "Daftar anggota tersimpan lokal (gagal kirim)"
         }
       );
@@ -2617,21 +2419,21 @@
     function handleConfirmResetPeriod() {
       const periodKey = getActivePeriodKey();
       closeModal("modal-reset");
+      lastWriteAt = Date.now();
 
-      if (!state.progress[periodKey]) {
-        state.progress[periodKey] = {};
-      }
-
+      if (!state.progress[periodKey]) state.progress[periodKey] = {};
       const keysMeta = [];
+
       state.members.forEach(memberName => {
         const seq = ++writeSeq;
-        const compositeKey = `${periodKey}||${memberName}`;
+        const compositeKey = `${periodKey}::${memberName}`;
         state.progress[periodKey][memberName] = 0;
         pendingMap[compositeKey] = {
           period: periodKey,
           member: memberName,
           kurma: 0,
-          seq: seq
+          seq: seq,
+          ts: lastWriteAt
         };
         keysMeta.push({ compositeKey, period: periodKey, member: memberName, seq });
       });
@@ -2652,7 +2454,7 @@
     }
 
     // =========================================================================
-    // 11. RENDER UI & PANEL DIAGNOSTIK
+    // 11. RENDER UI & DIAGNOSTICS
     // =========================================================================
     function updateSyncUI() {
       const badge = document.getElementById("btn-status-badge");
@@ -2664,39 +2466,36 @@
       badge.classList.remove("is-synced", "is-syncing", "is-error");
       refreshIcon.classList.toggle("is-spinning", state.syncStatus === "syncing");
 
-      if (state.syncStatus === "synced") {
-        badge.classList.add("is-synced");
-      } else if (state.syncStatus === "syncing") {
-        badge.classList.add("is-syncing");
-      } else {
-        badge.classList.add("is-error");
-      }
+      if (state.syncStatus === "synced") badge.classList.add("is-synced");
+      else if (state.syncStatus === "syncing") badge.classList.add("is-syncing");
+      else badge.classList.add("is-error");
+
       labelEl.textContent = state.syncLabel;
 
       const unsyncedCount = Object.keys(unsyncedMap).length;
       if (unsyncedCount > 0) {
         retryBanner.classList.remove("hidden");
-        retryMsg.textContent = `${unsyncedCount} perubahan kurma tersimpan lokal (belum terkirim ke Google Sheets).`;
+        retryMsg.textContent = `${unsyncedCount} ketukan kurma tersimpan lokal (belum terkirim ke Google Sheets).`;
       } else if (state.syncStatus === "error" && state.lastError) {
         retryBanner.classList.remove("hidden");
-        retryMsg.textContent = "Koneksi Google Sheets terputus. Perubahan tetap tersimpan aman di HP.";
+        retryMsg.textContent = "Koneksi Google Sheets terganggu. Perubahan tetap tersimpan aman di HP.";
       } else {
         retryBanner.classList.add("hidden");
       }
 
-      // Update isi modal Diagnostik Sinkronisasi
+      // Update Modal Diagnostik
       const activePeriodKey = getActivePeriodKey();
       const activePeriodObj = state.progress[activePeriodKey] || {};
-      const nonZeroEntries = Object.keys(activePeriodObj).filter(k => sanitizeKurmaValue(activePeriodObj[k]) > 0).length;
+      const nonZeroEntries = Object.keys(activePeriodObj).filter(k => sanitizeKurma(activePeriodObj[k]) > 0).length;
       const totalEntries = Object.keys(activePeriodObj).length;
 
       const diagStatus = document.getElementById("diag-status");
       diagStatus.textContent = state.syncLabel;
       diagStatus.style.color = state.syncStatus === "synced"
-        ? "#047857"
+        ? "#34d399"
         : state.syncStatus === "syncing"
-          ? "#b45309"
-          : "#be123c";
+          ? "#fbbf24"
+          : "#fb7185";
 
       document.getElementById("diag-last-sync").textContent = state.lastSyncAt;
       document.getElementById("diag-http-status").textContent = state.lastHttpStatus;
@@ -2723,14 +2522,14 @@
     }
 
     function renderAll(animatedMemberName = null) {
-      const activeDate = getActivePeriodDate();
-      document.getElementById("active-date-display").textContent = formatMalamSenin(activeDate);
-      document.getElementById("active-range-display").textContent =
-        `${formatPeriodRangeText()} / ${getActiveHijriYear()}`;
-
+      const endDate = getPeriodEndDate(state.periodIndex);
       const periodNo = state.periodIndex + 1;
+
       document.getElementById("period-badge").textContent =
         periodNo >= 1 ? `Periode #${periodNo}` : `Periode ${periodNo}`;
+      document.getElementById("period-hijri-display").textContent = `${getActiveHijriYearNumber()} H`;
+      document.getElementById("active-range-display").textContent = formatPeriodRangeText(state.periodIndex);
+      document.getElementById("active-doa-display").textContent = `Malam Senin, ${formatTanggalID(endDate)}`;
 
       const rows = getRowsForActivePeriod();
       const totalMembers = rows.length;
@@ -2752,8 +2551,11 @@
 
       document.getElementById("stat-juz").textContent = `${totalJuz} / ${totalTargetJuz} Juz`;
       document.getElementById("stat-percent").textContent = `(${pct}%)`;
-      document.getElementById("stat-kholas-pill").textContent = `${doneCount} / ${totalMembers} Anggota Kholas`;
       document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      document.getElementById("pill-done-count").textContent = doneCount;
+      document.getElementById("pill-half-count").textContent = halfCount;
+      document.getElementById("pill-none-count").textContent = noneCount;
 
       document.getElementById("khatam-banner").classList.toggle(
         "hidden",
@@ -2782,20 +2584,17 @@
         if (state.filter === "done" && r.kurma !== 2) return;
         visibleCount++;
 
-        const rowStateClass = r.kurma === 2 ? "state-2" : r.kurma === 1 ? "state-1" : "";
-        const statusText = r.kurma === 2 ? "Kholas" : r.kurma === 1 ? "1 Juz" : "Belum";
+        const stateClass = r.kurma === 2 ? "state-2" : r.kurma === 1 ? "state-1" : "";
+        const statusText = r.kurma === 2 ? "Kholas 2 Juz" : r.kurma === 1 ? "1 Juz" : "Belum";
         const popClass = animatedMemberName === r.name ? "pop-anim" : "";
-        const pendingDotHtml = r.isPendingOrUnsynced ? `<span class="unsynced-dot" title="Menunggu sinkronisasi"></span>` : "";
+        const pendingDotHtml = r.isPending ? `<span class="pending-dot" title="Menunggu sinkronisasi"></span>` : "";
 
         let btnInner = `<span class="kurma-empty-label">Belum</span>`;
-        if (r.kurma === 1) {
-          btnInner = `<span class="kurma-emoji ${popClass}">🌴</span>`;
-        } else if (r.kurma === 2) {
-          btnInner = `<span class="kurma-emoji ${popClass}">🌴🌴</span>`;
-        }
+        if (r.kurma === 1) btnInner = `<span class="kurma-emoji ${popClass}">🌴</span>`;
+        else if (r.kurma === 2) btnInner = `<span class="kurma-emoji ${popClass}">🌴🌴</span>`;
 
         html += `
-          <div class="member-row ${rowStateClass}">
+          <div class="member-row ${stateClass}">
             <div class="member-left">
               <span class="juz-badge">${escapeHtml(r.juzLabel)}</span>
               <div class="member-info">
@@ -2808,7 +2607,7 @@
             </div>
             <button
               type="button"
-              class="kurma-btn ${rowStateClass}"
+              class="kurma-btn ${stateClass}"
               data-member="${escapeHtml(r.name)}"
               aria-label="Ubah kurma ${escapeHtml(r.name)}"
             >
@@ -2823,7 +2622,7 @@
       if (visibleCount === 0) {
         emptyEl.classList.remove("hidden");
         if (state.filter === "done") emptyEl.textContent = "Belum ada anggota yang selesai 2 juz (🌴🌴).";
-        else if (state.filter === "half") emptyEl.textContent = "Tidak ada anggota yang sedang di posisi 1 juz (🌴).";
+        else if (state.filter === "half") emptyEl.textContent = "Tidak ada anggota pada status 1 juz (🌴).";
         else emptyEl.textContent = "Alhamdulillah, tidak ada anggota yang belum mulai membaca.";
       } else {
         emptyEl.classList.add("hidden");
@@ -2839,7 +2638,7 @@
     }
 
     // =========================================================================
-    // 12. MODAL HELPERS & EVENT BINDING
+    // 12. MODALS & EVENT LISTENERS
     // =========================================================================
     function openModal(id) {
       document.getElementById(id).classList.remove("hidden");
@@ -2849,8 +2648,13 @@
       document.getElementById(id).classList.add("hidden");
     }
 
+    function updateLiveMembersCount() {
+      const count = parseMembersText(document.getElementById("members-textarea").value).length;
+      document.getElementById("members-live-count").textContent = `${count} Anggota`;
+    }
+
     function bindEvents() {
-      // 1. Badge Status -> Modal Diagnostik Sinkronisasi
+      // 1. Diagnostik Modal
       document.getElementById("btn-status-badge").addEventListener("click", () => {
         document.getElementById("input-script-url").value = getActiveScriptUrl();
         updateSyncUI();
@@ -2863,17 +2667,13 @@
           showToast("URL harus diawali https://");
           return;
         }
-        try {
-          localStorage.setItem(STORAGE_CUSTOM_URL_KEY, val);
-        } catch (err) {}
+        try { localStorage.setItem(STORAGE_SCRIPT_URL_KEY, val); } catch (err) {}
         showToast("URL Apps Script disimpan!");
         retryUnsyncedAndSync(true);
       });
 
       document.getElementById("btn-reset-default-url").addEventListener("click", () => {
-        try {
-          localStorage.removeItem(STORAGE_CUSTOM_URL_KEY);
-        } catch (err) {}
+        try { localStorage.removeItem(STORAGE_SCRIPT_URL_KEY); } catch (err) {}
         document.getElementById("input-script-url").value = DEFAULT_APPS_SCRIPT_URL;
         showToast("URL dikembalikan ke default");
         retryUnsyncedAndSync(true);
@@ -2881,27 +2681,18 @@
 
       document.getElementById("btn-test-connection").addEventListener("click", async () => {
         const ok = await fetchFromSheets({ isBackground: false, showSuccessToast: false });
-        if (ok) {
-          showToast("Tes koneksi berhasil (HTTP 200 OK)!");
-        } else {
-          showToast("Tes koneksi gagal — cek pesan error");
-        }
+        showToast(ok ? "Tes koneksi berhasil (OK)!" : "Tes koneksi gagal — cek pesan error");
       });
 
       document.getElementById("btn-sync-now-modal").addEventListener("click", () => {
         retryUnsyncedAndSync(true);
       });
 
-      // 2. Tombol Sinkron di Header & Banner Kirim Ulang
-      document.getElementById("btn-refresh").addEventListener("click", () => {
-        retryUnsyncedAndSync(true);
-      });
+      // 2. Sync & Retry
+      document.getElementById("btn-refresh").addEventListener("click", () => retryUnsyncedAndSync(true));
+      document.getElementById("btn-retry-sync").addEventListener("click", () => retryUnsyncedAndSync(true));
 
-      document.getElementById("btn-retry-sync").addEventListener("click", () => {
-        retryUnsyncedAndSync(true);
-      });
-
-      // 3. Navigasi Periode
+      // 3. Period Navigation
       document.getElementById("btn-prev-period").addEventListener("click", () => {
         state.periodIndex -= 1;
         renderAll();
@@ -2913,12 +2704,12 @@
       });
 
       document.getElementById("btn-nearest-period").addEventListener("click", () => {
-        state.periodIndex = getNearestPeriodIndex();
+        state.periodIndex = getNearestUpcomingPeriodIndex();
         renderAll();
-        showToast(`Menuju ${formatMalamSenin(getActivePeriodDate())}`);
+        showToast(`Periode ${formatPeriodRangeText(state.periodIndex)}`);
       });
 
-      // 4. Filter 4 Tab (Event Delegation)
+      // 4. Filter Tabs (Event Delegation)
       document.getElementById("filter-bar").addEventListener("click", e => {
         const btn = e.target.closest(".filter-btn");
         if (!btn) return;
@@ -2926,66 +2717,59 @@
         renderAll();
       });
 
-      // 5. Klik Tanda Kurma (Event Delegation)
+      // 5. Kurma List (Event Delegation)
       document.getElementById("member-list").addEventListener("click", e => {
         const btn = e.target.closest(".kurma-btn");
         if (!btn) return;
         const memberName = btn.getAttribute("data-member");
-        if (memberName) {
-          handleToggleKurma(memberName);
-        }
+        if (memberName) handleToggleKurma(memberName);
       });
 
-      // 6. Kelola Anggota
-      document.getElementById("btn-open-members").addEventListener("click", () => {
-        document.getElementById("members-textarea").value = state.members.join("\n");
-        openModal("modal-members");
-      });
-
-      document.getElementById("btn-restore-default-members").addEventListener("click", () => {
-        document.getElementById("members-textarea").value = DEFAULT_MEMBERS.join("\n");
-        showToast("15 inisial default dimuat — klik Simpan Anggota");
-      });
-
-      document.getElementById("btn-save-members").addEventListener("click", handleSaveMembers);
-
-      // 7. Reset Periode
-      document.getElementById("btn-open-reset").addEventListener("click", () => {
-        document.getElementById("reset-desc").textContent =
-          `Seluruh tanda kurma pada ${formatMalamSenin(getActivePeriodDate())} (${getActivePeriodKey()}) akan dikosongkan ke 0. Data periode lain tetap aman.`;
-        openModal("modal-reset");
-      });
-
-      document.getElementById("btn-confirm-reset").addEventListener("click", handleConfirmResetPeriod);
-
-      // 8. Salin & Preview Laporan WA
+      // 6. WhatsApp Actions & Preview Modal
       document.getElementById("btn-copy-wa").addEventListener("click", () => {
-        copyTextWithFallback(buildWhatsAppReport(), "Laporan WA berhasil disalin!");
+        copyTextToClipboard(buildWhatsAppReport(), "Laporan WA berhasil disalin!");
       });
 
       document.getElementById("btn-open-preview").addEventListener("click", () => {
         const hijriInput = document.getElementById("input-hijri-override");
+        const appUrlInput = document.getElementById("input-app-url");
         const previewTa = document.getElementById("preview-wa-textarea");
-        hijriInput.value = getActiveHijriYear();
+
+        hijriInput.value = getActiveHijriYearNumber();
+        appUrlInput.value = state.appPublicUrl || APP_PUBLIC_URL;
         previewTa.value = buildWhatsAppReport();
         document.getElementById("btn-send-wa-preview").href =
           `https://wa.me/?text=${encodeURIComponent(previewTa.value)}`;
+
         openModal("modal-preview");
       });
 
       document.getElementById("input-hijri-override").addEventListener("input", e => {
         const key = getActivePeriodKey();
-        const val = e.target.value.trim();
-        if (val) {
-          state.hijriByPeriod[key] = val;
-        } else {
-          delete state.hijriByPeriod[key];
-        }
+        const val = e.target.value.trim().replace(/\s*H$/i, "");
+        if (val) state.hijriByPeriod[key] = val;
+        else delete state.hijriByPeriod[key];
         saveHijriMap();
-        const updatedReport = buildWhatsAppReport();
-        document.getElementById("preview-wa-textarea").value = updatedReport;
+
+        const report = buildWhatsAppReport();
+        document.getElementById("preview-wa-textarea").value = report;
         document.getElementById("btn-send-wa-preview").href =
-          `https://wa.me/?text=${encodeURIComponent(updatedReport)}`;
+          `https://wa.me/?text=${encodeURIComponent(report)}`;
+        renderAll();
+      });
+
+      document.getElementById("input-app-url").addEventListener("input", e => {
+        const val = e.target.value.trim();
+        state.appPublicUrl = val || APP_PUBLIC_URL;
+        try {
+          if (val) localStorage.setItem(STORAGE_APP_URL_KEY, val);
+          else localStorage.removeItem(STORAGE_APP_URL_KEY);
+        } catch (err) {}
+
+        const report = buildWhatsAppReport();
+        document.getElementById("preview-wa-textarea").value = report;
+        document.getElementById("btn-send-wa-preview").href =
+          `https://wa.me/?text=${encodeURIComponent(report)}`;
         renderAll();
       });
 
@@ -2995,18 +2779,42 @@
       });
 
       document.getElementById("btn-copy-from-preview").addEventListener("click", () => {
-        copyTextWithFallback(
+        copyTextToClipboard(
           document.getElementById("preview-wa-textarea").value,
           "Teks laporan berhasil disalin!"
         );
       });
 
-      // 9. Baca Saya (Panduan & MIT)
-      document.getElementById("btn-open-readme").addEventListener("click", () => {
-        openModal("modal-readme");
+      // 7. Kelola Anggota Modal
+      document.getElementById("btn-open-members").addEventListener("click", () => {
+        document.getElementById("members-textarea").value = state.members.join("\n");
+        updateLiveMembersCount();
+        openModal("modal-members");
       });
 
-      // 10. Tutup Modal (Tombol X, Batal, klik backdrop, tombol ESC)
+      document.getElementById("members-textarea").addEventListener("input", updateLiveMembersCount);
+
+      document.getElementById("btn-restore-default-members").addEventListener("click", () => {
+        document.getElementById("members-textarea").value = DEFAULT_MEMBERS.join("\n");
+        updateLiveMembersCount();
+        showToast("15 inisial default dimuat — klik Simpan Daftar Anggota");
+      });
+
+      document.getElementById("btn-save-members").addEventListener("click", handleSaveMembers);
+
+      // 8. Reset Periode Modal
+      document.getElementById("btn-open-reset").addEventListener("click", () => {
+        document.getElementById("reset-desc").textContent =
+          `Seluruh tanda kurma pada periode ${formatPeriodRangeText(state.periodIndex)} (${getActivePeriodKey()}) akan diubah menjadi 0 di Google Sheets. Periode lain dan daftar anggota tetap aman.`;
+        openModal("modal-reset");
+      });
+
+      document.getElementById("btn-confirm-reset").addEventListener("click", handleConfirmResetPeriod);
+
+      // 9. Baca Saya Modal
+      document.getElementById("btn-open-readme").addEventListener("click", () => openModal("modal-readme"));
+
+      // 10. Global Modal Close (X, Batal, Backdrop, Escape)
       document.querySelectorAll("[data-close-modal]").forEach(btn => {
         btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
       });
@@ -3025,22 +2833,18 @@
     }
 
     // =========================================================================
-    // 13. BACKGROUND AUTO-REFRESH (15 DETIK, AMAN DARI BALAPAN WRITE)
+    // 13. AUTO-REFRESH (15s) & INIT
     // =========================================================================
     setInterval(() => {
       fetchFromSheets({ isBackground: true });
     }, AUTO_REFRESH_MS);
 
-    // =========================================================================
-    // 14. INISIALISASI
-    // =========================================================================
     function init() {
-      loadLocalStorage();
-      state.periodIndex = getNearestPeriodIndex();
+      loadLocalState();
+      state.periodIndex = getNearestUpcomingPeriodIndex();
       bindEvents();
       renderAll();
 
-      // Jika ada perubahan tertunda dari sesi sebelumnya, kirim ulang dulu lalu tarik data terbaru
       if (Object.keys(unsyncedMap).length > 0) {
         retryUnsyncedAndSync(false);
       } else {
@@ -3052,4 +2856,3 @@
   </script>
 </body>
 </html>
-```
